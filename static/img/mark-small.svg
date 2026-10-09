@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="woodCAM">
+  <title>woodCAM</title>
+  <!-- The mark at small sizes: 16 to 24 px, where the dowel holes turn to mush and a
+       5 px joint line closes up. Arms are thicker, the gap along the mitre is wider,
+       the holes are gone, and the clear space is cut to 16 px so the shape fills the
+       tile the way a favicon has to. Same two tones, same 45 degree joint. -->
+  <g transform="translate(19.08,19.08) scale(1.0892)">
+    <path d="M2.83,-2.83 L202.83,-2.83 L202.83,65.17 L70.83,65.17 Z" fill="#D79A57"/>
+    <path d="M-2.83,2.83 L65.17,70.83 L65.17,202.83 L-2.83,202.83 Z" fill="#8A5A32"/>
+  </g>
+</svg>

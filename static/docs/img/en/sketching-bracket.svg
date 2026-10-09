@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="177mm" height="229mm" viewBox="0 0 177 229" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0,2 L10,5 L0,8 z" fill="#222"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="15" y="20" font-size="5" font-weight="bold" text-anchor="start" fill="#222">DRAWING: Shelf bracket</text>
+<g class="view" data-view="front" data-scale="2">
+<line class="visible" x1="44" y1="141" x2="69" y2="141" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<line class="visible" x1="69" y1="141" x2="69" y2="91" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<polyline class="visible" points="69,91 69.04,89.48 69.15,87.96 69.35,86.46 69.61,84.96 69.96,83.48 70.38,82.02 70.87,80.58 71.43,79.17 72.07,77.79 72.77,76.44 73.54,75.13 74.38,73.86 75.28,72.64 76.24,71.46 77.26,70.33 78.33,69.26 79.46,68.24 80.64,67.28 81.86,66.38 83.13,65.54 84.44,64.77 85.79,64.07 87.17,63.43 88.58,62.87 90.02,62.38 91.48,61.96 92.96,61.61 94.46,61.35 95.96,61.15 97.48,61.04 99,61" fill="none" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<line class="visible" x1="99" y1="61" x2="154" y2="61" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<line class="visible" x1="154" y1="61" x2="154" y2="41" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<line class="visible" x1="154" y1="41" x2="44" y2="41" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<line class="visible" x1="44" y1="41" x2="44" y2="141" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+</g>
+<g class="dim" data-view="front" data-label="200 mm"><line x1="155" y1="141" x2="163.5" y2="141" stroke="#222" stroke-width="0.18"/><line x1="155" y1="41" x2="163.5" y2="41" stroke="#222" stroke-width="0.18"/><line x1="162" y1="141" x2="162" y2="41" stroke="#222" stroke-width="0.18" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="161" y="91" font-size="3.5" text-anchor="middle" fill="#222" transform="rotate(-90 161 91)">200 mm</text></g>
+<text x="99" y="149" font-size="3.5" font-weight="bold" text-anchor="middle" fill="#222">FRONT</text>
+<g class="view" data-view="top" data-scale="2">
+<line class="hidden" x1="69" y1="161" x2="69" y2="170" stroke="#222" stroke-width="0.25" stroke-dasharray="2 1"/>
+<line class="hidden" x1="69" y1="161" x2="69" y2="170" stroke="#222" stroke-width="0.25" stroke-dasharray="2 1"/>
+<line class="visible" x1="154" y1="161" x2="154" y2="170" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<line class="visible" x1="44" y1="161" x2="44" y2="170" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<line class="visible" x1="154" y1="161" x2="44" y2="161" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<line class="visible" x1="154" y1="170" x2="44" y2="170" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+</g>
+<g class="dim" data-view="top" data-label="220 mm"><line x1="44" y1="171" x2="44" y2="179.5" stroke="#222" stroke-width="0.18"/><line x1="154" y1="171" x2="154" y2="179.5" stroke="#222" stroke-width="0.18"/><line x1="44" y1="178" x2="154" y2="178" stroke="#222" stroke-width="0.18" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="99" y="177" font-size="3.5" text-anchor="middle" fill="#222">220 mm</text></g>
+<g class="dim" data-view="top" data-label="18 mm"><line x1="155" y1="170" x2="163.5" y2="170" stroke="#222" stroke-width="0.18"/><line x1="155" y1="161" x2="163.5" y2="161" stroke="#222" stroke-width="0.18"/><line x1="162" y1="170" x2="162" y2="161" stroke="#222" stroke-width="0.18" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="161" y="154.19" font-size="3.5" text-anchor="middle" fill="#222" transform="rotate(-90 161 154.19)">18 mm</text></g>
+<text x="99" y="186" font-size="3.5" font-weight="bold" text-anchor="middle" fill="#222">TOP</text>
+<g class="view" data-view="right" data-scale="2">
+<line class="hidden" x1="24" y1="41" x2="24" y2="141" stroke="#222" stroke-width="0.25" stroke-dasharray="2 1"/>
+<line class="hidden" x1="15" y1="41" x2="15" y2="141" stroke="#222" stroke-width="0.25" stroke-dasharray="2 1"/>
+<line class="visible" x1="24" y1="141" x2="15" y2="141" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<line class="visible" x1="24" y1="141" x2="24" y2="91" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<line class="visible" x1="15" y1="141" x2="15" y2="91" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<polyline class="visible" points="24,91 24,61" fill="none" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<polyline class="visible" points="15,91 15,61" fill="none" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<line class="visible" x1="24" y1="61" x2="15" y2="61" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<line class="visible" x1="24" y1="41" x2="15" y2="41" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<line class="visible" x1="24" y1="61" x2="24" y2="41" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<line class="visible" x1="15" y1="61" x2="15" y2="41" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+</g>
+<text x="19.5" y="149" font-size="3.5" font-weight="bold" text-anchor="middle" fill="#222">RIGHT SIDE</text>
+<rect class="title-block" x="72" y="190" width="90" height="24" fill="none" stroke="#222" stroke-width="0.5"/>
+<text class="title" x="75" y="194.52" font-size="3.3" font-weight="bold" fill="#222">Shelf bracket</text>
+<text class="title" x="75" y="198.92" font-size="3.3" font-weight="normal" fill="#222">oak</text>
+<text class="title" x="75" y="203.32" font-size="3.3" font-weight="normal" fill="#222">Scale 1:2</text>
+<text class="title" x="75" y="207.72" font-size="3.3" font-weight="normal" fill="#222">First-angle projection</text>
+<text class="title" x="75" y="212.12" font-size="3.3" font-weight="normal" fill="#222">Dimensions in millimetres</text>
+</svg>

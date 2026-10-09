@@ -1,0 +1,17 @@
+{{/* The guide's contents, grouped under the index's sections, in the index's order. */}}
+{{ $current := . }}
+{{ $docs := site.GetPage "/docs" }}
+<nav class="docs-nav" aria-label="{{ i18n "guide_contents" }}">
+  <input class="docs-filter" type="search" placeholder="{{ i18n "search_placeholder" }}" aria-label="{{ i18n "search_placeholder" }}">
+  <a class="docs-home{{ if eq $current $docs }} on{{ end }}" href="{{ $docs.RelPermalink }}">{{ $docs.Title }}</a>
+  {{ range partialCached "docs-groups.html" site.Language.Lang site.Language.Lang }}
+    <div class="docs-group">
+      <p class="docs-group-title">{{ with .title }}{{ . }}{{ else }}…{{ end }}</p>
+      <ul>
+        {{ range .pages }}
+        <li><a href="{{ .RelPermalink }}"{{ if eq . $current }} class="on" aria-current="page"{{ end }}>{{ .Title }}</a></li>
+        {{ end }}
+      </ul>
+    </div>
+  {{ end }}
+</nav>

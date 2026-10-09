@@ -1,0 +1,28 @@
+[nav_features]
+other = "Features"
+[nav_shop]
+other = "Shop output"
+[nav_docs]
+other = "Documentation"
+[guide]
+other = "User guide"
+[on_this_page]
+other = "On this page"
+[prev]
+other = "Previous"
+[next]
+other = "Next"
+[search_placeholder]
+other = "Filter the guide…"
+[menu]
+other = "Menu"
+[guide_contents]
+other = "Contents"
+[footer_note]
+other = "woodCAM is in active development. Availability and licensing will be announced here."
+[not_found]
+other = "This page does not exist."
+[back_home]
+other = "Back to the home page"
+[edit_note]
+other = "This guide is the one woodCAM opens with F1, and works offline in the app."

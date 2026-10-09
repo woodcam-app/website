@@ -1,0 +1,214 @@
+hero:
+  eyebrow: CAO/FAO pour le meuble en bois
+  title: Concevez comme l’atelier fabrique.
+  lead: >-
+    woodCAM modélise le meuble avec les usinages que fait vraiment un menuisier —
+    rainures, feuillures, rainures transversales, tourillons, perçages — et en tire les
+    fiches de débit, les plans, les étapes de montage et les programmes CNC à emporter à
+    l’établi.
+  primary: Le voir à l’œuvre
+  secondary: Lire le guide
+  meta: Linux et Windows · Hors ligne · Millimètres ou pouces · Français et anglais
+
+pillars:
+  - title: Des usinages nommés, pas des enlèvements anonymes
+    text: >-
+      Une rainure est une Rainure. Parce que le modèle sait ce qu’est chaque coupe, la
+      fiche de débit peut dire « défonceuse, guide à 12 mm » plutôt
+      que « enlèvement extrudé 3 ».
+  - title: Un historique qui se modifie
+    text: >-
+      Esquisse, extrusion, enlèvement, perçage. Changez une cote, ou un paramètre nommé,
+      et tout ce qui suit est reconstruit — d’une planche à une cuisine entière.
+  - title: L’atelier au bout
+    text: >-
+      Liste de débit, calepinage, séquence de sciage, plans, guide de perçage,
+      étiquettes, G-code, notice de montage et devis — d’un seul modèle.
+
+flow:
+  title: Du premier trait à la dernière vis
+  steps:
+    - name: Esquisser
+      text: Tracer le profil à la cote, avec magnétisme, contraintes et cotes.
+    - name: Modéliser
+      text: L’extruder en panneau, puis le rainurer, le feuillurer, le percer.
+    - name: Assembler
+      text: Contraindre les pièces, ajouter l’assemblage et la quincaillerie, vérifier.
+    - name: Fabriquer
+      text: Imprimer les documents d’atelier, imbriquer les panneaux, lancer les programmes.
+
+features_title: Ce qu’il fait
+features_lead: Chaque séquence ci-dessous est l’interface de woodCAM elle-même, enregistrée sur les pièces d’exemple du guide.
+
+features:
+  - id: sketch
+    video: sketch
+    kicker: Esquisse
+    title: Esquisser à la cote
+    text: >-
+      Lignes, rectangles, arcs, splines et ellipses s’accrochent aux points, aux milieux
+      et aux repères. Les cotes se tapent en nombres, en expressions ou en noms de
+      paramètres, et le solveur y tient l’esquisse. Un DXF arrive réparé : jours fermés,
+      doublons écartés, et tout écart plus large signalé en rouge.
+    points:
+      - Contraintes et cotes pilotantes
+      - Ajuster, prolonger, décaler, congé
+      - Import DXF avec réparation
+    doc: sketching
+  - id: operations
+    video: operations
+    kicker: Usinages
+    title: Rainures, feuillures et rainures transversales par leur nom
+    text: >-
+      Choisissez une face et une arête, donnez la largeur et la profondeur : la rainure
+      est prévisualisée avant d’être faite, et reste une rainure jusqu’à la machine. Un
+      congé qu’OpenCascade ne sait pas faire échoue seul et laisse le reste de la pièce
+      intact.
+    points:
+      - Rainure, feuillure, rainure transversale, poche, rainure circulaire
+      - Perçages et lignes de trous au pas de 32 mm
+      - Répétitions et symétrie
+    doc: operations
+  - id: assembly
+    video: assembly
+    kicker: Assemblages
+    title: Des assemblages qui connaissent leurs liaisons
+    text: >-
+      Placez les pièces et contraignez-les — coïncidence, coaxialité, parallélisme,
+      distance, soudure. Ajoutez tourillons, tenons et mortaises, vis de poche, lamelles,
+      Dominos ou queues d’aronde : chaque pièce est percée et usinée en conséquence.
+      Éclatez la vue, vérifiez les interférences, placez un tiroir de son propre fichier
+      dans une commode.
+    points:
+      - Contraintes, vue éclatée, interférences
+      - Assemblages et quincaillerie de caisson
+      - Sous-assemblages et configurations
+    doc: assemblies
+  - id: cabinet
+    video: cabinet
+    kicker: Générateurs
+    title: Un caisson entier à partir de ses cotes
+    text: >-
+      Donnez la largeur, la hauteur et la profondeur : woodCAM construit le caisson —
+      bas, haut ou colonne — avec son fond en rainure, ses lignes de taquets, des tiroirs
+      au pas de 32 mm, des portes pleines ou à cadre et panneau plate-bande, et un cadre de
+      façade si vous le voulez.
+    points:
+      - Caissons bas, hauts et colonnes
+      - Blocs de tiroirs et portes
+      - Cadres de façade et taquets
+    doc: cabinet
+  - id: shop
+    video: shop
+    kicker: En atelier
+    title: Des documents à suivre à l’établi
+    text: >-
+      Chaque pièce a sa fiche de débit, qui nomme l’outil et le réglage du guide pour
+      chaque usinage, et son plan coté. Panneaux et planches sont calepinés sur le vrai
+      stock, débités dans une séquence de sciage avec la liste des réglages, et étiquetés
+      pièce par pièce.
+    points:
+      - Fiches de débit et plans, DXF et PDF
+      - Calepinage, séquence de sciage, suite de fil
+      - Étiquettes et notice de montage illustrée
+    doc: shop
+  - id: cnc
+    video: cnc
+    kicker: CNC
+    title: Le G-code du même modèle
+    text: >-
+      La bibliothèque d’outils contient vos fraises et vos mèches. woodCAM planifie les
+      trajectoires, les montre sur la pièce, les simule dans le brut avec le temps de
+      cycle, et écrit un programme par prise de pièce pour GRBL, LinuxCNC ou Mach3 — ou
+      imbrique tout un chantier sur des panneaux.
+    points:
+      - Aperçu et simulation des trajectoires
+      - Imbrication, un programme par panneau
+      - Usinage double face sur pions
+    doc: cnc
+  - id: presentation
+    video: presentation
+    kicker: Présentation
+    title: Le montrer avant de le fabriquer
+    text: >-
+      Les pièces sont rendues dans leur essence de bois, les surfaces peintes dans la
+      couleur voulue. Réglez le fond, placez le meuble dans une pièce meublée, calculez
+      un rendu, et envoyez au client un devis détaillé ligne par ligne.
+    points:
+      - Essences de bois et couleurs
+      - Aperçu en situation et rendus
+      - Chiffrage et devis PDF
+    doc: presentation
+
+more_title: Et les détails qu’un menuisier vérifie
+more:
+  - title: Mouvement du bois
+    text: Avertit quand du bois massif est collé ou vissé en travers de son fil.
+    doc: checks
+  - title: Flèche des tablettes
+    text: Calcule la flèche d’une tablette sous sa charge avant de la fabriquer.
+    doc: checks
+  - title: Chiffrage et devis
+    text: Stock, chant, quincaillerie, temps CNC et main-d’œuvre, chiffrés et imprimés.
+    doc: costing
+  - title: Paramètres et configurations
+    text: Un même meuble en plusieurs tailles, à partir d’un tableau de valeurs.
+    doc: configurations
+  - title: Placage de chant
+    text: Les chants plaqués, et la cote de débit pour que la pièce finisse à la cote.
+    doc: edge-banding
+  - title: STEP et STL
+    text: Ouvrez les pièces et assemblages des fournisseurs ; exportez une pièce.
+    doc: import
+  - title: Gabarits
+    text: Gabarits de défonçage et de perçage tirés d’une esquisse, imprimés à l’échelle 1.
+    doc: templates
+  - title: Guide de perçage
+    text: Chaque trou, prise de pièce par prise de pièce, en PDF pour l’établi.
+    doc: drilling-guide
+  - title: Pouces en fractions
+    text: Travaillez en millimètres ou en pouces, lus comme sur votre mètre ruban.
+    doc: getting-started
+  - title: Une pièce jamais perdue
+    text: Une fonction en échec est signalée, pas fatale ; la sauvegarde automatique récupère le travail.
+    doc: troubleshooting
+
+gallery_title: De vrais documents d’atelier
+gallery_lead: Dessinés par woodCAM à partir du caisson d’exemple du guide — pas des maquettes.
+gallery:
+  - img: docs/img/fr/shop-cut-sheet.svg
+    caption: Fiche de débit — chaque usinage avec son outil et son réglage
+  - img: docs/img/fr/shop-drawing.svg
+    caption: Plan de pièce coté
+  - img: docs/img/fr/shop-stock-layout.svg
+    caption: Calepinage sur panneaux entiers
+  - img: docs/img/fr/cabinet-assembly-drawing.svg
+    caption: Plan d’ensemble et nomenclature
+  - img: docs/img/fr/saw-sequence.svg
+    caption: Séquence de sciage, refentes avant tronçonnages
+  - img: docs/img/fr/labels-roll.svg
+    caption: Étiquettes de pièces sur rouleau thermique
+
+tech:
+  title: Une application de bureau, faite pour durer
+  text: >-
+    woodCAM est une application native pour Linux et Windows, avec un cœur en Rust
+    autour du noyau géométrique OpenCascade. Un fichier garde l’historique de la
+    conception, pas une géométrie figée : il peut toujours être reconstruit et modifié.
+    Tout tourne sur votre machine ; ni compte, ni connexion nécessaire à l’atelier.
+  facts:
+    - value: Rust + OpenCascade
+      label: noyau géométrique
+    - value: 100 %
+      label: hors ligne — ni compte, ni nuage
+    - value: 2
+      label: langues, interface et guide
+    - value: 30+
+      label: pages de guide illustrées
+
+soon:
+  title: Bientôt disponible
+  text: >-
+    woodCAM se prépare à sa sortie. En attendant, le guide d’utilisation complet montre
+    tout ce qu’il fait, pas à pas.
+  cta: Ouvrir le guide

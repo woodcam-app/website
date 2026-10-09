@@ -1,0 +1,14 @@
+{{/* The guide's pages in contents order: a slice of { title, anchor, pages }, one per
+     section of the index, each section's pages by weight. */}}
+{{ $docs := site.GetPage "/docs" }}
+{{ $weights := slice }}
+{{ range $docs.Pages }}{{ $weights = $weights | append (int (.Params.group_weight | default 99)) }}{{ end }}
+{{ $groups := slice }}
+{{ range sort (uniq $weights) }}
+  {{ $w := . }}
+  {{ $pages := slice }}
+  {{ range $docs.Pages.ByWeight }}{{ if eq (int (.Params.group_weight | default 99)) $w }}{{ $pages = $pages | append . }}{{ end }}{{ end }}
+  {{ $first := index $pages 0 }}
+  {{ $groups = $groups | append (dict "title" $first.Params.group "anchor" $first.Params.group_anchor "pages" $pages) }}
+{{ end }}
+{{ return $groups }}

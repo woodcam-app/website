@@ -1,0 +1,4 @@
+{{- $src := .Destination -}}
+{{- if hasPrefix $src "docs/img/" -}}{{ $src = $src | relURL }}{{- end -}}
+<figure class="shot"><a href="{{ $src }}" target="_blank" rel="noopener"><img src="{{ $src }}" alt="{{ .Text }}" loading="lazy"></a>{{ with .Text }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
+{{- /**/ -}}

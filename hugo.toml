@@ -1,0 +1,39 @@
+# The public site of woodCAM. The user guide under /docs is not written here: it is
+# copied from the application's repository (docs/user) by tools/sync-docs.mjs, so the
+# guide on the web is the one the app opens with F1, word for word.
+# Set at deploy time by the Pages workflow (the project site, or a custom domain).
+baseURL = "https://julienlevasseur.github.io/woodCAM-website/"
+title = "woodCAM"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[params]
+  description = "CAD and CAM for wooden furniture: model parts with named woodworking operations and get cut sheets, drawings, assembly steps and CNC programs out the other end."
+
+[languages]
+  [languages.en]
+    languageName = "English"
+    languageCode = "en"
+    contentDir = "content/en"
+    weight = 1
+  [languages.fr]
+    languageName = "Français"
+    languageCode = "fr"
+    contentDir = "content/fr"
+    weight = 2
+
+[markup.goldmark.parser.attribute]
+  title = true
+[markup.goldmark.renderer]
+  unsafe = false
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 2
+
+[outputs]
+  home = ["HTML"]
+  section = ["HTML"]
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false

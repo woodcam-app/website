@@ -1,0 +1,12 @@
+{{- /* Links between guide pages are written as the app reads them, `first-part.md#groove`;
+       here they become the page in the reader's language. */ -}}
+{{- $dest := .Destination -}}
+{{- $m := findRESubmatch `^([a-z0-9-]+)\.md(#[a-z0-9-]+)?$` $dest 1 -}}
+{{- if $m -}}
+  {{- $name := index (index $m 0) 1 -}}
+  {{- $frag := index (index $m 0) 2 -}}
+  {{- $path := cond (eq $name "index") "/docs" (printf "/docs/%s" $name) -}}
+  {{- with site.GetPage $path -}}{{ $dest = printf "%s%s" .RelPermalink $frag }}{{- else -}}{{ warnf "%s: no guide page %s" $.Page.File.Path $name }}{{- end -}}
+{{- end -}}
+<a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if hasPrefix $dest "http" }} target="_blank" rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /**/ -}}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="837.33" viewBox="0 0 940 837.33" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="60" y="20" font-size="18" font-weight="bold" fill="#222">CUT SHEET: Cabinet side</text>
+<text x="60" y="44" font-size="13" font-weight="normal" fill="#222">Cut 1 piece of oak, 18 mm thick</text>
+<text x="60" y="84" font-size="14" font-weight="bold" fill="#222">1. Cut the blank</text>
+<g class="dim" data-label="720 mm"><line x1="60" y1="119" x2="60" y2="96" stroke="#222" stroke-width="0.6"/><line x1="700" y1="119" x2="700" y2="96" stroke="#222" stroke-width="0.6"/><line x1="60" y1="100" x2="700" y2="100" stroke="#222" stroke-width="0.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="380" y="96" font-size="12" text-anchor="middle" fill="#222">720 mm</text></g>
+<g class="dim" data-label="300 mm"><line x1="57" y1="122" x2="34" y2="122" stroke="#222" stroke-width="0.6"/><line x1="57" y1="388.67" x2="34" y2="388.67" stroke="#222" stroke-width="0.6"/><line x1="38" y1="122" x2="38" y2="388.67" stroke="#222" stroke-width="0.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="34" y="255.33" font-size="12" text-anchor="middle" fill="#222" transform="rotate(-90 34 255.33)">300 mm</text></g>
+<rect class="blank" x="60" y="122" width="640" height="266.67" fill="none" stroke="#222" stroke-width="1.5"/>
+<line class="grain" x1="188" y1="255.33" x2="572" y2="255.33" stroke="#222" stroke-width="1" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="380" y="247.33" font-size="12" text-anchor="middle" fill="#222">grain along the 720 mm length</text>
+<text x="60" y="436.67" font-size="14" font-weight="bold" fill="#222">2. Rout, looking at the marked face</text>
+<rect class="routed" x="60" y="458.67" width="640" height="266.67" fill="none" stroke="#222" stroke-width="1.5"/>
+<g class="marks"><line x1="60" y1="458.67" x2="60" y2="725.33" stroke="#c2410c" stroke-width="3"/><line x1="60" y1="458.67" x2="700" y2="458.67" stroke="#c2410c" stroke-width="3"/><text x="73" y="592" font-size="11" fill="#c2410c" transform="rotate(-90 73 592)" text-anchor="middle">marked end</text><text x="380" y="472.67" font-size="11" fill="#c2410c" text-anchor="middle">marked edge</text></g>
+<rect class="channel" data-channel="0" x="326.67" y="458.67" width="16" height="266.67" fill="#e7e5e4" stroke="#222" stroke-width="1"/>
+<text x="329.67" y="455.67" font-size="12" font-weight="bold" fill="#222">1</text>
+<g class="dim" data-label="300 mm"><line x1="60" y1="722.33" x2="60" y2="743.33" stroke="#222" stroke-width="0.6"/><line x1="326.67" y1="722.33" x2="326.67" y2="743.33" stroke="#222" stroke-width="0.6"/><line x1="60" y1="747.33" x2="326.67" y2="747.33" stroke="#222" stroke-width="0.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="193.33" y="743.33" font-size="12" text-anchor="middle" fill="#222">300 mm</text></g>
+<g class="dim" data-label="18 mm"><line x1="326.67" y1="722.33" x2="326.67" y2="743.33" stroke="#222" stroke-width="0.6"/><line x1="342.67" y1="722.33" x2="342.67" y2="743.33" stroke="#222" stroke-width="0.6"/><line x1="326.67" y1="747.33" x2="342.67" y2="747.33" stroke="#222" stroke-width="0.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="334.67" y="743.33" font-size="12" text-anchor="middle" fill="#222">18 mm</text></g>
+<text class="setup" x="60" y="771.33" font-size="12" fill="#222">1. Dado1: dado 18 mm wide, 6 mm deep, into the marked face (across the grain), through, end to end (300 mm)</text>
+<text class="setup" x="74" y="787.33" font-size="12" fill="#222">table saw, dado stack set 18 mm wide and 6 mm high, fence 300 mm from the blade, against the marked end</text>
+</svg>

@@ -1,0 +1,25 @@
+{{ define "main" }}
+<div class="docs-shell wrap">
+  <aside class="docs-side">{{ partial "docs-nav.html" . }}</aside>
+  <article class="docs-body prose">
+    <p class="eyebrow">{{ i18n "guide" }}</p>
+    <h1>{{ .Title }}</h1>
+    {{ $intro := index (split .Content "<h2") 0 }}
+    {{ $intro | safeHTML }}
+    {{ range partialCached "docs-groups.html" site.Language.Lang site.Language.Lang }}
+      {{ $g := . }}
+      {{ with $g.title }}
+      <h2 id="{{ $g.anchor }}">{{ . }}</h2>
+      <div class="cards docs-cards">
+        {{ range $g.pages }}
+        <a class="card" href="{{ .RelPermalink }}"><h3>{{ .Title }}</h3><p>{{ .Description }}</p></a>
+        {{ end }}
+      </div>
+      {{ end }}
+    {{ end }}
+    {{ $rest := after 1 (split .Content "<h2") }}
+    {{ range $rest }}{{ $h := printf "<h2%s" . }}{{ if not (findRE `<li><a href="[^"]*/docs/` $h 1) }}{{ $h | safeHTML }}{{ end }}{{ end }}
+    <p class="note">{{ i18n "edit_note" }}</p>
+  </article>
+</div>
+{{ end }}

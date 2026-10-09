@@ -1,0 +1,28 @@
+[nav_features]
+other = "Fonctionnalités"
+[nav_shop]
+other = "En atelier"
+[nav_docs]
+other = "Documentation"
+[guide]
+other = "Guide d’utilisation"
+[on_this_page]
+other = "Sur cette page"
+[prev]
+other = "Précédent"
+[next]
+other = "Suivant"
+[search_placeholder]
+other = "Filtrer le guide…"
+[menu]
+other = "Menu"
+[guide_contents]
+other = "Sommaire"
+[footer_note]
+other = "woodCAM est en développement actif. La disponibilité et les licences seront annoncées ici."
+[not_found]
+other = "Cette page n’existe pas."
+[back_home]
+other = "Retour à l’accueil"
+[edit_note]
+other = "Ce guide est celui que woodCAM ouvre avec F1, et il fonctionne hors ligne dans l’application."

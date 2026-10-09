@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="woodCAM">
+  <title>woodCAM</title>
+  <!-- The mark. Two lengths of stock cut at 45 degrees and offset along the
+       joint line, with the dowel holes drilled through both. An L-shaped silhouette
+       reads at any size; the holes are the detail that says the parts are meant to be
+       made, not only drawn. -->
+  <g transform="translate(25.81,25.81) scale(1.0219)" fill-rule="evenodd">
+    <path d="M1.77,-1.77 L201.77,-1.77 L201.77,54.23 L57.77,54.23 Z
+             M140.77,24.23 a11,11 0 1,0 22,0 a11,11 0 1,0 -22,0 Z" fill="#D79A57"/>
+    <path d="M-1.77,1.77 L54.23,57.77 L54.23,201.77 L-1.77,201.77 Z
+             M13.23,151.77 a11,11 0 1,0 22,0 a11,11 0 1,0 -22,0 Z" fill="#8A5A32"/>
+  </g>
+</svg>

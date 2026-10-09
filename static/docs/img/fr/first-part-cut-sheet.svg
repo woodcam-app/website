@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="922" viewBox="0 0 940 922" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="60" y="20" font-size="18" font-weight="bold" fill="#222">FICHE DE DÉBIT : Side panel</text>
+<text x="60" y="44" font-size="13" font-weight="normal" fill="#222">Débiter 1 pièce en contreplaqué bouleau, 18 mm d’épaisseur</text>
+<text x="60" y="84" font-size="14" font-weight="bold" fill="#222">1. Débiter le brut</text>
+<g class="dim" data-label="600 mm"><line x1="60" y1="119" x2="60" y2="96" stroke="#222" stroke-width="0.6"/><line x1="700" y1="119" x2="700" y2="96" stroke="#222" stroke-width="0.6"/><line x1="60" y1="100" x2="700" y2="100" stroke="#222" stroke-width="0.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="380" y="96" font-size="12" text-anchor="middle" fill="#222">600 mm</text></g>
+<g class="dim" data-label="300 mm"><line x1="57" y1="122" x2="34" y2="122" stroke="#222" stroke-width="0.6"/><line x1="57" y1="442" x2="34" y2="442" stroke="#222" stroke-width="0.6"/><line x1="38" y1="122" x2="38" y2="442" stroke="#222" stroke-width="0.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="34" y="282" font-size="12" text-anchor="middle" fill="#222" transform="rotate(-90 34 282)">300 mm</text></g>
+<rect class="blank" x="60" y="122" width="640" height="320" fill="none" stroke="#222" stroke-width="1.5"/>
+<line class="grain" x1="188" y1="282" x2="572" y2="282" stroke="#222" stroke-width="1" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="380" y="274" font-size="12" text-anchor="middle" fill="#222">fil dans la longueur (600 mm)</text>
+<text x="60" y="490" font-size="14" font-weight="bold" fill="#222">2. Défoncer, face marquée vers soi</text>
+<rect class="routed" x="60" y="512" width="640" height="320" fill="none" stroke="#222" stroke-width="1.5"/>
+<g class="marks"><line x1="60" y1="512" x2="60" y2="832" stroke="#c2410c" stroke-width="3"/><line x1="60" y1="512" x2="700" y2="512" stroke="#c2410c" stroke-width="3"/><text x="73" y="672" font-size="11" fill="#c2410c" transform="rotate(-90 73 672)" text-anchor="middle">bout marqué</text><text x="380" y="526" font-size="11" fill="#c2410c" text-anchor="middle">chant marqué</text></g>
+<rect class="channel" data-channel="0" x="60" y="812.8" width="640" height="6.4" fill="#e7e5e4" stroke="#222" stroke-width="1"/>
+<text x="63" y="809.8" font-size="12" font-weight="bold" fill="#222">1</text>
+<g class="dim" data-label="12 mm"><line x1="697" y1="832" x2="718" y2="832" stroke="#222" stroke-width="0.6"/><line x1="697" y1="819.2" x2="718" y2="819.2" stroke="#222" stroke-width="0.6"/><line x1="722" y1="832" x2="722" y2="819.2" stroke="#222" stroke-width="0.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="718" y="825.6" font-size="12" text-anchor="middle" fill="#222" transform="rotate(-90 718 825.6)">12 mm</text></g>
+<g class="dim" data-label="6 mm"><line x1="697" y1="819.2" x2="718" y2="819.2" stroke="#222" stroke-width="0.6"/><line x1="697" y1="812.8" x2="718" y2="812.8" stroke="#222" stroke-width="0.6"/><line x1="722" y1="819.2" x2="722" y2="812.8" stroke="#222" stroke-width="0.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="718" y="816" font-size="12" text-anchor="middle" fill="#222" transform="rotate(-90 718 816)">6 mm</text></g>
+<text class="setup" x="60" y="856" font-size="12" fill="#222">1. Back groove : rainure de 6 mm de large, 8 mm de profondeur, dans la face marquée, traversante, d’un bout à l’autre (600 mm)</text>
+<text class="setup" x="74" y="872" font-size="12" fill="#222">défonceuse, fraise droite de 6 mm, 8 mm de profondeur, guide à 12 mm de la fraise, contre le chant opposé au chant marqué</text>
+</svg>

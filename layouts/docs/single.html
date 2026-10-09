@@ -1,0 +1,25 @@
+{{ define "main" }}
+<div class="docs-shell wrap">
+  <aside class="docs-side">{{ partial "docs-nav.html" . }}</aside>
+  <article class="docs-body prose">
+    <p class="eyebrow">{{ with .Params.group }}{{ . }}{{ else }}{{ i18n "guide" }}{{ end }}</p>
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    {{ $ordered := slice }}
+    {{ range partialCached "docs-groups.html" site.Language.Lang site.Language.Lang }}{{ range .pages }}{{ $ordered = $ordered | append . }}{{ end }}{{ end }}
+    {{ $prev := false }}{{ $next := false }}{{ $seen := false }}
+    {{ range $ordered }}
+      {{ if $seen }}{{ if not $next }}{{ $next = . }}{{ end }}{{ end }}
+      {{ if eq . $ }}{{ $seen = true }}{{ end }}
+      {{ if not $seen }}{{ $prev = . }}{{ end }}
+    {{ end }}
+    <nav class="pager">
+      {{ with $prev }}<a class="prev" href="{{ .RelPermalink }}"><small>{{ i18n "prev" }}</small>{{ .Title }}</a>{{ else }}<span></span>{{ end }}
+      {{ with $next }}<a class="next" href="{{ .RelPermalink }}"><small>{{ i18n "next" }}</small>{{ .Title }}</a>{{ end }}
+    </nav>
+  </article>
+  <aside class="docs-toc">
+    {{ if .TableOfContents }}<p class="docs-group-title">{{ i18n "on_this_page" }}</p>{{ .TableOfContents }}{{ end }}
+  </aside>
+</div>
+{{ end }}

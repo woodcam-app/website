@@ -1,0 +1,207 @@
+hero:
+  eyebrow: CAD/CAM for wooden furniture
+  title: Design it the way the shop builds it.
+  lead: >-
+    woodCAM models furniture with the operations a woodworker actually runs — grooves,
+    rabbets, dados, dowels, drilled holes — and turns the design into cut sheets,
+    drawings, assembly steps and CNC programs you can take to the bench.
+  primary: See it work
+  secondary: Read the user guide
+  meta: Linux and Windows · Works offline · Millimetres or inches · English and French
+
+pillars:
+  - title: Named operations, not anonymous cuts
+    text: >-
+      A groove is a Groove. Because the model knows what each cut is, the cut sheet can
+      say “router, 12 mm fence” instead of “extruded cut 3”.
+  - title: A history you can change
+    text: >-
+      Sketch, extrude, cut, drill. Change one size, or a named parameter, and every
+      feature after it is rebuilt — on a single board or a whole kitchen.
+  - title: The shop at the other end
+    text: >-
+      Cut list, stock layout, saw sequence, drawings, drilling guide, labels, G-code,
+      assembly booklet and quote — all from the one model.
+
+flow:
+  title: From the first line to the last screw
+  steps:
+    - name: Sketch
+      text: Draw the profile to size, with snaps, constraints and dimensions.
+    - name: Model
+      text: Extrude it into a board, then groove, rabbet, drill and pocket it.
+    - name: Assemble
+      text: Mate the parts, add the joinery and the hardware, check for clashes.
+    - name: Make
+      text: Print the shop documents, nest the sheets and send the programs.
+
+features_title: What it does
+features_lead: Every clip below is the woodCAM interface itself, recorded on the example parts from the user guide.
+
+features:
+  - id: sketch
+    video: sketch
+    kicker: Sketching
+    title: Sketch to size
+    text: >-
+      Lines, rectangles, arcs, splines and ellipses snap to points, midpoints and
+      guides. Dimensions are typed as numbers, expressions or parameter names, and the
+      solver keeps the sketch to them. A DXF drawing comes in healed: gaps closed, doubles
+      dropped, anything wider flagged in red.
+    points:
+      - Constraints and driving dimensions
+      - Trim, extend, offset and fillet
+      - DXF import with gap healing
+    doc: sketching
+  - id: operations
+    video: operations
+    kicker: Woodworking operations
+    title: Grooves, rabbets and dados by name
+    text: >-
+      Pick a face and an edge, give the width and the depth: the groove is previewed
+      before it is cut, and stays a groove all the way to the machine. A fillet that
+      OpenCascade cannot make fails on its own and leaves the rest of the part intact.
+    points:
+      - Groove, rabbet, dado, pocket, circular groove
+      - Drilled holes and 32 mm line boring
+      - Patterns and mirror
+    doc: operations
+  - id: assembly
+    video: assembly
+    kicker: Assemblies and joinery
+    title: Assemblies that know their joints
+    text: >-
+      Place parts and mate them — coincident, concentric, parallel, distance, weld.
+      Add dowels, mortise and tenon, pocket screws, biscuits, Dominos or dovetails, and
+      each part is drilled and cut to match. Explode the view, check for interference,
+      nest a drawer from its own file inside a chest.
+    points:
+      - Mates, exploded view, interference check
+      - Joinery and carcass hardware
+      - Sub-assemblies and configurations
+    doc: assemblies
+  - id: cabinet
+    video: cabinet
+    kicker: Generators
+    title: A whole cabinet from its sizes
+    text: >-
+      Give the width, height and depth: woodCAM builds the carcass — base, wall or tall —
+      with its back in a groove, shelf-pin rows, drawers on the 32 mm series, slab or
+      frame-and-panel doors with a raised panel, and a face frame if you want one.
+    points:
+      - Base, wall and tall carcasses
+      - Drawer banks and doors
+      - Face frames and shelf pins
+    doc: cabinet
+  - id: shop
+    video: shop
+    kicker: Shop output
+    title: Documents you can follow at the bench
+    text: >-
+      Every part gets a cut sheet that names the tool and the fence setting for each
+      operation, and a dimensioned drawing. Sheets and boards are laid out on real stock,
+      cut in a saw sequence with the fence list, and labelled piece by piece.
+    points:
+      - Cut sheets and drawings, DXF and PDF
+      - Stock layout, saw sequence, grain matching
+      - Labels and the illustrated assembly guide
+    doc: shop
+  - id: cnc
+    video: cnc
+    kicker: CNC
+    title: G-code from the same model
+    text: >-
+      The tool library holds your bits and drills. woodCAM plans the toolpaths, shows
+      them over the part, simulates them in the blank with the cycle time, and writes one
+      program per setup for GRBL, LinuxCNC or Mach3 — or nests a whole job on sheets.
+    points:
+      - Toolpath preview and simulation
+      - Sheet nesting, one program per sheet
+      - Two-sided machining on dowel pins
+    doc: cnc
+  - id: presentation
+    video: presentation
+    kicker: Presentation
+    title: Show it before it is built
+    text: >-
+      Parts are drawn in real wood species, painted surfaces in any colour. Set the
+      backdrop, put the piece in a furnished room, render a still, and send the customer
+      a quote priced line by line.
+    points:
+      - Wood materials and colours
+      - Room preview and rendered stills
+      - Costing and quote PDF
+    doc: presentation
+
+more_title: And the details a woodworker checks
+more:
+  - title: Wood movement
+    text: Warns when solid wood is glued or screwed across its grain.
+    doc: checks
+  - title: Shelf sag
+    text: Computes a shelf’s deflection under its load before you build it.
+    doc: checks
+  - title: Costing and quotes
+    text: Stock, banding, hardware, CNC time and labour, priced and printed.
+    doc: costing
+  - title: Parameters and configurations
+    text: One design in several sizes, from a table of named values.
+    doc: configurations
+  - title: Edge banding
+    text: Banded edges, and the size to saw so the part ends at size.
+    doc: edge-banding
+  - title: STEP and STL
+    text: Open supplier parts and assemblies; export a part for other CAD.
+    doc: import
+  - title: Templates
+    text: Routing and drilling jigs from a sketch, printed full size.
+    doc: templates
+  - title: Drilling guide
+    text: Every hole walked one setup at a time, as a PDF for the bench.
+    doc: drilling-guide
+  - title: Inches as fractions
+    text: Work in millimetres or inches, read as the fractions on your tape.
+    doc: getting-started
+  - title: A part never lost
+    text: A failed feature is marked, not fatal; autosave brings work back after a crash.
+    doc: troubleshooting
+
+gallery_title: Real shop output
+gallery_lead: Drawn by woodCAM from the guide’s example cabinet — not mock-ups.
+gallery:
+  - img: docs/img/en/shop-cut-sheet.svg
+    caption: Cut sheet — every operation with its tool and setting
+  - img: docs/img/en/shop-drawing.svg
+    caption: Part drawing, dimensioned
+  - img: docs/img/en/shop-stock-layout.svg
+    caption: Stock layout on full sheets
+  - img: docs/img/en/cabinet-assembly-drawing.svg
+    caption: Assembly drawing and bill of materials
+  - img: docs/img/en/saw-sequence.svg
+    caption: Saw sequence, rips before crosscuts
+  - img: docs/img/en/labels-roll.svg
+    caption: Part labels for a thermal roll
+
+tech:
+  title: A desktop application, built to last
+  text: >-
+    woodCAM is a native application for Linux and Windows, with a Rust core around the
+    OpenCascade geometry kernel. A file stores the design’s history, not frozen
+    geometry, so it can always be rebuilt and changed. Everything runs on your machine;
+    no account, no connection needed in the shop.
+  facts:
+    - value: Rust + OpenCascade
+      label: geometry kernel
+    - value: 100 %
+      label: offline — no account, no cloud
+    - value: 2
+      label: languages, interface and guide
+    - value: 30+
+      label: illustrated guide pages
+
+soon:
+  title: Coming soon
+  text: >-
+    woodCAM is being readied for release. In the meantime, the complete user guide shows
+    everything it does, step by step.
+  cta: Open the user guide

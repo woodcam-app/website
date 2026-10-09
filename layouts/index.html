@@ -1,0 +1,107 @@
+{{ define "main" }}
+{{ $d := index site.Data.home site.Language.Lang }}
+{{ $docs := site.GetPage "/docs" }}
+<section class="hero">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow">{{ $d.hero.eyebrow }}</p>
+      <h1>{{ $d.hero.title }}</h1>
+      <p class="lead">{{ $d.hero.lead }}</p>
+      <div class="ctas">
+        <a class="btn" href="#features">{{ $d.hero.primary }}</a>
+        <a class="btn ghost" href="{{ $docs.RelPermalink }}">{{ $d.hero.secondary }} →</a>
+      </div>
+      <p class="hero-meta">{{ $d.hero.meta }}</p>
+    </div>
+    {{ partial "video.html" (dict "name" "overview" "label" $d.hero.title "class" "hero-clip") }}
+  </div>
+</section>
+
+<section class="pillars wrap">
+  {{ range $i, $p := $d.pillars }}
+  <article class="pillar">
+    <span class="num">0{{ add $i 1 }}</span>
+    <h2>{{ $p.title }}</h2>
+    <p>{{ $p.text }}</p>
+  </article>
+  {{ end }}
+</section>
+
+<section class="flow">
+  <div class="wrap">
+    <h2 class="section-title">{{ $d.flow.title }}</h2>
+    <ol class="steps">
+      {{ range $d.flow.steps }}<li><b>{{ .name }}</b><span>{{ .text }}</span></li>{{ end }}
+    </ol>
+  </div>
+</section>
+
+<section id="features" class="features wrap">
+  <header class="section-head">
+    <h2 class="section-title">{{ $d.features_title }}</h2>
+    <p class="muted">{{ $d.features_lead }}</p>
+  </header>
+  {{ range $i, $f := $d.features }}
+  <article class="feature{{ if modBool $i 2 }}{{ else }} flip{{ end }}" id="{{ $f.id }}">
+    <div class="feature-copy">
+      <p class="eyebrow">{{ $f.kicker }}</p>
+      <h3>{{ $f.title }}</h3>
+      <p>{{ $f.text }}</p>
+      <ul class="ticks">{{ range $f.points }}<li>{{ . }}</li>{{ end }}</ul>
+      {{ with site.GetPage (printf "/docs/%s" $f.doc) }}<a class="more" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+    </div>
+    {{ partial "video.html" (dict "name" $f.video "label" $f.title) }}
+  </article>
+  {{ end }}
+</section>
+
+<section class="details">
+  <div class="wrap">
+    <h2 class="section-title">{{ $d.more_title }}</h2>
+    <div class="cards">
+      {{ range $d.more }}
+      {{ $p := site.GetPage (printf "/docs/%s" .doc) }}
+      <a class="card" href="{{ with $p }}{{ .RelPermalink }}{{ end }}">
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+      </a>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<section id="shop" class="gallery wrap">
+  <header class="section-head">
+    <h2 class="section-title">{{ $d.gallery_title }}</h2>
+    <p class="muted">{{ $d.gallery_lead }}</p>
+  </header>
+  <div class="sheets">
+    {{ range $d.gallery }}
+    <figure class="sheet">
+      <a href="{{ .img | relURL }}" target="_blank" rel="noopener"><img src="{{ .img | relURL }}" alt="{{ .caption }}" loading="lazy"></a>
+      <figcaption>{{ .caption }}</figcaption>
+    </figure>
+    {{ end }}
+  </div>
+</section>
+
+<section class="tech">
+  <div class="wrap tech-in">
+    <div>
+      <h2 class="section-title">{{ $d.tech.title }}</h2>
+      <p>{{ $d.tech.text }}</p>
+    </div>
+    <dl class="facts">
+      {{ range $d.tech.facts }}<div><dt>{{ .value }}</dt><dd>{{ .label }}</dd></div>{{ end }}
+    </dl>
+  </div>
+</section>
+
+<section class="soon wrap">
+  <img src="{{ "img/mark.svg" | relURL }}" alt="" width="96" height="96">
+  <h2>{{ $d.soon.title }}</h2>
+  <p>{{ $d.soon.text }}</p>
+  <a class="btn" href="{{ $docs.RelPermalink }}">{{ $d.soon.cta }} →</a>
+</section>
+{{ end }}

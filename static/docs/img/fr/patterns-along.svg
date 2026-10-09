@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="258mm" height="203.6mm" viewBox="0 0 258 203.6" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0,2 L10,5 L0,8 z" fill="#222"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="15" y="20" font-size="5" font-weight="bold" text-anchor="start" fill="#222">PLAN : Arched rail</text>
+<g class="view" data-view="front" data-scale="5">
+<line class="hidden" x1="100.65" y1="41" x2="100.65" y2="44.6" stroke="#222" stroke-width="0.25" stroke-dasharray="2 1"/>
+<line class="hidden" x1="175.34" y1="41" x2="175.34" y2="44.6" stroke="#222" stroke-width="0.25" stroke-dasharray="2 1"/>
+<line class="hidden" x1="119.03" y1="41" x2="119.03" y2="44.6" stroke="#222" stroke-width="0.25" stroke-dasharray="2 1"/>
+<line class="hidden" x1="158.28" y1="41" x2="158.28" y2="44.6" stroke="#222" stroke-width="0.25" stroke-dasharray="2 1"/>
+<line class="hidden" x1="138.88" y1="41" x2="138.88" y2="44.6" stroke="#222" stroke-width="0.25" stroke-dasharray="2 1"/>
+<line class="hidden" x1="102.25" y1="41" x2="102.25" y2="44.6" stroke="#222" stroke-width="0.25" stroke-dasharray="2 1"/>
+<line class="hidden" x1="176.94" y1="41" x2="176.94" y2="44.6" stroke="#222" stroke-width="0.25" stroke-dasharray="2 1"/>
+<line class="hidden" x1="120.63" y1="41" x2="120.63" y2="44.6" stroke="#222" stroke-width="0.25" stroke-dasharray="2 1"/>
+<line class="hidden" x1="159.88" y1="41" x2="159.88" y2="44.6" stroke="#222" stroke-width="0.25" stroke-dasharray="2 1"/>
+<line class="hidden" x1="140.48" y1="41" x2="140.48" y2="44.6" stroke="#222" stroke-width="0.25" stroke-dasharray="2 1"/>
+<line class="visible" x1="75" y1="44.6" x2="75" y2="41" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<line class="visible" x1="195" y1="44.6" x2="195" y2="41" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<line class="visible" x1="75" y1="44.6" x2="195" y2="44.6" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<line class="visible" x1="75" y1="41" x2="195" y2="41" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+</g>
+<g class="dim" data-view="front" data-label="18 mm"><line x1="196" y1="44.6" x2="204.5" y2="44.6" stroke="#222" stroke-width="0.18"/><line x1="196" y1="41" x2="204.5" y2="41" stroke="#222" stroke-width="0.18"/><line x1="203" y1="44.6" x2="203" y2="41" stroke="#222" stroke-width="0.18" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="202" y="34.19" font-size="3.5" text-anchor="middle" fill="#222" transform="rotate(-90 202 34.19)">18 mm</text></g>
+<text x="135" y="52.6" font-size="3.5" font-weight="bold" text-anchor="middle" fill="#222">FACE</text>
+<g class="view" data-view="top" data-scale="5">
+<line class="visible" x1="75" y1="104.6" x2="195" y2="104.6" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<line class="visible" x1="75" y1="64.6" x2="75" y2="104.6" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<line class="visible" x1="195" y1="104.6" x2="195" y2="64.6" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<line class="visible" x1="195" y1="64.6" x2="75" y2="64.6" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<circle class="visible" cx="101.45" cy="90.1" r="0.8" fill="none" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<circle class="visible" cx="176.14" cy="95.58" r="0.8" fill="none" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<circle class="visible" cx="119.83" cy="82.42" r="0.8" fill="none" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<circle class="visible" cx="159.08" cy="85.3" r="0.8" fill="none" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<circle class="visible" cx="139.68" cy="80.77" r="0.8" fill="none" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+</g>
+<g class="dim" data-view="top" data-label="132.255 mm"><line x1="75" y1="105.6" x2="75" y2="114.1" stroke="#222" stroke-width="0.18"/><line x1="101.45" y1="91.1" x2="101.45" y2="114.1" stroke="#222" stroke-width="0.18"/><line x1="75" y1="112.6" x2="101.45" y2="112.6" stroke="#222" stroke-width="0.18" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="88.23" y="111.6" font-size="3.5" text-anchor="middle" fill="#222">132.255 mm</text></g>
+<g class="dim" data-view="top" data-label="224.154 mm"><line x1="75" y1="105.6" x2="75" y2="122.1" stroke="#222" stroke-width="0.18"/><line x1="119.83" y1="83.42" x2="119.83" y2="122.1" stroke="#222" stroke-width="0.18"/><line x1="75" y1="120.6" x2="119.83" y2="120.6" stroke="#222" stroke-width="0.18" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="97.42" y="119.6" font-size="3.5" text-anchor="middle" fill="#222">224.154 mm</text></g>
+<g class="dim" data-view="top" data-label="323.404 mm"><line x1="75" y1="105.6" x2="75" y2="130.1" stroke="#222" stroke-width="0.18"/><line x1="139.68" y1="81.77" x2="139.68" y2="130.1" stroke="#222" stroke-width="0.18"/><line x1="75" y1="128.6" x2="139.68" y2="128.6" stroke="#222" stroke-width="0.18" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="107.34" y="127.6" font-size="3.5" text-anchor="middle" fill="#222">323.404 mm</text></g>
+<g class="dim" data-view="top" data-label="420.386 mm"><line x1="75" y1="105.6" x2="75" y2="138.1" stroke="#222" stroke-width="0.18"/><line x1="159.08" y1="86.3" x2="159.08" y2="138.1" stroke="#222" stroke-width="0.18"/><line x1="75" y1="136.6" x2="159.08" y2="136.6" stroke="#222" stroke-width="0.18" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="117.04" y="135.6" font-size="3.5" text-anchor="middle" fill="#222">420.386 mm</text></g>
+<g class="dim" data-view="top" data-label="505.7 mm"><line x1="75" y1="105.6" x2="75" y2="146.1" stroke="#222" stroke-width="0.18"/><line x1="176.14" y1="96.58" x2="176.14" y2="146.1" stroke="#222" stroke-width="0.18"/><line x1="75" y1="144.6" x2="176.14" y2="144.6" stroke="#222" stroke-width="0.18" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="125.57" y="143.6" font-size="3.5" text-anchor="middle" fill="#222">505.7 mm</text></g>
+<g class="dim" data-view="top" data-label="600 mm"><line x1="75" y1="105.6" x2="75" y2="154.1" stroke="#222" stroke-width="0.18"/><line x1="195" y1="105.6" x2="195" y2="154.1" stroke="#222" stroke-width="0.18"/><line x1="75" y1="152.6" x2="195" y2="152.6" stroke="#222" stroke-width="0.18" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="135" y="151.6" font-size="3.5" text-anchor="middle" fill="#222">600 mm</text></g>
+<g class="dim" data-view="top" data-label="45.1 mm"><line x1="196" y1="104.6" x2="204.5" y2="104.6" stroke="#222" stroke-width="0.18"/><line x1="177.14" y1="95.58" x2="204.5" y2="95.58" stroke="#222" stroke-width="0.18"/><line x1="203" y1="104.6" x2="203" y2="95.58" stroke="#222" stroke-width="0.18" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="202" y="86.84" font-size="3.5" text-anchor="middle" fill="#222" transform="rotate(-90 202 86.84)">45.1 mm</text></g>
+<g class="dim" data-view="top" data-label="72.494 mm"><line x1="196" y1="104.6" x2="212.5" y2="104.6" stroke="#222" stroke-width="0.18"/><line x1="102.45" y1="90.1" x2="212.5" y2="90.1" stroke="#222" stroke-width="0.18"/><line x1="211" y1="104.6" x2="211" y2="90.1" stroke="#222" stroke-width="0.18" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="210" y="79.44" font-size="3.5" text-anchor="middle" fill="#222" transform="rotate(-90 210 79.44)">72.494 mm</text></g>
+<g class="dim" data-view="top" data-label="96.484 mm"><line x1="196" y1="104.6" x2="220.5" y2="104.6" stroke="#222" stroke-width="0.18"/><line x1="160.08" y1="85.3" x2="220.5" y2="85.3" stroke="#222" stroke-width="0.18"/><line x1="219" y1="104.6" x2="219" y2="85.3" stroke="#222" stroke-width="0.18" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="218" y="74.64" font-size="3.5" text-anchor="middle" fill="#222" transform="rotate(-90 218 74.64)">96.484 mm</text></g>
+<g class="dim" data-view="top" data-label="110.879 mm"><line x1="196" y1="104.6" x2="228.5" y2="104.6" stroke="#222" stroke-width="0.18"/><line x1="120.83" y1="82.42" x2="228.5" y2="82.42" stroke="#222" stroke-width="0.18"/><line x1="227" y1="104.6" x2="227" y2="82.42" stroke="#222" stroke-width="0.18" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="226" y="93.51" font-size="3.5" text-anchor="middle" fill="#222" transform="rotate(-90 226 93.51)">110.879 mm</text></g>
+<g class="dim" data-view="top" data-label="119.143 mm"><line x1="196" y1="104.6" x2="236.5" y2="104.6" stroke="#222" stroke-width="0.18"/><line x1="140.68" y1="80.77" x2="236.5" y2="80.77" stroke="#222" stroke-width="0.18"/><line x1="235" y1="104.6" x2="235" y2="80.77" stroke="#222" stroke-width="0.18" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="234" y="92.69" font-size="3.5" text-anchor="middle" fill="#222" transform="rotate(-90 234 92.69)">119.143 mm</text></g>
+<g class="dim" data-view="top" data-label="200 mm"><line x1="196" y1="104.6" x2="244.5" y2="104.6" stroke="#222" stroke-width="0.18"/><line x1="196" y1="64.6" x2="244.5" y2="64.6" stroke="#222" stroke-width="0.18"/><line x1="243" y1="104.6" x2="243" y2="64.6" stroke="#222" stroke-width="0.18" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="242" y="84.6" font-size="3.5" text-anchor="middle" fill="#222" transform="rotate(-90 242 84.6)">200 mm</text></g>
+<g class="centre"><line x1="173.84" y1="95.58" x2="178.44" y2="95.58" stroke="#222" stroke-width="0.18"/><line x1="176.14" y1="93.28" x2="176.14" y2="97.88" stroke="#222" stroke-width="0.18"/></g>
+<g class="centre"><line x1="156.78" y1="85.3" x2="161.38" y2="85.3" stroke="#222" stroke-width="0.18"/><line x1="159.08" y1="83" x2="159.08" y2="87.6" stroke="#222" stroke-width="0.18"/></g>
+<g class="centre"><line x1="137.38" y1="80.77" x2="141.98" y2="80.77" stroke="#222" stroke-width="0.18"/><line x1="139.68" y1="78.47" x2="139.68" y2="83.07" stroke="#222" stroke-width="0.18"/></g>
+<g class="centre"><line x1="117.53" y1="82.42" x2="122.13" y2="82.42" stroke="#222" stroke-width="0.18"/><line x1="119.83" y1="80.12" x2="119.83" y2="84.72" stroke="#222" stroke-width="0.18"/></g>
+<g class="centre"><line x1="99.15" y1="90.1" x2="103.75" y2="90.1" stroke="#222" stroke-width="0.18"/><line x1="101.45" y1="87.8" x2="101.45" y2="92.4" stroke="#222" stroke-width="0.18"/></g>
+<g class="callout" data-view="top" data-label="5× ⌀ 8 mm, traversant"><polyline points="176.71,95.01 182.71,89.01 184.71,89.01" fill="none" stroke="#222" stroke-width="0.18" marker-start="url(#arrow)"/><text x="185.71" y="90.21" font-size="3.5" fill="#222">5× ⌀ 8 mm, traversant</text></g>
+<text x="135" y="160.6" font-size="3.5" font-weight="bold" text-anchor="middle" fill="#222">DESSUS</text>
+<g class="view" data-view="right" data-scale="5">
+<line class="hidden" x1="28.7" y1="41" x2="28.7" y2="44.6" stroke="#222" stroke-width="0.25" stroke-dasharray="2 1"/>
+<line class="hidden" x1="30.3" y1="41" x2="30.3" y2="44.6" stroke="#222" stroke-width="0.25" stroke-dasharray="2 1"/>
+<line class="hidden" x1="23.22" y1="41" x2="23.22" y2="44.6" stroke="#222" stroke-width="0.25" stroke-dasharray="2 1"/>
+<line class="hidden" x1="24.82" y1="41" x2="24.82" y2="44.6" stroke="#222" stroke-width="0.25" stroke-dasharray="2 1"/>
+<line class="hidden" x1="36.38" y1="41" x2="36.38" y2="44.6" stroke="#222" stroke-width="0.25" stroke-dasharray="2 1"/>
+<line class="hidden" x1="37.98" y1="41" x2="37.98" y2="44.6" stroke="#222" stroke-width="0.25" stroke-dasharray="2 1"/>
+<line class="hidden" x1="33.5" y1="41" x2="33.5" y2="44.6" stroke="#222" stroke-width="0.25" stroke-dasharray="2 1"/>
+<line class="hidden" x1="35.1" y1="41" x2="35.1" y2="44.6" stroke="#222" stroke-width="0.25" stroke-dasharray="2 1"/>
+<line class="hidden" x1="38.03" y1="41" x2="38.03" y2="44.6" stroke="#222" stroke-width="0.25" stroke-dasharray="2 1"/>
+<line class="hidden" x1="39.63" y1="41" x2="39.63" y2="44.6" stroke="#222" stroke-width="0.25" stroke-dasharray="2 1"/>
+<line class="visible" x1="15" y1="44.6" x2="15" y2="41" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<line class="visible" x1="55" y1="44.6" x2="55" y2="41" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<line class="visible" x1="15" y1="44.6" x2="55" y2="44.6" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+<line class="visible" x1="15" y1="41" x2="55" y2="41" stroke="#222" stroke-width="0.5" stroke-linecap="round"/>
+</g>
+<text x="35" y="52.6" font-size="3.5" font-weight="bold" text-anchor="middle" fill="#222">CÔTÉ DROIT</text>
+<rect class="title-block" x="153" y="164.6" width="90" height="24" fill="none" stroke="#222" stroke-width="0.5"/>
+<text class="title" x="156" y="169.12" font-size="3.3" font-weight="bold" fill="#222">Arched rail</text>
+<text class="title" x="156" y="173.52" font-size="3.3" font-weight="normal" fill="#222">chêne</text>
+<text class="title" x="156" y="177.92" font-size="3.3" font-weight="normal" fill="#222">Échelle 1:5</text>
+<text class="title" x="156" y="182.32" font-size="3.3" font-weight="normal" fill="#222">Projection européenne</text>
+<text class="title" x="156" y="186.72" font-size="3.3" font-weight="normal" fill="#222">Cotes en millimètres</text>
+</svg>

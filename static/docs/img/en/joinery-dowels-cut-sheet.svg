@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="711.43" height="1582" viewBox="0 0 711.43 1582" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="60" y="20" font-size="18" font-weight="bold" fill="#222">CUT SHEET: Left side</text>
+<text x="60" y="44" font-size="13" font-weight="normal" fill="#222">Cut 1 piece of birch plywood, 18 mm thick</text>
+<text x="60" y="84" font-size="14" font-weight="bold" fill="#222">1. Cut the blank</text>
+<g class="dim" data-label="720 mm"><line x1="60" y1="119" x2="60" y2="96" stroke="#222" stroke-width="0.6"/><line x1="471.43" y1="119" x2="471.43" y2="96" stroke="#222" stroke-width="0.6"/><line x1="60" y1="100" x2="471.43" y2="100" stroke="#222" stroke-width="0.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="265.71" y="96" font-size="12" text-anchor="middle" fill="#222">720 mm</text></g>
+<g class="dim" data-label="560 mm"><line x1="57" y1="122" x2="34" y2="122" stroke="#222" stroke-width="0.6"/><line x1="57" y1="442" x2="34" y2="442" stroke="#222" stroke-width="0.6"/><line x1="38" y1="122" x2="38" y2="442" stroke="#222" stroke-width="0.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="34" y="282" font-size="12" text-anchor="middle" fill="#222" transform="rotate(-90 34 282)">560 mm</text></g>
+<rect class="blank" x="60" y="122" width="411.43" height="320" fill="none" stroke="#222" stroke-width="1.5"/>
+<line class="grain" x1="142.29" y1="282" x2="389.14" y2="282" stroke="#222" stroke-width="1" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="265.71" y="274" font-size="12" text-anchor="middle" fill="#222">grain along the 720 mm length</text>
+<text x="60" y="490" font-size="14" font-weight="bold" fill="#222">2. Drill, looking at the marked face</text>
+<rect class="drilled" x="60" y="512" width="411.43" height="320" fill="none" stroke="#222" stroke-width="1.5"/>
+<g class="marks"><line x1="60" y1="512" x2="60" y2="832" stroke="#c2410c" stroke-width="3"/><line x1="60" y1="512" x2="471.43" y2="512" stroke="#c2410c" stroke-width="3"/><text x="73" y="672" font-size="11" fill="#c2410c" transform="rotate(-90 73 672)" text-anchor="middle">marked end</text><text x="265.71" y="526" font-size="11" fill="#c2410c" text-anchor="middle">marked edge</text></g>
+<circle class="hole" data-hole="0" cx="65.14" cy="557.71" r="2.29" fill="none" stroke="#222" stroke-width="1.2"/>
+<text x="70.43" y="553.43" font-size="12" font-weight="bold" fill="#222">A</text>
+<circle class="hole" data-hole="1" cx="65.14" cy="630.86" r="2.29" fill="none" stroke="#222" stroke-width="1.2"/>
+<text x="70.43" y="626.57" font-size="12" font-weight="bold" fill="#222">B</text>
+<circle class="hole" data-hole="2" cx="65.14" cy="704" r="2.29" fill="none" stroke="#222" stroke-width="1.2"/>
+<text x="70.43" y="699.71" font-size="12" font-weight="bold" fill="#222">C</text>
+<circle class="hole" data-hole="3" cx="65.14" cy="777.14" r="2.29" fill="none" stroke="#222" stroke-width="1.2"/>
+<text x="70.43" y="772.86" font-size="12" font-weight="bold" fill="#222">D</text>
+<circle class="hole" data-hole="4" cx="466.29" cy="557.71" r="2.29" fill="none" stroke="#222" stroke-width="1.2"/>
+<text x="471.57" y="553.43" font-size="12" font-weight="bold" fill="#222">E</text>
+<circle class="hole" data-hole="5" cx="466.29" cy="630.86" r="2.29" fill="none" stroke="#222" stroke-width="1.2"/>
+<text x="471.57" y="626.57" font-size="12" font-weight="bold" fill="#222">F</text>
+<circle class="hole" data-hole="6" cx="466.29" cy="704" r="2.29" fill="none" stroke="#222" stroke-width="1.2"/>
+<text x="471.57" y="699.71" font-size="12" font-weight="bold" fill="#222">G</text>
+<circle class="hole" data-hole="7" cx="466.29" cy="777.14" r="2.29" fill="none" stroke="#222" stroke-width="1.2"/>
+<text x="471.57" y="772.86" font-size="12" font-weight="bold" fill="#222">H</text>
+<text x="60" y="862" font-size="12" font-weight="bold" fill="#222"></text>
+<text x="100" y="862" font-size="12" font-weight="bold" fill="#222">from marked end</text>
+<text x="250" y="862" font-size="12" font-weight="bold" fill="#222">from marked edge</text>
+<text x="400" y="862" font-size="12" font-weight="bold" fill="#222">hole</text>
+<text class="row" x="60" y="880" font-size="12" fill="#222">A</text>
+<text class="row" x="100" y="880" font-size="12" fill="#222">9 mm</text>
+<text class="row" x="250" y="880" font-size="12" fill="#222">80 mm</text>
+<text class="row" x="400" y="880" font-size="12" fill="#222">8 mm brad point bit, 12 mm deep</text>
+<text class="row" x="60" y="898" font-size="12" fill="#222">B</text>
+<text class="row" x="100" y="898" font-size="12" fill="#222">9 mm</text>
+<text class="row" x="250" y="898" font-size="12" fill="#222">208 mm</text>
+<text class="row" x="400" y="898" font-size="12" fill="#222">8 mm brad point bit, 12 mm deep</text>
+<text class="row" x="60" y="916" font-size="12" fill="#222">C</text>
+<text class="row" x="100" y="916" font-size="12" fill="#222">9 mm</text>
+<text class="row" x="250" y="916" font-size="12" fill="#222">336 mm</text>
+<text class="row" x="400" y="916" font-size="12" fill="#222">8 mm brad point bit, 12 mm deep</text>
+<text class="row" x="60" y="934" font-size="12" fill="#222">D</text>
+<text class="row" x="100" y="934" font-size="12" fill="#222">9 mm</text>
+<text class="row" x="250" y="934" font-size="12" fill="#222">464 mm</text>
+<text class="row" x="400" y="934" font-size="12" fill="#222">8 mm brad point bit, 12 mm deep</text>
+<text class="row" x="60" y="952" font-size="12" fill="#222">E</text>
+<text class="row" x="100" y="952" font-size="12" fill="#222">711 mm</text>
+<text class="row" x="250" y="952" font-size="12" fill="#222">80 mm</text>
+<text class="row" x="400" y="952" font-size="12" fill="#222">8 mm brad point bit, 12 mm deep</text>
+<text class="row" x="60" y="970" font-size="12" fill="#222">F</text>
+<text class="row" x="100" y="970" font-size="12" fill="#222">711 mm</text>
+<text class="row" x="250" y="970" font-size="12" fill="#222">208 mm</text>
+<text class="row" x="400" y="970" font-size="12" fill="#222">8 mm brad point bit, 12 mm deep</text>
+<text class="row" x="60" y="988" font-size="12" fill="#222">G</text>
+<text class="row" x="100" y="988" font-size="12" fill="#222">711 mm</text>
+<text class="row" x="250" y="988" font-size="12" fill="#222">336 mm</text>
+<text class="row" x="400" y="988" font-size="12" fill="#222">8 mm brad point bit, 12 mm deep</text>
+<text class="row" x="60" y="1006" font-size="12" fill="#222">H</text>
+<text class="row" x="100" y="1006" font-size="12" fill="#222">711 mm</text>
+<text class="row" x="250" y="1006" font-size="12" fill="#222">464 mm</text>
+<text class="row" x="400" y="1006" font-size="12" fill="#222">8 mm brad point bit, 12 mm deep</text>
+<text x="60" y="1054" font-size="14" font-weight="bold" fill="#222">3. Rout, looking at the marked face</text>
+<rect class="routed" x="60" y="1076" width="411.43" height="320" fill="none" stroke="#222" stroke-width="1.5"/>
+<g class="marks"><line x1="60" y1="1076" x2="60" y2="1396" stroke="#c2410c" stroke-width="3"/><line x1="60" y1="1076" x2="471.43" y2="1076" stroke="#c2410c" stroke-width="3"/><text x="73" y="1236" font-size="11" fill="#c2410c" transform="rotate(-90 73 1236)" text-anchor="middle">marked end</text><text x="265.71" y="1090" font-size="11" fill="#c2410c" text-anchor="middle">marked edge</text></g>
+<rect class="channel" data-channel="0" x="60" y="1386.86" width="411.43" height="3.43" fill="#e7e5e4" stroke="#222" stroke-width="1"/>
+<text x="63" y="1383.86" font-size="12" font-weight="bold" fill="#222">1</text>
+<g class="dim" data-label="10 mm"><line x1="468.43" y1="1396" x2="489.43" y2="1396" stroke="#222" stroke-width="0.6"/><line x1="468.43" y1="1390.29" x2="489.43" y2="1390.29" stroke="#222" stroke-width="0.6"/><line x1="493.43" y1="1396" x2="493.43" y2="1390.29" stroke="#222" stroke-width="0.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="489.43" y="1393.14" font-size="12" text-anchor="middle" fill="#222" transform="rotate(-90 489.43 1393.14)">10 mm</text></g>
+<g class="dim" data-label="6 mm"><line x1="468.43" y1="1390.29" x2="489.43" y2="1390.29" stroke="#222" stroke-width="0.6"/><line x1="468.43" y1="1386.86" x2="489.43" y2="1386.86" stroke="#222" stroke-width="0.6"/><line x1="493.43" y1="1390.29" x2="493.43" y2="1386.86" stroke="#222" stroke-width="0.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="489.43" y="1388.57" font-size="12" text-anchor="middle" fill="#222" transform="rotate(-90 489.43 1388.57)">6 mm</text></g>
+<text class="setup" x="60" y="1420" font-size="12" fill="#222">1. Back groove: groove 6 mm wide, 10 mm deep, into the marked face, through, end to end (720 mm)</text>
+<text class="setup" x="74" y="1436" font-size="12" fill="#222">router, 6 mm straight bit, 10 mm deep, fence 10 mm from the bit, against the edge opposite the marked one</text>
+<text x="60" y="1486" font-size="13" fill="#b91c1c">Not drawn: shelf-pin line bores, Shelf pins (2 rows × 19 holes Ø5×12 mm at 32 mm). See the text sheet.</text>
+<text x="60" y="1534" font-size="13" fill="#b91c1c">Edge banded: saw to 720 mm × 559 mm before banding, drawn at the finished size. See the text sheet.</text>
+</svg>

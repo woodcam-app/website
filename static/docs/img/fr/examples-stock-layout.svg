@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1126" viewBox="0 0 840 1126" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="40" y="24" font-size="18" font-weight="bold" fill="#222">PLAN DE DÉBIT</text>
+<text x="40" y="48" font-size="13" font-weight="normal" fill="#222">2 panneaux · trait de scie 3.2 mm · délignage 10 mm par côté · chute 63.9 %</text>
+<text x="40" y="98" font-size="14" font-weight="bold" fill="#222">Panneau 1 : 18 mm birch plywood sheet, 2440 × 1220, chute 41.5 %</text>
+<text x="40" y="116" font-size="12" font-weight="normal" fill="#222">2440 mm × 1220 mm × 18 mm en contreplaqué bouleau, fil dans la longueur →</text>
+<rect class="stock" data-stock="0" x="40" y="126" width="760" height="380" fill="none" stroke="#222" stroke-width="1.5"/>
+<rect class="trim" x="43.11" y="129.11" width="753.77" height="373.77" fill="none" stroke="#9a9a9a" stroke-width="0.6" stroke-dasharray="4 3"/>
+<rect class="placement" data-part="0" data-copy="1" x="43.11" y="129.11" width="224.26" height="174.11" fill="#f5e9d3" stroke="#222" stroke-width="1"><title>Left side</title></rect>
+<text class="label" data-part="0" x="155.25" y="214.37" font-size="12" text-anchor="middle" fill="#222">Left side</text>
+<text class="size" data-label="720 mm × 559 mm" x="155.25" y="228.77" font-size="10.8" text-anchor="middle" fill="#222">720 mm × 559 mm</text>
+<line class="grain" x1="87.97" y1="268.41" x2="222.52" y2="268.41" stroke="#222" stroke-width="0.8" marker-end="url(#arrow)"/>
+<rect class="placement" data-part="1" data-copy="1" x="43.11" y="304.23" width="224.26" height="174.11" fill="#f5e9d3" stroke="#222" stroke-width="1"><title>Right side</title></rect>
+<text class="label" data-part="1" x="155.25" y="389.48" font-size="12" text-anchor="middle" fill="#222">Right side</text>
+<text class="size" data-label="720 mm × 559 mm" x="155.25" y="403.88" font-size="10.8" text-anchor="middle" fill="#222">720 mm × 559 mm</text>
+<line class="grain" x1="87.97" y1="443.52" x2="222.52" y2="443.52" stroke="#222" stroke-width="0.8" marker-end="url(#arrow)"/>
+<rect class="placement" data-part="2" data-copy="1" x="268.37" y="129.11" width="175.67" height="174.11" fill="#f5e9d3" stroke="#222" stroke-width="1"><title>Bottom</title></rect>
+<text class="label" data-part="2" x="356.21" y="214.37" font-size="12" text-anchor="middle" fill="#222">Bottom</text>
+<text class="size" data-label="564 mm × 559 mm" x="356.21" y="228.77" font-size="10.8" text-anchor="middle" fill="#222">564 mm × 559 mm</text>
+<line class="grain" x1="303.51" y1="268.41" x2="408.91" y2="268.41" stroke="#222" stroke-width="0.8" marker-end="url(#arrow)"/>
+<rect class="placement" data-part="3" data-copy="1" x="268.37" y="304.23" width="175.67" height="174.11" fill="#f5e9d3" stroke="#222" stroke-width="1"><title>Top</title></rect>
+<text class="label" data-part="3" x="356.21" y="389.48" font-size="12" text-anchor="middle" fill="#222">Top</text>
+<text class="size" data-label="564 mm × 559 mm" x="356.21" y="403.88" font-size="10.8" text-anchor="middle" fill="#222">564 mm × 559 mm</text>
+<line class="grain" x1="303.51" y1="443.52" x2="408.91" y2="443.52" stroke="#222" stroke-width="0.8" marker-end="url(#arrow)"/>
+<rect class="placement" data-part="5" data-copy="1" x="445.04" y="129.11" width="175.05" height="169.13" fill="#f5e9d3" stroke="#222" stroke-width="1"><title>Adjustable shelf</title></rect>
+<text class="label" data-part="5" x="532.57" y="211.88" font-size="12" text-anchor="middle" fill="#222">Adjustable shelf</text>
+<text class="size" data-label="562 mm × 543 mm" x="532.57" y="226.28" font-size="10.8" text-anchor="middle" fill="#222">562 mm × 543 mm</text>
+<line class="grain" x1="480.05" y1="264.42" x2="585.08" y2="264.42" stroke="#222" stroke-width="0.8" marker-end="url(#arrow)"/>
+<text x="40" y="546" font-size="14" font-weight="bold" fill="#222">Panneau 2 : 6 mm birch plywood sheet, 2440 × 1220, chute 86.2 %</text>
+<text x="40" y="564" font-size="12" font-weight="normal" fill="#222">2440 mm × 1220 mm × 6 mm en contreplaqué bouleau, fil dans la longueur →</text>
+<rect class="stock" data-stock="1" x="40" y="574" width="760" height="380" fill="none" stroke="#222" stroke-width="1.5"/>
+<rect class="trim" x="43.11" y="577.11" width="753.77" height="373.77" fill="none" stroke="#9a9a9a" stroke-width="0.6" stroke-dasharray="4 3"/>
+<rect class="placement" data-part="4" data-copy="1" x="43.11" y="577.11" width="219.28" height="181.9" fill="#f5e9d3" stroke="#222" stroke-width="1"><title>Back</title></rect>
+<text class="label" data-part="4" x="152.75" y="666.27" font-size="12" text-anchor="middle" fill="#222">Back</text>
+<text class="size" data-label="704 mm × 584 mm" x="152.75" y="680.67" font-size="10.8" text-anchor="middle" fill="#222">704 mm × 584 mm</text>
+<line class="grain" x1="86.97" y1="722.64" x2="218.54" y2="722.64" stroke="#222" stroke-width="0.8" marker-end="url(#arrow)"/>
+<g class="buying">
+<text x="40" y="998" font-size="16" font-weight="bold" fill="#222">LISTE D’ACHAT</text>
+<text class="buy" data-stock="0" data-quantity="1" x="40" y="1020" font-size="13" font-weight="bold" fill="#222">1 × 18 mm birch plywood sheet, 2440 × 1220 — 5 pièces, chute 41.5 %</text>
+<text x="56" y="1036" font-size="12" font-weight="normal" fill="#222">Left side, Right side, Bottom, Top, Adjustable shelf</text>
+<text class="buy" data-stock="1" data-quantity="1" x="40" y="1058" font-size="13" font-weight="bold" fill="#222">1 × 6 mm birch plywood sheet, 2440 × 1220 — 1 pièce, chute 86.2 %</text>
+<text x="56" y="1074" font-size="12" font-weight="normal" fill="#222">Back</text>
+<text x="40" y="1096" font-size="13" font-weight="bold" fill="#222">Total : 2 panneaux · chute 63.9 %</text>
+</g>
+</svg>
