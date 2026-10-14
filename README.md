@@ -30,10 +30,20 @@ look for the app's repository at `../woodCAM` (or take its path: `sync-docs.mjs 
 headless Chrome against the core's recorded replies, a scripted session is filmed with the
 DevTools screencast, and ffmpeg makes an MP4 and a poster per clip and language. It needs
 `pnpm install` once in the app's `ui/`, the Chrome Playwright caches, and ffmpeg with
-libx264. `--only=sketch,cnc` and `--lang=en` narrow a run.
+libx264. `--only=sketch,cnc` and `--lang=en` narrow a run; `WOODCAM_E2E_PORT=<port>` moves
+its Vite server (and the browser's debugging port, 4100 above it) off a sweep running on
+the default 5233.
+
+A clip is played at about half its width on the page, so a feature filmed at window scale
+is too small to see. The window is filmed at twice its pixels and each scene moves a
+camera (`ctl.look(rect)`) onto what it shows, eased in and out; ffmpeg's zoompan renders
+it. Scenes are paced for a reader: the pointer moves at a hand's speed, timed on the clock
+rather than in steps, and each result is held for two to three seconds. Each clip should
+stay under 3 MB; the run prints its length.
 
 The recorded replies limit what can be filmed convincingly: a groove is previewed with the
-recording's values, nothing new is added to the tree, and the drilling guide has no
+recording's values (across the board's end), nothing new is added to the tree, the new
+sketch's lines are given back in the order they were drawn, and the drilling guide has no
 recording at all. A screen recording of the real app can replace any clip: drop
 `<name>.mp4` and `<name>.jpg` (1280 × 800 or 16:10) into `static/video/<lang>/`.
 
