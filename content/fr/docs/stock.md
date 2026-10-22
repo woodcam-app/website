@@ -63,6 +63,10 @@ Le catalogue est livré avec deux régions, toujours disponibles toutes deux :
   courantes ; contreplaqué, contreplaqué bouleau, MDF, aggloméré, mélaminé et OSB dans
   leurs épaisseurs courantes, en panneaux de 2440 × 1220, 2500 × 1220, 2500 × 1250,
   2800 × 2070 et 3050 × 1525.
+- Bois brut, dans son propre groupe : feuillus en 27, 34 et 54 mm et, en pouces, en 4/4,
+  5/4 et 8/4. Il se corroie en pièces par le mode [Bois brut](shop.md#rough-lumber) du
+  plan de débit, il ne se modélise pas : **Créer** le refuse, et ses épaisseurs ne sont
+  pas proposées comme celles d’une pièce.
 
 Il est à vous. Dans le sélecteur, un débit choisi :
 

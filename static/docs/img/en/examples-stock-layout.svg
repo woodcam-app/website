@@ -27,6 +27,8 @@
 <text class="label" data-part="5" x="532.57" y="211.88" font-size="12" text-anchor="middle" fill="#222">Adjustable shelf</text>
 <text class="size" data-label="562 mm × 543 mm" x="532.57" y="226.28" font-size="10.8" text-anchor="middle" fill="#222">562 mm × 543 mm</text>
 <line class="grain" x1="480.05" y1="264.42" x2="585.08" y2="264.42" stroke="#222" stroke-width="0.8" marker-end="url(#arrow)"/>
+<g class="offcut" data-length="564.4" data-width="543"><rect x="621.09" y="129.11" width="175.8" height="169.13" fill="#e6f2e3" stroke="#2e7d32" stroke-width="0.8" stroke-dasharray="3 2"/><text x="708.99" y="211.88" font-size="12" text-anchor="middle" fill="#2e7d32">Offcut — keep</text><text x="708.99" y="226.28" font-size="10.8" text-anchor="middle" fill="#2e7d32">564.4 mm × 543 mm</text></g>
+<g class="offcut" data-length="1129.6" data-width="653.8"><rect x="445.04" y="299.24" width="351.84" height="203.64" fill="#e6f2e3" stroke="#2e7d32" stroke-width="0.8" stroke-dasharray="3 2"/><text x="620.96" y="399.26" font-size="12" text-anchor="middle" fill="#2e7d32">Offcut — keep</text><text x="620.96" y="413.66" font-size="10.8" text-anchor="middle" fill="#2e7d32">1129.6 mm × 653.8 mm</text></g>
 <text x="40" y="546" font-size="14" font-weight="bold" fill="#222">Sheet 2: 6 mm birch plywood sheet, 2440 × 1220, waste 86.2 %</text>
 <text x="40" y="564" font-size="12" font-weight="normal" fill="#222">2440 mm × 1220 mm × 6 mm birch plywood, grain along the length →</text>
 <rect class="stock" data-stock="1" x="40" y="574" width="760" height="380" fill="none" stroke="#222" stroke-width="1.5"/>
@@ -35,6 +37,8 @@
 <text class="label" data-part="4" x="152.75" y="666.27" font-size="12" text-anchor="middle" fill="#222">Back</text>
 <text class="size" data-label="704 mm × 584 mm" x="152.75" y="680.67" font-size="10.8" text-anchor="middle" fill="#222">704 mm × 584 mm</text>
 <line class="grain" x1="86.97" y1="722.64" x2="218.54" y2="722.64" stroke="#222" stroke-width="0.8" marker-end="url(#arrow)"/>
+<g class="offcut" data-length="1712.8" data-width="1200"><rect x="263.39" y="577.11" width="533.5" height="373.77" fill="#e6f2e3" stroke="#2e7d32" stroke-width="0.8" stroke-dasharray="3 2"/><text x="530.14" y="762.2" font-size="12" text-anchor="middle" fill="#2e7d32">Offcut — keep</text><text x="530.14" y="776.6" font-size="10.8" text-anchor="middle" fill="#2e7d32">1712.8 mm × 1200 mm</text></g>
+<g class="offcut" data-length="704" data-width="612.8"><rect x="43.11" y="760.01" width="219.28" height="190.87" fill="#e6f2e3" stroke="#2e7d32" stroke-width="0.8" stroke-dasharray="3 2"/><text x="152.75" y="853.65" font-size="12" text-anchor="middle" fill="#2e7d32">Offcut — keep</text><text x="152.75" y="868.05" font-size="10.8" text-anchor="middle" fill="#2e7d32">704 mm × 612.8 mm</text></g>
 <g class="buying">
 <text x="40" y="998" font-size="16" font-weight="bold" fill="#222">BUYING LIST</text>
 <text class="buy" data-stock="0" data-quantity="1" x="40" y="1020" font-size="13" font-weight="bold" fill="#222">1 × 18 mm birch plywood sheet, 2440 × 1220 — 5 pieces, waste 41.5 %</text>

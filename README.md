@@ -16,7 +16,7 @@ hugo --minify          # the site in public/
 | Home page copy | `data/home/en.yaml`, `data/home/fr.yaml` | editing them |
 | Interface words (nav, footer) | `i18n/en.toml`, `i18n/fr.toml` | editing them |
 | User guide (`/docs`) | the app's `docs/user/` | `node tools/sync-docs.mjs` |
-| Feature clips (`static/video/<lang>/`) | the app's interface, filmed | `node --experimental-websocket tools/record-videos.mjs` |
+| Feature clips (`static/video/en/`) | the app's interface, filmed | `node --experimental-websocket tools/record-videos.mjs` |
 | Brand marks (`static/img/`) | the app's `assets/brand/` | copying them |
 
 **The guide is not edited here.** It is written once in the application's repository, where
@@ -28,7 +28,8 @@ look for the app's repository at `../woodCAM` (or take its path: `sync-docs.mjs 
 
 `record-videos.mjs` borrows the app's end-to-end rig (`ui/e2e`): its interface runs in a
 headless Chrome against the core's recorded replies, a scripted session is filmed with the
-DevTools screencast, and ffmpeg makes an MP4 and a poster per clip and language. It needs
+DevTools screencast, and ffmpeg makes an MP4 and a poster per clip. The interface is filmed in English, and the
+French pages play the same clips. It needs
 `pnpm install` once in the app's `ui/`, the Chrome Playwright caches, and ffmpeg with
 libx264. `--only=sketch,cnc` and `--lang=en` narrow a run; `WOODCAM_E2E_PORT=<port>` moves
 its Vite server (and the browser's debugging port, 4100 above it) off a sweep running on
@@ -45,7 +46,15 @@ The recorded replies limit what can be filmed convincingly: a groove is previewe
 recording's values (across the board's end), nothing new is added to the tree, the new
 sketch's lines are given back in the order they were drawn, and the drilling guide has no
 recording at all. A screen recording of the real app can replace any clip: drop
-`<name>.mp4` and `<name>.jpg` (1280 × 800 or 16:10) into `static/video/<lang>/`.
+`<name>.mp4` and `<name>.jpg` (1280 × 800 or 16:10) into `static/video/en/`.
+
+## Notify me
+
+The header's **Notify me** button, the Coming soon section and the footer take a reader's
+email address for woodCAM news. Pages keeps no data, so the form posts to a mailing-list
+service named in `hugo.toml` (`[params.notify] endpoint`; Buttondown, Formspree or any
+list with a plain form URL). Until it is set, `hugo server` shows the form (a sign-up there
+sends nothing) and a build leaves it off with a warning.
 
 ## Checks before pushing
 

@@ -1,6 +1,6 @@
 ---
 title: "The assembly guide"
-weight: 28
+weight: 39
 group: "Assemblies and the shop"
 group_anchor: "shop"
 group_weight: 3
@@ -38,19 +38,43 @@ Each step says what to add and how it is held: "Step 2: Fit Top to Left side by 
 
 - how to lay the work ("Lay it on its left side"), and **Two people for this step** when
   what goes in weighs 25 kg or more or is 1.8 m or longer;
-- where to glue and how long to clamp, or "no glue";
+- where to glue and how long to clamp, or "no glue" — and, once for each kind of joint,
+  which faces take the glue: the mortise's walls and the tenon's cheeks, not its end grain
+  or the haunch; the walls of each dowel hole and each dowel; each biscuit slot and each
+  biscuit; then to wipe off the squeeze-out before it skins;
+- how many clamps, which way they pull and how far they must open — the work plus a caul
+  under each jaw — and cauls to spread the pressure and keep the jaws off the wood;
 - the problems: a joint that failed is named on its step, and the rest of the guide still
   comes out.
 
+A guide that glues anything opens with a *dry fit*: put together, without glue,
+everything a later step glues; check every joint closes and the work sits square and flat;
+mark the parts with a triangle drawn across the joints, so each goes back where it was;
+set out the clamps and cauls; and take it apart. A guide with nothing glued has none.
+
 A step that checks rather than adds — "Check it is square: measure both diagonals" —
-comes once the carcass is closed, while the glue can still be adjusted.
+comes once a glue-up is closed, while the glue can still be adjusted, and gives the length
+both diagonals must measure: across a flat work's face (a frame, a door), or across the top
+and the front of a box (a carcass, a table's base), with a check that it stands on a flat
+surface without rocking. The picture draws the diagonals on that face.
 
 A part that no mate holds but that is grounded where it sits — a shelf on its pins — goes
 in by the last step, once what it rests on stands.
 
+What hangs on hinges or slides — a door, a drawer — goes on once the case is built and
+its back is in, so it never stands in front of a board still to be fitted. A drawer box is
+built on its own first, then slid in, and its face is screwed on just after.
+
 **Show the step as**: **Picture**, the step drawn as a printed manual draws it, or
 **Live 3D**, the assembly in the view as it stands after the step, the new part picked,
 to turn and zoom with the mouse (`3`).
+
+When the new part is small beside what it goes on — a bolt through a table top, a cleat
+on a long rail — the picture keeps the whole piece on the left, with a ring where the part
+goes, and draws a round close-up of the part and its joint on the right. The close-up
+always shows the part whole, pulled out of its hole with an arrow, even when nothing is
+mated to it: its way in is read from its shape and from which end slides out free. A
+screw driven up from underneath is seen from below.
 
 ## Change the order, merge steps {#order}
 
@@ -100,6 +124,22 @@ clamps, 24 hours before the joint takes a load (yellow PVA).
 Tick **Done** (`Space`) as you finish each step; the guide counts "3 of 6 done". The ticks
 are kept for that assembly file, so you can close woodCAM and carry on tomorrow.
 
+## A generated table {#table}
+
+A table from [The table generator](table.md) is built the way a maker builds one, because
+the generator says so (its *build stages*, saved with the assembly):
+
+1. the dry fit of the whole base;
+2. each end frame — its two legs, the end apron and the end stretcher — glued up in one
+   step, done ×2, and checked square across its face;
+3. the two frames joined by the long aprons and stretchers, two people steadying them,
+   then the base checked across its top and front and for rocking;
+4. the top laid face down on a blanket, the base set on it upside down and centred by its
+   overhang, all the buttons in one step — on the long aprons with room off the apron and
+   the groove's floor, on the end aprons free to slide along the groove — a pilot drilled
+   through each button and the screws driven snug, not tight; then the table turned back
+   over.
+
 ## Print it {#booklet}
 
 - **Save as PDF** writes the booklet: a cover with the finished piece, the inventory, two
@@ -114,7 +154,7 @@ Its inventory is the six parts A to F, the eight dowels and the tools:
 
 ![The bookcase's inventory: parts A to F with their sizes, eight dowels, glue, clamps, a mallet and a tape](docs/img/en/assembly-guide-inventory.svg)
 
-Step 1 lays down the left side. Then the top and the bottom are glued and doweled to it,
+Step 1 is the dry fit. Step 2 lays down the left side. Then the top and the bottom are glued and doweled to it,
 the right side goes on, the carcass is checked for square, and the back slides into its
 grooves without glue. The two shelves come last: shelves on pins have no mate, only their
 weight holds them, so the guide sets them on their pins once both sides stand.

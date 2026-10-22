@@ -43,7 +43,8 @@ Le champ montre un badge ƒ avec la valeur obtenue, et l’expression au survol.
 champ pendant la saisie, pas après **Appliquer**.
 
 Dès lors, le champ suit le paramètre. Taper un nombre simple par-dessus arrête ce suivi ;
-le champ vous prévient avant que vous appliquiez.
+le champ vous prévient avant que vous appliquiez. Un calcul sans nom, `600 - 2*18`, ne suit rien : il est fait et gardé comme la
+longueur qu’il donne, affichée `= 564 mm` à côté du champ, sans ƒ.
 
 ## Ce que peut contenir une expression {#expressions}
 

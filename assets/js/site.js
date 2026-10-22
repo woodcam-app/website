@@ -1,5 +1,6 @@
 // Clips play only while on screen (and never for a reader who asked for less motion),
-// the theme switch is remembered, and the guide's contents can be filtered.
+// the theme switch is remembered, the guide's contents can be filtered, and the "notify
+// me" form signs a reader up without leaving the page.
 (() => {
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const clips = document.querySelectorAll("video[data-autoplay]");
@@ -37,6 +38,47 @@
         any ||= hit;
       });
       g.hidden = !any;
+    });
+  });
+
+  // Notify me. The dialog opens from the header and the footer; the forms post to the
+  // mailing-list service in hugo.toml ([params.notify]). The post is sent "no-cors" so any
+  // service takes it whatever its CORS headers: its answer cannot be read, so a post that
+  // leaves the browser counts as done, and only a failed connection is reported.
+  const dialog = document.querySelector(".notify-dialog");
+  document.querySelectorAll("[data-notify-open]").forEach((b) => b.addEventListener("click", () => {
+    if (!dialog) return;
+    dialog.showModal();
+    dialog.querySelector("input[type=email]")?.focus();
+  }));
+  dialog?.querySelector("[data-notify-close]")?.addEventListener("click", () => dialog.close());
+  // A click on the backdrop lands on the dialog itself, outside its box.
+  dialog?.addEventListener("click", (e) => {
+    const r = dialog.getBoundingClientRect();
+    if (e.target === dialog && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dialog.close();
+  });
+
+  document.querySelectorAll("[data-notify-form]").forEach((form) => {
+    const status = form.querySelector(".notify-status");
+    const email = form.querySelector("input[type=email]");
+    const say = (state, text) => { form.dataset.state = state; status.textContent = text; };
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!email.checkValidity() || !/\.[^.@\s]+$/.test(email.value)) return say("error", form.dataset.invalid);
+      say("sending", "");
+      const action = form.getAttribute("action");
+      // A bot fills the hidden field; it is thanked and nothing is sent. Without a service
+      // set (hugo server only) the form is shown working, and nothing is sent either.
+      if (form.querySelector(".hp").value || !action) {
+        if (!action) console.info("notify: params.notify.endpoint is not set; nothing sent");
+        return say("done", form.dataset.done);
+      }
+      try {
+        await fetch(action, { method: "POST", mode: "no-cors", body: new FormData(form) });
+        say("done", form.dataset.done);
+      } catch (err) {
+        say("error", form.dataset.error);
+      }
     });
   });
 

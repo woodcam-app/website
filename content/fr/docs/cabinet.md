@@ -1,6 +1,6 @@
 ---
 title: "Le générateur de caissons"
-weight: 17
+weight: 19
 group: "Assemblages de pièces et atelier"
 group_anchor: "shop"
 group_weight: 3
@@ -12,7 +12,8 @@ dimensions : deux côtés, un fond et un dessus, un panneau de fond, des tablet
 assemblages entre eux et le placage sur les chants avant. Le résultat est un assemblage
 ordinaire de pièces ordinaires — chaque rainure est une **Rainure**, chaque rangée de
 taquets un **Perçage en ligne** — si bien que fiches de débit, plans et G-code sortent
-comme pour les pièces que vous dessinez vous-même.
+comme pour les pièces que vous dessinez vous-même. **Fichier › Nouvelle bibliothèque…**
+ouvre la même boîte sur une bibliothèque ([Bibliothèques](#bookcase)).
 
 ## La boîte Nouveau caisson {#dialog}
 
@@ -20,7 +21,7 @@ comme pour les pièces que vous dessinez vous-même.
 
 | Champ | Ce qu’il règle | Au départ |
 |---|---|---|
-| **Meuble** | **Bas**, **Haut** ou **Colonne** : en choisir un charge ses dimensions dans tous les champs ([Meubles hauts et colonnes](#kinds)) | Bas |
+| **Meuble** | **Bas**, **Haut**, **Colonne** ou **Bibliothèque** : en choisir un charge ses dimensions dans tous les champs ([Meubles hauts et colonnes](#kinds), [Bibliothèques](#bookcase)) | Bas |
 | **Nom** | le nom de l’assemblage | Base cabinet |
 | **Largeur**, **Hauteur**, **Profondeur** | les dimensions hors tout | 600, 720, 560 mm |
 | **Épaisseur**, **Matériau** | côtés, dessous, dessus et tablettes | contreplaqué bouleau 18 mm |
@@ -32,17 +33,22 @@ comme pour les pièces que vous dessinez vous-même.
 | **Prof. des rainures transv.** | la profondeur des rainures des tablettes fixes (affiché quand il y en a) | 6 mm |
 | **Assemblage** | **Tourillons**, **Dominos** ou **Lamelles** aux quatre angles | Tourillons |
 | **Chants avant plaqués** | une bande de 1 mm sur chaque chant avant | coché |
+| **Socle en retrait** | le dessous relevé au-dessus du sol, sur une plinthe en retrait entre les côtés (pas sur un meuble haut) | non coché |
+| **Hauteur du socle**, **Retrait du socle** | la hauteur du socle, de 50 à 200 mm, et le recul de sa plinthe derrière les chants avant, de 0 (une plinthe affleurante) à 100 mm (affichés avec un socle) | 75 mm, 50 mm |
+| **Fixation murale** | une équerre anti-basculement à chaque bout du chant arrière du dessus, à visser au mur (pas sur un meuble haut) | non coché |
 | **Longueur des panneaux** | les panneaux d’une colonne : un côté d’une pièce mesure au plus cette longueur moins 40 mm d’équerrage | 2440 mm |
 | **Deux caissons superposés** | une colonne construite en deux caissons posés l’un sur l’autre | non coché |
 | **Tiroirs** | le nombre de tiroirs qui remplissent le caisson à la place des tablettes ; 0 pour aucun ([Tiroirs](#drawers)) | 0 |
 | **Portes** | le nombre de portes sur la face, 0, 1 ou 2 ([Portes](#doors)) | 0 |
 | **Porte**, **Recouvrement**, **Charnières à** | comment les portes sont faites, comment elles se posent sur la face, et le côté d’une porte seule (affichés quand il y a des portes) | Pleine, Total, Gauche |
 | **Panneau** | le panneau d’une porte cadre et panneau, plat ou à plate-bande (affiché pour une porte cadre et panneau) | Plat, contreplaqué 6 mm |
+| **Marque des charnières** | la marque et la série des charnières, prises dans le [catalogue de quincaillerie](joinery.md#hardware-catalogue), chaque porte prenant la version de son recouvrement (affiché quand il y a des portes) | Générique |
 | **Façades**, **Coulisses**, **Angles** | comment les façades se partagent la hauteur, sur quoi roulent les tiroirs, comment leurs caissons sont assemblés (affichés quand il y a des tiroirs) | Égales, Latérales, Feuillure |
+| **Marque des coulisses** | la marque et la série des coulisses, prises dans le [catalogue de quincaillerie](joinery.md#hardware-catalogue), chaque caisson prenant la coulisse de sa longueur ; elle doit convenir au montage choisi (affiché quand il y a des tiroirs) | Générique |
 | **Cadre de façade** | un cadre de montants et traverses massifs sur la face, les portes et tiroirs taillés d’après ses ouvertures ([Cadres de façade](#face-frames)) | non coché |
 | **Assemblage du cadre**, **Bois du cadre**, **Épaisseur du cadre** | comment ses traverses sont assemblées, son bois et son épaisseur (affichés avec un cadre) | Vis en poche, pin, 19 mm |
-| **Montants**, **Traverse haute**, **Traverse basse**, **Traverses entre tiroirs**, **Montant central** | la largeur des pièces du cadre (une traverse entre tiroirs affichée à partir de deux tiroirs, le montant central avec une paire de portes) | 38, 38, 32, 38, 50 mm |
-| **Débord intérieur sur les côtés**, **Montant de rattrapage** | de combien les montants dépassent la face intérieure des côtés, et quel montant est plus large de 12 mm pour se rattraper sur un mur | 3 mm, Aucun |
+| **Traverse haute**, **Traverse basse**, **Traverses entre tiroirs**, **Montant central** | la largeur des pièces du cadre (une traverse entre tiroirs affichée à partir de deux tiroirs, le montant central avec une paire de portes) | 38, 32, 38, 50 mm |
+| **Débord intérieur sur les côtés**, **Montant de rattrapage** | de combien les montants dépassent la face intérieure des côtés — un montant a la largeur du côté plus ce débord, affleurant le côté à l’extérieur — et quel montant est plus large de 12 mm pour se rattraper sur un mur | 3 mm, Aucun |
 
 Les longueurs se tapent dans les unités de l’assemblage, comme dans tout champ de
 longueur : `800`, `800 mm`, `31 1/2"`. Chaque champ est vérifié pendant la frappe ; un
@@ -102,6 +108,50 @@ caissons, chacun de la moitié de la hauteur. Celui du haut se pose sur celui du
 quatre vis montent à travers le dessus du bas dans le dessous du haut, vissées depuis
 l’intérieur du caisson du bas. Les deux panneaux du milieu remplacent la tablette fixe.
 Chaque pièce porte *(lower)* ou *(upper)* dans la liste de débit.
+
+## Bibliothèques {#bookcase}
+
+**Fichier › Nouvelle bibliothèque…**, ou **Bibliothèque** dans le champ **Meuble**, part
+d’une bibliothèque : le même caisson, construit et vérifié de la même façon, avec les
+choix qu’il faut à une bibliothèque.
+
+| | Bibliothèque |
+|---|---|
+| Largeur × hauteur × profondeur | 800 × 1800 × 300 |
+| Fond | 6 mm, dans une feuillure de 10 mm |
+| Tablettes | 1 fixe, 4 mobiles sur taquets de 5 mm, au pas de 32 mm |
+| Socle en retrait | 75 mm de haut, 50 mm de retrait |
+| Fixation murale | cochée |
+
+Tout se change ; deux réglages suivent la hauteur tant que vous n’y touchez pas :
+
+- *Une tablette fixe* est mise dès que la bibliothèque dépasse 1200 mm de haut, logée
+  dans des rainures à mi-hauteur de ce qui reste au-dessus du socle. Elle tient les longs
+  côtés droits et le caisson d’équerre. Réglez **Tablettes fixes** vous-même et la
+  hauteur ne la change plus.
+- *La fixation murale* est cochée dès que la bibliothèque dépasse 900 mm. Un grand
+  meuble plein de livres bascule en avant quand un enfant y grimpe ; une équerre à
+  chaque bout du dessus, vissée dedans à 10 mm de son chant arrière et dans le mur,
+  l’en empêche. La nomenclature commande la paire « avec chevilles et vis » :
+  choisissez les chevilles selon votre mur. Décochez **Fixation murale** pour s’en
+  passer.
+
+*Le socle en retrait* relève le dessous au-dessus du sol : la tablette du bas est
+plus facile à atteindre et l’aspirateur passe dessous. Les côtés restent posés au sol,
+pleine hauteur ; une plinthe du même panneau, aussi longue que l’intérieur et aussi
+haute que le socle, se place sous le dessous entre les côtés, en retrait pour laisser
+passer les pieds, et chevillée à chaque côté. Avec un retrait de 0, c’est une plinthe
+affleurante. Avec un cadre de façade, le cadre pose sur le socle : sa traverse basse
+couvre le chant avant du dessous relevé. Les portes et les façades de tiroirs se posent
+au-dessus du socle, une façade en applique totale couvrant le chant du dessous relevé.
+Les caissons bas et les colonnes proposent aussi le socle et la fixation
+murale ; un meuble haut s’accroche à son rail et ne prend ni l’un ni l’autre.
+
+**Contrôles**, dans l’onglet **Montage**, vérifie la flèche de chaque tablette d’une
+bibliothèque sous des livres ([Contrôles de menuiserie](checks.md#run)) : la tablette fixe, les mobiles, et le
+dessous relevé sur le socle. Les tablettes de 762 mm en contreplaqué bouleau 18 mm du
+modèle passent ; bien plus larges, celles sur taquets sont signalées avec ce qui les
+ferait passer.
 
 ## Tiroirs {#drawers}
 
@@ -184,12 +234,15 @@ comme le construit un atelier de meubles à cadre. Le cadre cache les chants des
 panneaux, raidit le caisson, et c’est d’après lui que se taillent les portes et les
 façades de tiroirs.
 
-- *Les montants*, toute hauteur, 38 mm de large, 19 mm d’épaisseur. Chacun dépasse de
-  3 mm la face intérieure du côté (**Débord intérieur sur les côtés**), si bien qu’un
-  tiroir ou le chant d’une porte passe le montant, pas le côté ; le reste de sa largeur
-  déborde à l’extérieur du côté, et le cadre est plus large que le caisson. **Montant de
-  rattrapage** élargit encore de 12 mm le montant gauche ou droit : le bois que l’on
-  rabote pour suivre un mur qui n’est pas droit.
+- *Les montants*, toute hauteur, 19 mm d’épaisseur, affleurant l’extérieur du côté.
+  Chacun dépasse de 3 mm la face intérieure du côté (**Débord intérieur sur les
+  côtés**), si bien qu’un tiroir ou le chant d’une porte passe le montant, pas le côté.
+  Un montant a donc la largeur de l’épaisseur du côté plus ce débord — 21 mm sur des
+  côtés de 18 mm — et n’a pas de largeur à saisir : le cadre est exactement aussi large
+  que le caisson, si bien que les caissons se posent côte à côte et qu’un côté fini ne
+  montre pas de ressaut. **Montant de rattrapage** élargit de 12 mm le montant gauche ou
+  droit, au-delà du côté : le bois que l’on rabote pour suivre un mur qui n’est pas
+  droit.
 - *Une traverse haute* de 38 mm, affleurant le dessus du caisson, et *une traverse basse*
   de 32 mm, affleurant son pied, toutes deux entre les montants.
 - *Une traverse entre deux tiroirs*, 38 mm, et *un montant central* de 50 mm entre une
@@ -197,9 +250,10 @@ façades de tiroirs.
   partagent la hauteur entre les traverses, égales ou progressives.
 - **Assemblage du cadre** : chaque bout de traverse, et chaque bout du montant central,
   tient par deux **Vis en poche** de 32 mm percées depuis le dos du cadre, où elles ne
-  se voient pas — ou par deux **Tourillons**, ou un **Tenon et mortaise** (un tenon de
-  20 mm au bout de la traverse, si bien que la liste de débit donne la traverse 40 mm
-  plus longue qu’elle n’apparaît). Ce sont de vrais assemblages : les fiches de débit
+  se voient pas — ou par deux **Tourillons**, ou un **Tenon et mortaise** (un tenon au
+  bout de la traverse, de 20 mm ou aussi long que le montant laisse 4 mm de bois derrière
+  sa mortaise — 15 mm dans un montant de 21 mm —, si bien que la liste de débit donne la
+  traverse plus longue de ses deux tenons qu’elle n’apparaît). Ce sont de vrais assemblages : les fiches de débit
   marquent les trous de poche, le guide de perçage et la nomenclature les listent, et le
   devis chiffre les vis.
 - *Sur le caisson*, les montants sont collés et alignés par des lamelles n° 10 dans les
@@ -258,10 +312,10 @@ appartiennent à cet assemblage, et un nouveau caisson repart de la boîte de di
 
 ## Pas encore générés {#not-yet}
 
-Le générateur fait le caisson, bas, haut ou colonne, avec ses tiroirs ou ses portes et
-son cadre de façade. Le socle n’est pas encore généré : posez
-d’autres ferrures avec **Quincaillerie** ([Assemblages](joinery.md#hardware)). Un caisson
-bas sur pieds réglables n’a pas besoin de socle.
+Le générateur fait le caisson, bas, haut, colonne ou bibliothèque, avec ses tiroirs ou
+ses portes, son cadre de façade, un socle en retrait et des fixations murales ; toute
+une cuisine de caissons est l’affaire de [la cuisine](kitchen.md). Posez d’autres ferrures avec
+**Quincaillerie** ([Assemblages](joinery.md#hardware)).
 
 ## Pages liées {#related}
 

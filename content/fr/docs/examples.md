@@ -1,6 +1,6 @@
 ---
 title: "Exemples"
-weight: 30
+weight: 41
 group: "Référence"
 group_anchor: "reference"
 group_weight: 4

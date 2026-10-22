@@ -54,6 +54,7 @@ en pouces) : une forme tracée à l’œil a quand même des dimensions qu’on
 | **Spline** | | cliquez les points par lesquels passe la courbe ; recliquez le premier point pour la fermer en boucle lisse, ou `Entrée`/`Échap` pour la laisser ouverte — voir [Ellipses et splines](#curves) |
 | **Polygone** | | cliquez le centre, puis un sommet ; choisissez la forme par la flèche du bouton (du triangle au dodécagone) ou tapez `3` à `9` pour le nombre de côtés (six au départ). Il reste régulier : tiré par un sommet, il grandit et tourne ; cotez un côté et tous suivent |
 | **Point** | `P` | un clic par point : les points marquent où seront percés les trous et ne font jamais partie du contour |
+| **Texte** | | cliquez là où la ligne de base doit se trouver, et tapez les mots — voir [Texte](#text) |
 
 Un contour fermé — un rectangle, un cercle, une polyligne fermée — est ce qu’il faut à
 l’extrusion et aux enlèvements. Les cercles à l’intérieur d’un contour deviennent des trous
@@ -75,7 +76,7 @@ chaque point, à taper exactement. Une spline commencée ou finie au bout d’un
 le contour à cet endroit comme n’importe quel coin.
 
 Pour que la courbe quitte une traverse droite ou un arc sans cassure, choisissez la spline
-et la ligne (ou l’arc) qu’elle prolonge avec **Sélection** (`Maj`+clic sur la seconde), puis
+et la ligne (ou l’arc) qu’elle prolonge avec **Sélection** (`Ctrl`+clic sur la seconde), puis
 **Tangente** dans le groupe **Contraindre**. La spline quitte alors toujours ce bout dans
 le prolongement de la ligne, où que vous tiriez l’une ou l’autre.
 
@@ -92,10 +93,34 @@ Ce que font les autres outils des courbes :
   défonceuse, le G-code et les sorties de gabarit la suivent par des arcs qui ne s’en
   écartent jamais de plus de 0,01 mm.
 
+## Texte {#text}
+
+Des mots à sculpter ou à découper : un nom sur une boîte, une enseigne, une date sous un
+tiroir.
+
+1. Dans une esquisse sur la face, choisissez **Texte** et cliquez là où la ligne doit se
+   trouver.
+2. Tapez le **Texte**, choisissez une **Police** — toute police TrueType ou OpenType installée
+   sur cet ordinateur — en **Gras** ou en **Italique** si vous le voulez, et la **Hauteur
+   d’une capitale** : des lettres de 25 mm sont des capitales de 25 mm de haut.
+3. **Position** dit quel point de la ligne est sur le clic : son bout gauche, son milieu ou
+   son bout droit. **Angle (degrés)** la tourne autour de ce point.
+
+Chaque lettre est une forme fermée de l’esquisse, ses trous compris — un O est un contour et
+un trou, un B un contour et deux — donc la **Sculpture en V** les taille, et une poche ou une
+extrusion les prend comme toute autre forme.
+
+Cliquez sur des lettres avec **Texte** toujours choisi pour les modifier ; **Supprimer ce
+texte** les enlève. Le fichier garde la forme des lettres, pas seulement le nom de la police :
+la pièce s’ouvre et s’usine pareil sur un ordinateur sans la police. Là, le texte se déplace,
+tourne, change de taille et de position ; d’autres mots ou une autre police demandent une
+police installée.
+
 ## Magnétisme et alignements {#snap}
 
 En bougeant, le curseur s’accroche à ce qui est déjà là, et la barre d’état le nomme :
 
+- **Origine** : l’origine de la pièce, dans toute esquisse. Voir [L’origine](#origin).
 - **Coin**, **Milieu** et **Centre** de ce que contient l’esquisse et de la face où elle est
   tracée, signalés par un anneau.
 - **Sur la ligne**, **Sur le cercle**, **Sur l’arête** : un point d’une ligne ou d’un cercle
@@ -104,6 +129,14 @@ En bougeant, le curseur s’accroche à ce qui est déjà là, et la barre d’�
   l’esquisse. Un trait pointillé montre que vous êtes « aligné » avec lui : un trou tombe
   en face d’un coin sans taper de nombre. Deux alignements se croisent là où vous voulez
   le point.
+- *Angles* : en traçant une **Ligne** ou le segment suivant d’une **Polyligne**, la
+  ligne s’accroche à chaque 15° — 0°, 15°, 30°, 45°, 60°, 75°, 90° et ainsi de suite — et
+  l’angle est écrit à côté du curseur. Sur une polyligne, elle s’accroche aussi à chaque
+  tour de 15° par rapport au segment d’avant, donné comme l’angle que les deux font au
+  coin : *90° au coin* pour un coin d’équerre. La longueur le long de la ligne
+  tombe toujours sur des millimètres entiers. Écartez-vous de la ligne, ou maintenez
+  `Alt`, pour tout autre angle ; un coin ou un centre proche du curseur l’emporte sur un
+  angle.
 
 Maintenez `Alt` pour tracer librement le temps d’un mouvement. La distance d’accroche est
 le **Rayon d’accroche** de **Fichier › Préférences…**, où le magnétisme peut aussi être
@@ -142,6 +175,9 @@ les deux.
   droite ligne. Cliquez pour la placer et tapez sa valeur — comme un trou placé à 37 mm
   d’un chant. Maintenez `H` ou `V` pour la garder horizontale ou verticale où que soit le
   pointeur.
+- Un cercle est mesuré depuis son centre. Maintenez `Ctrl` au second clic pour mesurer
+  depuis son bord. Deux cercles, c’est l’inverse : de bord à bord, l’écart entre eux, sauf
+  si `Ctrl` est maintenu pour mesurer de centre à centre.
 - `Maj`+clic choisit un élément sans ouvrir d’abord son propre champ de cote. Un point n’a
   pas de taille : un clic sur un point le choisit toujours, simplement.
 
@@ -166,6 +202,34 @@ partout où elle a une longueur sur ce plan. Un cercle ne se reprend que d’un 
 parallèle. Si l’entité reprise est supprimée, ou si son esquisse passe sous celle-ci,
 cette esquisse échoue et dit pourquoi. Supprimez la référence pour la réparer.
 
+### L’origine {#origin}
+
+Toute esquisse ouverte montre l’origine de la pièce : un petit repère là où est son 0, 0,
+traversé par les deux axes de la pièce qui y passent, de leurs couleurs habituelles :
+X en rouge, Y en vert, Z en bleu. C’est le même
+point dans toutes les esquisses de la pièce, sur un plan de base comme sur une face :
+c’est donc la référence que deux esquisses peuvent partager sans que l’une nomme l’autre.
+Placez les trous d’une esquisse et le contour d’une autre depuis l’origine, et ils
+tombent en face.
+
+- En traçant, le curseur s’y accroche sous le nom **Origine**.
+- Avec **Cote**, l’origine et chacun des axes peuvent être l’un des deux éléments d’une
+  cote : cliquez l’origine, puis votre point, et tapez la distance ; ou cliquez l’axe Y
+  et une ligne pour fixer à quelle distance la ligne s’en tient.
+- Avec **Sélection**, l’origine peut être le premier ou le second point d’un
+  [alignement](#align) : un centre de trou de niveau avec l’origine, par exemple.
+
+La première fois qu’une cote ou un alignement s’en sert, woodCAM l’ajoute à l’esquisse
+comme une référence, comme pour l’arête d’une esquisse au-dessus : elle ne bouge jamais,
+ne se cote ni ne se déplace, et une cote qui la voudrait ailleurs est refusée. Annuler
+la retire avec la cote.
+
+Ce que vous tracez sur l’origine y reste : un point, un bout de ligne, le centre d’un
+cercle ou le coin d’un rectangle posé dessus ne peut pas en être tiré, pas plus qu’une
+ligne entière dont un bout y est, et un glissement ailleurs qui l’en écarterait s’arrête.
+Au survol, la barre d’état dit *Fixé sur l’origine*. Pour le déplacer malgré tout,
+tapez ses coordonnées dans le panneau.
+
 ## Ce qui tient une esquisse {#constraints}
 
 Une esquisse garde la forme tracée. Quand vous ajoutez une cote, les bouts qui se
@@ -177,20 +241,46 @@ Si une modification plus tard met les cotes en désaccord, l’esquisse garde sa
 forme valable et dit quelles cotes se contredisent. Changez ou supprimez l’une d’elles
 pour régler le conflit.
 
+### Aligner deux points {#align}
+
+Deux points peuvent être tenus de niveau, ou l’un au-dessus de l’autre, sans cote entre
+eux : deux centres de trous sur une même ligne, un taquet de niveau avec le bout d’une
+traverse.
+
+1. Avec **Sélection**, cliquez le premier point : l’extrémité d’une ligne (là où deux
+   lignes se rejoignent), le centre d’un cercle, un point d’esquisse ou
+   l’[origine](#origin). Tout près de lui,
+   c’est le point qui est choisi plutôt que la ligne ou le cercle.
+2. `Ctrl`+clic sur le second.
+3. Une petite barre apparaît à côté : **Aligner de niveau** les met à la même hauteur,
+   **Aligner d’aplomb** l’un au-dessus de l’autre. Les mêmes commandes sont dans le groupe
+   **Contraindre** et dans `Ctrl K`.
+
+Le second point vient sur le premier, avec ce qui lui est joint, et ils restent alignés
+au fil des modifications. Là où deux lignes ne font que se croiser, loin de leurs
+extrémités, il n’y a pas de point à choisir : ajoutez-y un point, ou faites-y finir les
+lignes.
+
 ## Choisir, déplacer, supprimer {#select}
 
 Sans outil choisi, le pointeur sélectionne (**Sélection**, dans le groupe **Modifier**) :
 
-- Cliquez une ligne, un cercle, un point ou une cote pour le choisir ; `Maj`+clic ajoute ou
-  retire. Tirez un cadre pour choisir tout ce qui est entièrement dedans.
+- Cliquez une ligne, un cercle, un point ou une cote pour le choisir ; `Ctrl`+clic (ou
+  `Maj`+clic) ajoute ou retire, un simple clic recommence le choix. Tirez un cadre pour choisir tout ce qui est entièrement dedans.
 - Double-cliquez une cote pour changer sa valeur : le champ s’ouvre dessus, comme avec
   l’outil **Cote**. `Entrée` la fixe, `Échap` la laisse telle quelle.
+- Faites glisser la valeur d’une cote pour l’écarter de ce qu’elle cache : une distance
+  glisse d’équerre à ce qu’elle mesure, avec ses lignes d’attache, l’arc d’un angle
+  grandit ou rétrécit, et la longueur d’une ligne, une fois sortie de la ligne, se dessine
+  en cote à côté. Elle reste où vous l’avez mise quand l’esquisse change, et s’enregistre
+  avec la pièce. Reposez-la sur sa place d’origine pour l’y remettre ; `Échap` la laisse
+  où elle était.
 - `Suppr` (ou **Supprimer** dans le ruban) retire ce qui est choisi, avec les cotes et les
   relations qui le concernent.
 - Faites glisser ce qui est tracé pour le déplacer : un coin, un bout de ligne ou un centre
   suit le curseur, une ligne tenue loin de ses bouts se déplace entière, le bord d’un
   cercle fixe son rayon. Les cotes tiennent pendant le glissement, qui s’arrête là où l’une
-  casserait. `Échap` remet en place.
+  casserait. `Échap` remet en place. Ce qui est sur l’[origine](#origin) y reste.
 - Avec une seule ligne, un point ou un cercle choisi, le panneau de droite montre où il
   est — les bouts d’une ligne, les `x` et `y` d’un point, le centre et le diamètre d’un
   cercle. Tapez des valeurs exactes (ou des expressions) et appliquez : le reste suit.

@@ -3,6 +3,7 @@
     <div>
       <a class="brand" href="{{ site.Home.RelPermalink }}"><img src="{{ "img/mark-small.svg" | relURL }}" alt="" width="22" height="22"><span>wood<b>CAM</b></span></a>
       <p class="muted">{{ i18n "footer_note" }}</p>
+      {{ if or site.Params.notify.endpoint hugo.IsServer }}<button class="notify-link" type="button" data-notify-open aria-haspopup="dialog">{{ i18n "notify_footer" }} →</button>{{ end }}
     </div>
     <nav aria-label="Footer">
       {{ with site.GetPage "/docs" }}<a href="{{ .RelPermalink }}">{{ i18n "guide" }}</a>{{ end }}

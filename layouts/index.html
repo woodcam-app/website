@@ -56,13 +56,29 @@
   {{ end }}
 </section>
 
+<section id="new" class="whats-new wrap">
+  <header class="section-head">
+    <h2 class="section-title">{{ $d.new_title }}</h2>
+    <p class="muted">{{ $d.new_lead }}</p>
+  </header>
+  <div class="cards">
+    {{ range $d.new }}
+    {{ $p := site.GetPage (printf "/docs/%s" .doc) }}
+    <a class="card new" href="{{ with $p }}{{ .RelPermalink }}{{ end }}{{ with .anchor }}#{{ . }}{{ end }}">
+      <h3>{{ .title }}</h3>
+      <p>{{ .text }}</p>
+    </a>
+    {{ end }}
+  </div>
+</section>
+
 <section class="details">
   <div class="wrap">
     <h2 class="section-title">{{ $d.more_title }}</h2>
     <div class="cards">
       {{ range $d.more }}
       {{ $p := site.GetPage (printf "/docs/%s" .doc) }}
-      <a class="card" href="{{ with $p }}{{ .RelPermalink }}{{ end }}">
+      <a class="card" href="{{ with $p }}{{ .RelPermalink }}{{ end }}{{ with .anchor }}#{{ . }}{{ end }}">
         <h3>{{ .title }}</h3>
         <p>{{ .text }}</p>
       </a>
@@ -102,6 +118,7 @@
   <img src="{{ "img/mark.svg" | relURL }}" alt="" width="96" height="96">
   <h2>{{ $d.soon.title }}</h2>
   <p>{{ $d.soon.text }}</p>
-  <a class="btn" href="{{ $docs.RelPermalink }}">{{ $d.soon.cta }} →</a>
+  {{ if or site.Params.notify.endpoint hugo.IsServer }}{{ partial "notify-form.html" (dict "id" "soon") }}{{ end }}
+  <a class="btn ghost" href="{{ $docs.RelPermalink }}">{{ $d.soon.cta }} →</a>
 </section>
 {{ end }}

@@ -1,6 +1,6 @@
 ---
 title: "Edge banding"
-weight: 11
+weight: 12
 group: "Modelling"
 group_anchor: "modelling"
 group_weight: 2

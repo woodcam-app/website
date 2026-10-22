@@ -4,7 +4,7 @@ weight: 8
 group: "Modelling"
 group_anchor: "modelling"
 group_weight: 2
-description: "STEP parts and assemblies opened, drilled and saved as woodCAM files, SolidWorks files brought in as STEP, and a part exported as STEP or STL."
+description: "STEP parts and assemblies opened, drilled and saved as woodCAM files, SolidWorks files brought in as STEP, and a part exported as STEP, STL or 3MF."
 source: "docs/user/en/import.md"
 ---
 A hinge from a manufacturer's catalogue, a cabinet drawn in another program, a part a
@@ -14,7 +14,9 @@ you can drill it, groove it, sketch on it and mate it like a part you drew yours
 
 A flat drawing — a profile from a supplier, a template traced in another program, a
 part's outline from a laser cutter's file — comes in as a DXF file, into a sketch, where
-you extrude it, cut it or pocket it like anything you drew ([Import a DXF drawing](#dxf)).
+you extrude it, cut it or pocket it like anything you drew ([Import a DXF drawing](#dxf)) An
+SVG file — from Inkscape, Illustrator or a laser cutter's software — comes in the same way
+([Import an SVG drawing](#svg)).
 
 ## Open a STEP file {#open}
 
@@ -168,15 +170,69 @@ spline given only by its control points is rebuilt through points on it, and the
 bar says how closely it follows the original. A binary DXF cannot be read: save it from
 the program that made it as an ASCII DXF.
 
-## Export a part as STEP or STL {#export}
+## Import an SVG drawing into a sketch {#svg}
+
+**File › Import SVG…**, or **Import SVG** on the **Sketch** tab, brings a vector drawing
+into a sketch the way [Import DXF](#dxf) does — the same form, the same healing — so a
+logo, a template drawn in Inkscape or a customer's laser file becomes lines, arcs,
+circles, ellipses and splines the sketch tools work on.
+
+What comes in: paths, with their straight lines, arcs and curves; lines, rectangles (their
+rounded corners as arcs), circles, ellipses, polylines and polygons; and clones, drawn
+where they are placed. Every move, turn, scale and skew on the way down is applied, so the
+drawing comes in as it looks — a circle squashed in a group comes in as the ellipse it has
+become. An arc stays an arc and a circle a circle. A Bézier curve becomes a spline through
+points on it, curves that meet smoothly joined into one, and the status bar says how
+closely the spline follows the curve, within a few thousandths of a millimetre; a curve
+whose handles lie on its line is the straight line it draws. The drawing is turned right
+way up: an SVG counts down the page and a sketch up, so what was at the top of the page is
+at the top of the sketch.
+
+The form asks what Import DXF asks, with two differences:
+
+- *The unit.* A drawing whose page is sized in millimetres, centimetres, inches, points or
+  picas says its unit, and comes in at its size — every Inkscape document does. One sized
+  in pixels, or not at all, does not say what a pixel is: **Drawn in** offers pixels at 96
+  to the inch first, as Inkscape and browsers count them, then points at 72 to the inch,
+  as Illustrator writes its files, then millimetres and inches. Check the size the form
+  gives against what you expect before you import.
+- *Its layers.* Each top-level group is a layer: an Inkscape layer by its name, another
+  group by its label or id. A layer hidden in Inkscape is listed with *(hidden)* after its
+  name, so you can choose **Skip** for it; shapes drawn outside any group are listed
+  together as outside any layer. Each can be imported, kept **As construction** or skipped.
+
+Text and images are not drawn, and are counted in the form: convert text to paths in your
+drawing program (*Path › Object to Path* in Inkscape, *Create Outlines* in Illustrator)
+to bring its letters in, or set it with the sketch's own Text tool. Shapes hidden inside a
+visible layer are counted too, not brought in. Ends within 0.01 mm are joined, what is drawn
+twice or has no length left out, and wider gaps reported and ringed in red, exactly as for
+a DXF ([Ends that do not quite meet](#dxf-gaps)). A compressed SVG (`.svgz`) is not read:
+save it as a plain SVG.
+
+## Export a part as STEP, STL or 3MF {#export}
 
 In the part window, **File › Export STEP…** writes the part as a STEP file (AP214, in
 millimetres) for another CAD program, under the part's name. **File › Export STL…** writes
 it as a fine mesh for a 3D-printing slicer; the status bar says how many triangles went
-into it. Both ask where to save, and a failed export leaves an earlier file of the same
+into it. Each asks where to save, and a failed export leaves an earlier file of the same
 name as it was.
 
-Both write the solid as the viewport shows it: a thread set to
+**File › Export 3MF…** writes the same fine mesh as a 3MF file, which PrusaSlicer, Cura,
+Bambu Studio and OrcaSlicer open directly. Where an STL is bare triangles, a 3MF says
+its unit — millimetres, so the part never comes in 25.4 times too small or large — names
+the object after the part, and colours it as the viewport draws it: its material's colour,
+or its paint. Each corner is written once and shared by the triangles around it, so the
+slicer finds the surface already closed and the file is smaller than the STL.
+
+In the assembly window, **File › Export 3MF…** writes the whole assembly the same way:
+each part once, as an object named after it and in its colour, and every copy of it
+placed where the assembly puts it — a scale model of the cabinet, or a printed jig in its
+place on the carcass, lays out on the build plate as assembled. Its meshes are the ones
+the viewport draws, joints cut, at a tenth of a millimetre. A part with no solid — a
+missing file, a part whose first feature failed — is left out, and the status bar says
+how many were.
+
+All three write the solid as the viewport shows it: a thread set to
 [Model the thread](operations.md#thread) goes in cut, the others as their plain bore or
 dowel. A part with no solid yet — an empty part, or one whose first feature failed — has
 nothing to export, and the status bar says so.

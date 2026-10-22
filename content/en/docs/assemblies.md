@@ -1,6 +1,6 @@
 ---
 title: "Assemblies"
-weight: 14
+weight: 15
 group: "Assemblies and the shop"
 group_anchor: "shop"
 group_weight: 3
@@ -42,6 +42,14 @@ and the assembly guide come from.
 - **Add assembly…** places a whole assembly from a `.wcasm` file, such as a drawer in a
   chest, moved and mated as one: see [Sub-assemblies](sub-assemblies.md).
 
+A part added beside others follows the pointer, and so does a sub-assembly, all its parts
+as one. It rests on the face under it — on top
+of a shelf, under a top, against a side — or on the floor where there is none, centred on
+the pointer to the millimetre. `R`, or `Shift` and the wheel, turns it a quarter turn.
+Click to set it down: **Move part** then opens on it for the last millimetres. The view
+still turns and zooms while the part follows. `Esc` leaves it beside the assembly, where
+it was put.
+
 An instance marked 📌 in the list is *fixed* (grounded): it stays where it is, and the
 mates move the others to it. The first part you place is fixed; the ones after it are
 *moveable* (▭). Click the mark to switch an instance between fixed and moveable — it is
@@ -52,8 +60,9 @@ instance a mate touches.
 ## Move a part {#move}
 
 **Move part** (`W`, or a right-click on the part) slides the picked instance along X, Y or Z, or turns it about them. Drag an
-arrow to slide, a ring to turn — in 1 mm and 15° steps, `Shift` for free — or type the
-amounts and press `Enter`. `Esc` puts it back. A move goes on the undo history like any
+arrow to slide, a ring to turn — the pointer need only come near one; of two in reach, the nearer is taken — in 1 mm and 15° steps, `Shift` for free — or type the
+amounts and press `Enter`. While you drag, a small tip beside the pointer reads how far
+the part has gone, or how many degrees it has turned. `Esc` puts it back. A move goes on the undo history like any
 other edit. A fixed instance is not moved: the status bar says so.
 
 Moving by hand is for a first rough placing. Mates are what keep parts where they belong
@@ -96,7 +105,7 @@ is picked in the mates list, so you can see which faces those names are. For eac
 - **Same as original** keeps the original's other side: two shelves on one cleat.
 - **Skip this mate** leaves it behind: the copy has no such mate.
 
-**Back** and **Next** go between the mates. **Finish**, once every mate has an answer,
+**Back** and **Next** go between the mates; a right-click in the view is **Next**. **Finish**, once every mate has an answer,
 places the copy with its mates and solves, so it moves into place; the status line says
 what the solve did. **Cancel**, the ✕ or `Esc` leave no copy at all.
 
@@ -218,10 +227,32 @@ still move: 1 slide", or that it is fully constrained.
 that part and scrolls it into sight; the menu line says how many there are, and is greyed
 out when there are none. **Show all**, over the list, brings back every mate.
 
+A mate clicked in the list lights its two sides in green. A side hidden behind another
+part still shows, fainter, so a hole inside a board or a face between two boards can be
+seen without ghosting anything. So that a mate is found at once on a big assembly, even
+on a small part, each side also gets a green ring of fixed size on screen and its faces are
+outlined bold, both drawn over every part. Double-click the mate, or press `F` while
+it is lit, to frame its two sides in the view.
+
 Adding a mate solves at once: the moveable part moves until its faces sit as the mate
 says — a shelf's underside comes down onto its cleat, a dowel slides into its hole — and
 the fixed part stays put. **Undo** takes back the mate and the move together. **Solve**
 does it again, after you fixed or freed a part or moved one by hand.
+
+To change a mate, click the ✎ on its row. The **Edit mate** window opens with its two
+sides picked and its kind, distance, faces and name filled in. Change any of them, or
+clear a side (✕) and pick another face. The view shows the result as you go, as for a
+new mate. **Save mate** puts the edited mate in place of the old one and solves. A joint
+that rides on the mate stays on it. **Undo** takes back the edit and the move together.
+For an **Unresolved** mate, the side whose face is gone opens empty: pick its new face
+and save to mend the mate.
+
+A part edited and saved changes the assemblies that use it. An assembly that is open
+solves its mates again at once. One opened later solves them as it opens, so a shelf
+made longer pushes out the side mated to its end. If anything moved, the assembly opens
+modified, and **Undo** puts the parts back where the file had them. A sub-assembly whose
+part changed is solved the same way inside its parent, without changing the
+sub-assembly's own file. Open the sub-assembly and save it to keep the new places there.
 
 ## Assembly steps {#steps}
 
@@ -230,6 +261,9 @@ a dado (Left side's dado “Shelf housing”)". A part joins once what it goes i
 place, so a back waits for the grooves it slides into. Each step says what holds it, where
 to glue and clamp, and when to check the carcass is square. Change a mate and the steps
 follow. The same steps, drawn, make the [assembly guide](assembly-guide.md).
+Click the **Assembly steps** heading, or the ▾ before it, to fold the list away; the
+**Mates** heading folds the same way. The count under the heading stays, and the panel
+remembers what you folded.
 Drag a step to change the order, or merge several into one: see
 [Change the order, merge steps](assembly-guide.md#order).
 
@@ -247,14 +281,63 @@ see how they go together. Hardware travels with the part it is fitted to. It is 
 looking only: nothing is moved, saved or put on the undo history. The **Assembly drawing**
 can print the same exploded picture (see [Shop output](shop.md#assembly-drawing)).
 
+## Animation {#animation}
+
+**Animation** shows a panel along the bottom of the view where you record parts moving
+and play them back, for a client, a video for the website, or to check that a drawer
+clears the door beside it.
+
+1. Click **New** to make an animation. An assembly can hold as many as you like, each
+   with its own name (**Rename**, **Delete**).
+2. Click **● Record**. **Move part** turns on. Pick a part and drag an arrow or a ring of
+   its gizmo, or type the move in the panel. Each move becomes a step on the timeline,
+   one second long. The move respects the mates exactly as Move part does: a door turns
+   only about its hinges, and the drawer front comes out with its box.
+3. Make the next move. Recording starts each move from where the animation left the
+   parts, so you can open the door and then pull the drawer out.
+4. Click **▶ Play**, or drag the time slider, to see it. Click **■ Stop** to see the
+   assembly as it stands.
+
+The assembly itself never moves: recording, playing and scrubbing only change what is
+drawn. The animation is saved with the assembly, and every edit to it can be undone.
+
+Click a bar on the timeline to edit its step: how many seconds it lasts,
+when it starts (**After the previous** step, or **With the previous** one: the door opens
+while the drawer comes out), and how it moves (**Gentle start and stop**, or **Steady**).
+**Earlier** and **Later** move it along the timeline. A step plays exactly the motion
+you made: a turned door swings round its hinge line, and does not cut across the corner.
+A turn typed past 180° goes the long way round, as typed.
+
+**Camera.** With no camera step, the video is seen from wherever the view is. Turn the
+view the way you want it and click **+ Camera view**: the camera flies there over the
+step, round the piece rather than through it.
+
+**Export video.** Pick a size (720p, 1080p, 4K, or the view's own) and a frame rate, then
+where to save the `.mp4`. Every frame is drawn as the view draws it, hinges and handles
+moving with their parts. **Stop export** abandons the file. A 1080p frame takes about a
+tenth of a second to encode, so a ten-second video at 30 frames a second takes about half
+a minute.
+
+A step that moves a part you have since deleted is drawn in red, and says so. The rest of
+the animation still plays. Change the assembly after recording (make a part longer, change
+a mate) and the steps still play the motion you recorded. Record that step again if it no
+longer fits.
+
 ## See through a part {#ghost}
 
 **Ghost** (on the Assemble tab beside Explode, `T`, or a right-click) draws the picked
 part pale and see-through, so what it hides shows: a dowel in its hole, a bolt through
 both boards, the back behind a carcass side. The ghost keeps its edges, hole rims
 included, so alignment can be judged through it. A click in the view passes through a
-ghost to the part behind it; pick the ghost itself from the instance list. The ◉ beside a
+ghost to the part behind it; pick the ghost itself from the instance list. The
+[tape](#measure) is the exception: it picks a ghost as it does a solid part. The ◉ beside a
 row ghosts it and ◌ makes it solid again; **Unghost all** makes every part solid.
+
+In a sub-assembly, unfold its row: each part inside has its own ◉ and ◌. Ghost the whole
+drawer from its row, then make its front solid again to look at the front alone, or ghost
+just one part inside it. The choice is saved in this assembly, not in the sub-assembly's
+own file, so other assemblies that use the same drawer are not changed. Ghosting or
+unghosting the sub-assembly's row resets every part inside it.
 
 Ghosting is saved with the assembly, so the view is as you left it when you open it
 again, but it is not an edit: undo leaves it alone, and the cut list, drawings, steps and
@@ -266,8 +349,19 @@ interference check are the same either way. The room preview shows every part so
 measures the parts where they stand. Pick a face or an edge of any part to read its area,
 its length or a hole's diameter; pick a second, on the same part or another, to read the
 distance between them, drawn as a line in the view: the gap under a shelf, or how far a
-hinge plate sits from the front edge. A third pick starts a new measurement, and `Esc` or
+hinge plate sits from the front edge. Two picks also read ΔX, ΔY and ΔZ in the
+assembly's axes, drawn as red, green and blue legs with their lengths on them, and the **Perpendicular** gap when
+both are parallel flat faces. Two round picks, holes or dowels, are measured "Centre
+to centre", line and tag; hold `Ctrl` to read the "Gap" between their rims instead. A third pick starts a new measurement, and `Esc` or
 **Close** puts the tape away.
+
+The tape picks a [ghosted](#ghost) part too: its faces, and its edges, the far ones
+included, since they show through it. Its face is taken before what lies behind it; the
+edges of a part behind a ghost can still be picked through it.
+
+The **mm** and **in** buttons in the tape's title bar switch what the readings are in,
+without changing the assembly's units: check a board against an inch rule while you work
+in millimetres. Changing the units at the foot of the window sets the tape back to them.
 
 It reads the assembly together, so opening it closes **Explode**, and it closes when a
 mate, joint or hardware form or **Move part** opens. Nothing is changed.
@@ -295,8 +389,12 @@ transparent — for a customer or a build log.
   coincident mate on the same faces. Delete one.
 - **Unresolved**: a face the mate names is gone from its part. Pick the faces again or
   delete the mate.
-- *the mates cannot all hold at once* after adding a mate or **Solve**: nothing moves,
-  the new mate is kept, and the list shows which mates conflict.
+- *cannot hold* after adding a mate or **Solve**: nothing moves, and the new mate is kept.
+  A window says which mate cannot hold, how far off it stays and which other mates keep
+  it there: "`Holes lined up` cannot hold: its axes stay 42 mm apart, held there by
+  `Ends flush`". The mates at fault are drawn red in the view, even behind other parts,
+  and the parts they hold are named in red in the list. **Delete** in the window removes
+  the new mate (Undo brings it back). **Keep it** leaves it, to fix one of the others.
 
 ### A part that cannot be found {#part-missing}
 

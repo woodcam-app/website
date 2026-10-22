@@ -7,11 +7,12 @@
 // make it an MP4. So a clip shows what the interface draws, not a mock-up, and a new
 // version of the app is filmed again by running this once more.
 //
-//   WOODCAM_E2E_PORT=5261 node --experimental-websocket tools/record-videos.mjs [--only=sketch,cnc] [--lang=en]
+//   WOODCAM_E2E_PORT=5261 node --experimental-websocket tools/record-videos.mjs [--only=sketch,cnc]
 //
 // WOODCAM_APP points at the app's repository (default ../woodCAM); its ui/ needs
 // `pnpm install` once. WOODCAM_E2E_PORT moves the Vite server off a sweep running on the
-// default port. Clips land in static/video/<lang>/<name>.mp4, with a poster .jpg.
+// default port. The interface is filmed in English, for every language of the site; clips
+// land in static/video/en/<name>.mp4, with a poster .jpg.
 //
 // A clip plays at half its width on the home page, so each one is filmed at twice the
 // window's pixels and a camera closes in on what the scene shows (`ctl.look`); scenes are
@@ -34,7 +35,7 @@ const { serve } = await import(join(app, "ui", "e2e", "serve.mjs"));
 const site = resolve(import.meta.dirname, "..");
 const args = process.argv.slice(2);
 const only = args.find((a) => a.startsWith("--only="))?.slice(7).split(",") ?? [];
-const langs = args.find((a) => a.startsWith("--lang="))?.slice(7).split(",") ?? ["en", "fr"];
+const langs = args.find((a) => a.startsWith("--lang="))?.slice(7).split(",") ?? ["en"];
 const W = 1280;
 const H = 800;
 /// Filmed at twice the pixels, so a shot zoomed onto a feature stays sharp in the clip.

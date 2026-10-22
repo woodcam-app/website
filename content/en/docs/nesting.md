@@ -1,6 +1,6 @@
 ---
 title: "Nesting for the CNC"
-weight: 22
+weight: 28
 group: "Assemblies and the shop"
 group_anchor: "shop"
 group_weight: 3

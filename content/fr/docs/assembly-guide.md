@@ -1,6 +1,6 @@
 ---
 title: "La notice de montage"
-weight: 28
+weight: 39
 group: "Assemblages de pièces et atelier"
 group_anchor: "shop"
 group_weight: 3
@@ -39,20 +39,49 @@ side par des tourillons (2 tourillons Ø8×30 mm « Left side to top ») ». 
 
 - comment poser l’ouvrage, et **À deux pour cette étape.** quand ce qui s’ajoute pèse
   25 kg ou plus ou mesure 1,8 m ou plus ;
-- où coller et combien de temps serrer, ou « sans colle » ;
+- où coller et combien de temps serrer, ou « sans colle » — et, une fois par sorte
+  d’assemblage, quelles faces encoller : les parois de la mortaise et les joues du tenon,
+  pas son bois de bout ni le renfort ; les parois de chaque trou et chaque tourillon ;
+  chaque rainure de lamelle et chaque lamelle ; puis essuyer le surplus de colle avant
+  qu’il fasse peau ;
+- combien de serre-joints, dans quel sens ils tirent et à quelle ouverture — l’ouvrage
+  plus une cale sous chaque mâchoire — et des cales pour répartir la pression et protéger
+  le bois ;
 - les problèmes : un assemblage en échec est nommé à son étape, et le reste de la notice
   sort quand même.
 
+Une notice qui colle quoi que ce soit commence par un *montage à blanc* : assembler sans
+colle tout ce qu’une étape suivante colle ; vérifier que chaque assemblage ferme et que
+l’ouvrage est d’équerre et à plat ; marquer les pièces d’un triangle tracé à cheval sur les
+assemblages, pour que chacune retrouve sa place ; préparer serre-joints et cales ; puis
+tout démonter. Une notice sans colle n’en a pas.
+
 Une étape qui contrôle au lieu d’ajouter — « Vérifier l’équerrage : mesurer les deux
-diagonales » — vient une fois le caisson fermé, pendant que la colle permet encore de
-rectifier.
+diagonales » — vient une fois un collage fermé, pendant que la colle permet encore de
+rectifier, et donne la longueur que doivent mesurer les deux diagonales : sur la face d’un
+ouvrage plat (un cadre, une porte), ou sur le dessus et la face avant d’un volume (un
+caisson, un piètement de table), en vérifiant qu’il ne bascule pas sur une surface plane.
+L’illustration trace les diagonales sur cette face.
 
 Une pièce qu’aucune contrainte ne tient mais qui est fixée là où elle repose — une
 tablette sur ses taquets — se pose à la dernière étape, une fois debout ce qui la porte.
 
+Ce qui pend sur des charnières ou des coulisses — une porte, un tiroir — se pose une fois
+le caisson monté et son fond en place, pour ne jamais masquer un panneau encore à poser.
+Un caisson de tiroir est monté à part d’abord, puis glissé en place, et sa façade vissée
+juste après.
+
 **Montrer l’étape en** : **Illustration**, l’étape dessinée comme dans une notice
 imprimée, ou **3D**, l’assemblage dans la vue tel qu’il est après l’étape, la nouvelle
 pièce choisie, à tourner et zoomer à la souris (`3`).
+
+Quand la nouvelle pièce est petite à côté de ce qui la reçoit — un boulon dans un
+plateau, un tasseau sur une longue traverse — l’illustration garde le meuble entier à
+gauche, avec un cercle là où va la pièce, et dessine à droite un détail rond, agrandi, de
+la pièce et de son assemblage. Le détail montre toujours la pièce entière, sortie de son
+trou avec une flèche, même quand rien n’y est contraint : son sens d’entrée se lit à sa
+forme et au côté par lequel elle sort librement. Une vis posée par-dessous est vue de
+dessous.
 
 ## Changer l’ordre, fusionner des étapes {#order}
 
@@ -106,6 +135,23 @@ Cochez **Fait** (`Espace`) à la fin de chaque étape ; la notice compte « 3 
 faites ». Les coches sont gardées pour ce fichier d’assemblage : vous pouvez fermer
 woodCAM et reprendre demain.
 
+## Une table générée {#table}
+
+Une table du [générateur de tables](table.md) se monte comme un menuisier la monte, parce
+que le générateur le dit (ses *étapes de construction*, enregistrées avec l’assemblage) :
+
+1. le montage à blanc de tout le piètement ;
+2. chaque cadre de bout — ses deux pieds, la ceinture de bout et la traverse basse de bout —
+   collé en une étape, faite ×2, et son équerrage vérifié sur sa face ;
+3. les deux cadres réunis par les ceintures et traverses longues, à deux pour les tenir,
+   puis l’équerrage du piètement vérifié sur le dessus et la face avant, et qu’il ne
+   bascule pas ;
+4. le plateau posé face contre une couverture, le piètement posé dessus à l’envers et
+   centré d’après son débord, tous les taquets en une étape — sur les ceintures longues
+   avec du jeu par rapport à la ceinture et au fond de la rainure, sur les ceintures de
+   bout libres de glisser dans la rainure —, un avant-trou percé à travers chaque taquet
+   et les vis serrées sans forcer ; puis la table remise sur ses pieds.
+
 ## L’imprimer {#booklet}
 
 - **Enregistrer en PDF** écrit le livret : une couverture avec le meuble fini,
@@ -121,7 +167,7 @@ montage**. Son inventaire, ce sont les six pièces A à F, les huit tourillons e
 
 ![L’inventaire de la bibliothèque : les pièces A à F et leurs dimensions, huit tourillons, colle, serre-joints, maillet et mètre](docs/img/fr/assembly-guide-inventory.svg)
 
-L’étape 1 pose le côté gauche. Puis le dessus et le dessous y sont collés et
+L’étape 1 est le montage à blanc. L’étape 2 pose le côté gauche. Puis le dessus et le dessous y sont collés et
 tourillonnés, le côté droit vient ensuite, l’équerrage est vérifié, et le panneau de fond
 glisse dans ses rainures sans colle. Les deux tablettes viennent en dernier : les tablettes sur taquets n’ont pas
 de contrainte, seul leur poids les tient, la notice les pose donc sur leurs taquets une

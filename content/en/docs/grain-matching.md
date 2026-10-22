@@ -1,6 +1,6 @@
 ---
 title: "Matching grain"
-weight: 26
+weight: 32
 group: "Assemblies and the shop"
 group_anchor: "shop"
 group_weight: 3
@@ -72,3 +72,5 @@ the layout does; mark those leaves by hand.
 - [Saw sequence](saw-sequence.md): the layout cut by cut, with the fence list.
 - [Part labels](labels.md): a label for each piece as it comes off the saw.
 - [Nesting for the CNC](nesting.md): a whole assembly's sheet parts nested for the router.
+- [Board photos](board-photos.md): a group placed end to end on the photo of a real board,
+  where you choose the figure it runs through.

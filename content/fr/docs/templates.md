@@ -1,6 +1,6 @@
 ---
 title: "Gabarits"
-weight: 13
+weight: 14
 group: "Modéliser"
 group_anchor: "modelling"
 group_weight: 2

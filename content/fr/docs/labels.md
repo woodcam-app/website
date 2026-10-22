@@ -1,6 +1,6 @@
 ---
 title: "Étiquettes de pièces"
-weight: 25
+weight: 31
 group: "Assemblages de pièces et atelier"
 group_anchor: "shop"
 group_weight: 3
@@ -79,6 +79,10 @@ Le code se lit comme un lien, `woodcam://` puis le nom du fichier et la pièce 
 s’agit ; le nombre après `#` est celui de la pièce elle-même, le même quel que soit le nom
 que lui donne l’assemblage. Une pièce imprimée depuis sa propre fenêtre renvoie à son seul
 fichier.
+
+Imprimé pendant que le travail est [partagé sur le réseau de l’atelier](shop-floor.md#labels),
+le code est plutôt le lien vers la page de l’exemplaire, que tout téléphone du réseau de
+l’atelier ouvre.
 
 ## Pages liées {#related}
 

@@ -1,6 +1,6 @@
 ---
 title: "Imbrication pour la CN"
-weight: 22
+weight: 28
 group: "Assemblages de pièces et atelier"
 group_anchor: "shop"
 group_weight: 3

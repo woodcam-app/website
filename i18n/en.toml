@@ -26,3 +26,27 @@ other = "This page does not exist."
 other = "Back to the home page"
 [edit_note]
 other = "This guide is the one woodCAM opens with F1, and works offline in the app."
+[notify_button]
+other = "Notify me"
+[notify_title]
+other = "Hear when woodCAM is out"
+[notify_text]
+other = "Leave your email and we’ll write when woodCAM is released, and when a new version brings something worth knowing. Nothing else."
+[notify_label]
+other = "Email address"
+[notify_placeholder]
+other = "you@workshop.com"
+[notify_submit]
+other = "Notify me"
+[notify_privacy]
+other = "Only woodCAM news, a few emails a year. Unsubscribe from any of them in one click."
+[notify_done]
+other = "Thank you — you’re on the list. We’ll write when there’s news."
+[notify_error]
+other = "That didn’t go through. Please try again in a moment."
+[notify_invalid]
+other = "Please enter a full email address."
+[notify_footer]
+other = "Get notified of updates"
+[close]
+other = "Close"

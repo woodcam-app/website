@@ -1,6 +1,6 @@
 ---
 title: "Saw sequence"
-weight: 24
+weight: 30
 group: "Assemblies and the shop"
 group_anchor: "shop"
 group_weight: 3
@@ -17,8 +17,8 @@ always matches the layout drawn beside it.
 Click **Saw sequence** on the **Shop** tab, beside **Stock layout**, or find it with
 `Ctrl K`. It opens the stock layout panel on the saw's view; the **Saw sequence** button in
 the panel's header switches between the two, and reads **Stock layout** while the saw's view
-is shown. Everything you set in the panel — the stock, the **Kerf**, the **Trim** — sets
-both.
+is shown. Everything you set in the panel — the stock, the **Kerf** — sets both, as does
+the edge trim of the Preferences.
 
 Beside the kerf, **Blade** lists the saw blades of your [tool library](cnc.md#tool-library):
 pick the blade that makes the cuts and the kerf becomes its kerf. **Kerf as typed** keeps

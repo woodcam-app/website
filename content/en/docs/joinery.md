@@ -1,16 +1,16 @@
 ---
 title: "Joinery"
-weight: 12
+weight: 13
 group: "Modelling"
 group_anchor: "modelling"
 group_weight: 2
-description: "Dowels, mortise and tenon, pocket screws, biscuits, Dominos, dovetails, and carcass hardware."
+description: "Dowels, mortise and tenon, pocket screws, biscuits, Dominos, dovetails, box joints, and carcass hardware."
 source: "docs/user/en/joinery.md"
 ---
 A joint is between two parts, so it is made where both parts are: in an assembly. Each
 joint cuts both parts — dowel holes in each, a tenon on one and its mortise in the other —
 and the cut sheet, the drawing and the G-code of each part carry that work. This page
-covers the six joints and the carcass hardware.
+covers the seven joints and the carcass hardware.
 
 ## Before a joint: an assembly {#assembly}
 
@@ -29,7 +29,8 @@ form and the mate is made with the joint, in one step.
 ## Add a joint {#add}
 
 1. In the assembly window, on **Assemble › Join**, click the joint: **Dowels**,
-   **Mortise & tenon**, **Pocket screws**, **Biscuits**, **Dominos** or **Dovetails**.
+   **Mortise & tenon**, **Pocket screws**, **Biscuits**, **Dominos**, **Dovetails** or
+   **Box joint**.
 2. **Holds**: choose a mate from the list, or leave **Two faces picked in the view** and
    click the first face, then the face it touches.
 3. Set its values (below), and optionally a **Name** and **Glue at assembly**.
@@ -91,6 +92,34 @@ end is butted gets the tails, the one it butts against the pins. **Style**: **Th
 many this wide**; **Pin width, narrow end** and **Slope** (`1:6`, `1:8` or degrees). The cut
 sheet gives the baseline to scribe and the layout, "through dovetails, 4 tails 1:6".
 
+### Box joint {#box-joints}
+
+Square fingers at a corner, end against face, mated as a dovetail is: a box, a drawer, a
+tool tote. The board whose end is butted gets fingers added to its end and has a slot at
+each edge; the board it butts against has the slots cut from it and a finger at each edge.
+**Cutter width** is the dado stack or router bit you will cut the slots with (6 mm to
+start). **Finger width** left empty takes the butted board's thickness, rounded to a whole
+number of cutter widths; type a width to choose your own.
+
+The count is the most fingers of at least that width the joint takes, made odd so both
+edges get a full finger, and what is left over is spread across them all — 18 mm stock
+150 mm wide on a 6 mm cutter reads "box joint, 7 fingers of 21.429 mm". A finger width
+with no room for three, or fingers narrower than the cutter, fails with the reason.
+
+Each board's cut sheet sets out its half for a dado jig on the table saw (or a box
+joint jig on the router table): how many fingers and slots the board has, the dado stack
+set to the finger width (shim it to the hundredth) and the blade to the other board's
+thickness, the jig's key as wide as a finger and that far from the blade — or your cutter
+in so many passes a slot — and where every slot starts from the marked edge. The board
+with a slot at each edge is cut first with its edge against the key; the other starts
+with a finger-wide spacer between the key and its edge, or the first board's first slot
+over the key. Each following cut puts the last slot over the key.
+
+On the CNC, the toolpaths cut each slot as a pocket right through the board from its
+face, with the widest bit no wider than a finger; the bit leaves its radius in the slot's
+two inside corners, which you pare square with a chisel. The label sends the board to
+the table saw first.
+
 ## Glue {#glue}
 
 **Glue at assembly** tells the assembly guide whether this joint is glued: **As the
@@ -107,6 +136,39 @@ drawer box a slide carries. The form snaps the position to the usual lines (a hi
 4 mm from the edge and 100 mm from the end, shelf pins on the System 32 line) and keeps the
 numbers editable. The holes are drilled in both parts, and the fittings are listed under
 **Hardware to order**.
+
+### Catalogue parts {#hardware-catalogue}
+
+A fitting can be the part you buy. **Catalogue part**, above the numbers, lists the parts
+woodCAM knows for the item chosen, each entered by hand from its maker's published data
+sheet:
+
+| Item | Parts |
+|---|---|
+| 35 mm cup hinge | Blum CLIP top BLUMOTION 110° screw-on 71B3550 (full overlay), 71B3650 (half), 71B3750 (inset); INSERTA 71B3590; CLIP top 110° 71T3550, 71T3590 — each with its CLIP mounting plate 173L6100, and opening angle stop 70T3553 (86°) where a door is held short |
+| Undermount slide | Blum TANDEM plus BLUMOTION 560H and MOVENTO 760H, 250 to 550 mm, each runner with its locking device (T51.1700.04, T51.7601) |
+| Cam lock | Häfele Minifix 15 housings 262.26.033, .034 and .035 for 16, 18 and 19 mm panels, with the M100 bolt 262.27.611 (24 mm drilling distance) or 262.28.611 (34 mm) |
+
+Picking a part fills the item's numbers, and the holes follow the maker's pattern: a Blum
+cup is bored 13 mm deep with its fixings 45 mm apart and 9.5 mm out, a Minifix housing as
+deep as Häfele says for the panel, at the drilling distance its bolt is made for. Type
+another opening or length and the fitting is the **Generic item** again. A fitting whose
+numbers no longer match its part, or a Minifix housing in a panel thinner than it is made
+for, is marked not fitted with the reason.
+
+A part not in the list is yours to add: with the numbers typed, open **Save these numbers
+as a part…**, give its **Maker** and **Part number**, and **Save part**. Your parts are
+saved in the assembly file. Hettich parts are not built in yet; add the ones you use this
+way.
+
+New cabinets pick a make too: **Hinge make** for the doors, each door taking the version
+for its overlay, and **Slide make** for the drawers, each box taking the runner of its
+length.
+
+Every list that buys names the part: the assembly drawing's hardware and the
+**Hardware** of the buying list read "4 × Blum 71B3550 — CLIP top BLUMOTION 110°, full
+overlay, screw-on" and give the plates, locking devices and bolts lines of their own, the
+CSV a row each; the quote prices the part as the part ([Costing](costing.md#prices)).
 
 ## Troubleshooting {#troubleshooting}
 

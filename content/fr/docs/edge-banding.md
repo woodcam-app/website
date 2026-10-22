@@ -1,6 +1,6 @@
 ---
 title: "Placage de chant"
-weight: 11
+weight: 12
 group: "Modéliser"
 group_anchor: "modelling"
 group_weight: 2

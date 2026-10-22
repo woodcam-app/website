@@ -37,3 +37,19 @@ disableKinds = ["taxonomy", "term", "RSS"]
   section = ["HTML"]
 [markup.goldmark.parser]
   wrapStandAloneImageWithinParagraph = false
+
+# "Notify me": the sign-up form in the header, the Coming soon section and the footer.
+# GitHub Pages cannot keep addresses, so the form posts to a mailing-list service: any one
+# that takes a plain form POST with the address in a field, e.g. Buttondown
+# (https://buttondown.com/api/emails/embed-subscribe/<username>), Formspree
+# (https://formspree.io/f/<form id>) or a Listmonk/Mailchimp list's form URL. Set `field` to
+# the name it reads the address from, and `extra` to any hidden fields it asks for. Until
+# `endpoint` is set the form is shown only by `hugo server`, so the site never offers a
+# sign-up that goes nowhere.
+[params.notify]
+  endpoint = ""
+  field = "email"
+  # trap = "_gotcha"        # the bot trap's field name, if the service checks one
+  # lang_field = "language" # the reader's language, to write to them in it
+  # [params.notify.extra]
+  #   tag = "woodcam"

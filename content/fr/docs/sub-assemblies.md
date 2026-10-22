@@ -1,6 +1,6 @@
 ---
 title: "Les sous-ensembles"
-weight: 16
+weight: 18
 group: "Assemblages de pièces et atelier"
 group_anchor: "shop"
 group_weight: 3
@@ -29,8 +29,9 @@ elle n’en garde pas de copie.
 ## Placer un assemblage {#add}
 
 Dans la fenêtre d’assemblage, **Montage › Ajouter ensemble…**, à côté d’**Ajouter pièce…**,
-place tout un assemblage d’un fichier `.wcasm`. Il est posé à côté de ce qui est déjà
-placé, prêt à être déplacé ou contraint. Placez-le une seconde fois pour un second tiroir :
+place tout un assemblage d’un fichier `.wcasm`. Comme une pièce, il suit alors le pointeur, toutes ses pièces
+ensemble, posé sur la face survolée ; `R` le tourne, un clic le pose, `Échap` le laisse à
+côté de ce qui est déjà placé. Déplacez-le ou contraignez-le ensuite. Placez-le une seconde fois pour un second tiroir :
 les deux suivent le même fichier.
 
 Enregistrez le fichier du tiroir avant de le placer. La commode lit le fichier tel qu’il

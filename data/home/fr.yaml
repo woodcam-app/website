@@ -48,10 +48,12 @@ features:
     text: >-
       Lignes, rectangles, arcs, splines et ellipses s’accrochent aux points, aux milieux
       et aux repères. Les cotes se tapent en nombres, en expressions ou en noms de
-      paramètres, et le solveur y tient l’esquisse. Un DXF arrive réparé : jours fermés,
-      doublons écartés, et tout écart plus large signalé en rouge.
+      paramètres, et le solveur y tient l’esquisse. Chaque esquisse montre l’origine de la
+      pièce et ses axes, pour s’y accrocher et coter depuis eux, et une cote qui gêne se
+      glisse de côté. Un DXF arrive réparé : jours fermés, doublons écartés, et tout écart
+      plus large signalé en rouge.
     points:
-      - Contraintes et cotes pilotantes
+      - Contraintes, cotes pilotantes, origine de la pièce
       - Ajuster, prolonger, décaler, congé
       - Import DXF avec réparation
     doc: sketching
@@ -67,6 +69,7 @@ features:
     points:
       - Rainure, feuillure, rainure transversale, poche, rainure circulaire
       - Perçages et lignes de trous au pas de 32 mm
+      - Sculpture en V, et relief tiré d’une image ou d’un STL
       - Répétitions et symétrie
     doc: operations
   - id: assembly
@@ -78,25 +81,29 @@ features:
       distance, soudure. Ajoutez tourillons, tenons et mortaises, vis de poche, lamelles,
       Dominos ou queues d’aronde : chaque pièce est percée et usinée en conséquence.
       Éclatez la vue, vérifiez les interférences, placez un tiroir de son propre fichier
-      dans une commode.
+      dans une commode, et enregistrez le montage en animation à exporter en MP4.
     points:
       - Contraintes, vue éclatée, interférences
+      - Animations de montage, exportées en MP4
       - Assemblages et quincaillerie de caisson
       - Sous-assemblages et configurations
     doc: assemblies
   - id: cabinet
     video: cabinet
     kicker: Générateurs
-    title: Un caisson entier à partir de ses cotes
+    title: Un meuble entier à partir de ses cotes
     text: >-
       Donnez la largeur, la hauteur et la profondeur : woodCAM construit le caisson —
       bas, haut ou colonne — avec son fond en rainure, ses lignes de taquets, des tiroirs
-      au pas de 32 mm, des portes pleines ou à cadre et panneau plate-bande, et un cadre de
-      façade si vous le voulez.
+      au pas de 32 mm, des portes pleines ou à cadre et panneau, et un cadre de façade si
+      vous le voulez. De même pour une cuisine le long d’un mur, un lit autour de son
+      matelas, une chaise ou une table, chacun avec ses assemblages usinés et ses
+      documents d’atelier prêts.
     points:
-      - Caissons bas, hauts et colonnes
-      - Blocs de tiroirs et portes
-      - Cadres de façade et taquets
+      - Caissons, blocs de tiroirs et portes
+      - Cuisines, avec un angle en L qui s’ouvre sans heurt
+      - Lits, chaises et tables
+      - Vos propres générateurs, en scripts
     doc: cabinet
   - id: shop
     video: shop
@@ -119,12 +126,14 @@ features:
     text: >-
       La bibliothèque d’outils contient vos fraises et vos mèches. woodCAM planifie les
       trajectoires, les montre sur la pièce, les simule dans le brut avec le temps de
-      cycle, et écrit un programme par prise de pièce pour GRBL, LinuxCNC ou Mach3 — ou
+      cycle, et écrit un programme par prise de pièce pour GRBL, Carbide Motion,
+      Onefinity, LinuxCNC ou Mach3 — ou pour un centre d’usinage Homag ou Biesse — ou
       imbrique tout un chantier sur des panneaux.
     points:
       - Aperçu et simulation des trajectoires
       - Imbrication, un programme par panneau
       - Usinage double face sur pions
+      - Posts Carbide Motion, Onefinity, Homag et Biesse
     doc: cnc
   - id: presentation
     video: presentation
@@ -140,14 +149,67 @@ features:
       - Chiffrage et devis PDF
     doc: presentation
 
+new_title: Nouveau dans woodCAM 1.4
+new_lead: Ce qui est arrivé depuis la première version de ce site — chacun a sa page dans le guide.
+new:
+  - title: Essai de charge
+    text: Posez des poids sur un meuble et voyez où il fléchit, ce que porte chaque pied et où il casserait.
+    doc: load-test
+  - title: Cuisines, lits, chaises et tables
+    text: Une rangée de caissons le long d’un mur, un lit autour de son matelas, une chaise et ses tenons en biais.
+    doc: kitchen
+  - title: Lissage et cintrage
+    text: Un volume passé par des sections, et une pièce cintrée en lamellé-collé ou par traits de scie.
+    doc: features
+    anchor: loft
+  - title: Animations de montage
+    text: Enregistrez le montage des pièces, rejouez-le, exportez-le en MP4.
+    doc: assemblies
+    anchor: animation
+  - title: Collages et finition
+    text: Panneaux prévus lame par lame, séances de collage, et planning de finition avec ses surfaces.
+    doc: glue-up
+  - title: L’atelier sur téléphone
+    text: Scannez une étiquette, voyez la pièce, cochez le travail au fur et à mesure.
+    doc: shop-floor
+  - title: Présentation client et réponse
+    text: Un fichier que le client ouvre dans son navigateur et auquel il répond, relu dans le chantier.
+    doc: client-share
+  - title: Photos de planches
+    text: Photographiez une planche, marquez ses défauts et placez les pièces sur son plus beau fil.
+    doc: board-photos
+  - title: Scripts
+    text: Des scripts Rhai qui construisent une pièce, des macros, et vos propres générateurs.
+    doc: scripting
+  - title: Quincaillerie par référence
+    text: Charnières et coulisses Blum au catalogue, nommées sur la nomenclature et le devis.
+    doc: joinery
+    anchor: hardware
+  - title: L’origine de la pièce dans chaque esquisse
+    text: Pour s’y accrocher, coter depuis elle et s’y aligner ; les traits s’arrêtent tous les 15°.
+    doc: sketching
+  - title: Le perçage dans votre ordre
+    text: Glissez les étapes du guide de perçage dans l’ordre où vous travaillez, les retournements suivent.
+    doc: drilling-guide
+
 more_title: Et les détails qu’un menuisier vérifie
 more:
   - title: Mouvement du bois
     text: Avertit quand du bois massif est collé ou vissé en travers de son fil.
     doc: checks
+    anchor: wood-movement
   - title: Flèche des tablettes
     text: Calcule la flèche d’une tablette sous sa charge avant de la fabriquer.
     doc: checks
+    anchor: shelf-sag
+  - title: Solidité des assemblages
+    text: Ce que doit porter chaque assemblage traverse-pied d’une chaise ou d’une table, et s’il tiendra.
+    doc: checks
+    anchor: joint-strength
+  - title: Des portes qui s’ouvrent
+    text: Chaque porte ouverte et chaque tiroir tiré, contre tout ce qui reste en place.
+    doc: checks
+    anchor: swing
   - title: Chiffrage et devis
     text: Stock, chant, quincaillerie, temps CNC et main-d’œuvre, chiffrés et imprimés.
     doc: costing
@@ -203,12 +265,13 @@ tech:
       label: hors ligne — ni compte, ni nuage
     - value: 2
       label: langues, interface et guide
-    - value: 30+
+    - value: 40+
       label: pages de guide illustrées
 
 soon:
   title: Bientôt disponible
   text: >-
-    woodCAM se prépare à sa sortie. En attendant, le guide d’utilisation complet montre
-    tout ce qu’il fait, pas à pas.
+    woodCAM se prépare à sa sortie. Laissez votre adresse pour être prévenu de sa
+    sortie, ou lisez en attendant le guide d’utilisation complet : il montre tout ce que
+    fait woodCAM, pas à pas.
   cta: Ouvrir le guide

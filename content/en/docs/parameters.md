@@ -41,7 +41,9 @@ mistake — a name that does not exist, a length multiplied by a length — is s
 the field as you type, not after **Apply**.
 
 From then on the field follows the parameter. Typing a plain number over it stops it
-following; the field warns you before you apply.
+following; the field warns you before you apply. A calculation with no name in it,
+`600 - 2*18`, follows nothing: it is worked out and kept as the length it comes to,
+shown as `= 564 mm` beside the field, with no ƒ.
 
 ## What an expression can hold {#expressions}
 

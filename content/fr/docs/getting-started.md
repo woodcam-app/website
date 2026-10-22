@@ -77,7 +77,17 @@ Un bouton grisé dit pourquoi quand on le survole : « Choisissez dans la vue 
   `0` iso, `1` dessus, `2` dessous, `3` face, `4` arrière, `5` gauche, `6` droite, et `Z`
   cadre toute la pièce.
 - **Mètre** (`M`), épinglé à droite des onglets, mesure une aire, une longueur, un
-  diamètre, ou la distance entre deux points choisis.
+  diamètre, ou la distance entre deux points choisis. Deux choix donnent aussi ΔX, ΔY et
+  ΔZ, tracés en rouge, vert et bleu à côté du trait, chacun avec sa longueur écrite dessus, et, pour deux faces planes parallèles,
+  l’écart (« Perpendicular ») mesuré d’équerre entre elles. Deux trous ou tourillons,
+  choisis par leur paroi ou leur bord, se mesurent d’axe en axe : le trait va d’un centre
+  à l’autre et l’étiquette lit leur entraxe (« Centre to centre »). Maintenir `Ctrl` mesure
+  bord à bord, le bois qui reste entre eux (« Gap »). Ses boutons **mm** / **in** le
+  font lire dans l’une ou l’autre unité sans changer celle du document.
+- **Récents**, en haut à gauche de la vue, ouvre les derniers fichiers travaillés, Pièces
+  et Assemblages à part, du plus récent au plus ancien, celui à l’écran marqué. Un clic en
+  ouvre un, en demandant d’abord s’il reste des modifications non enregistrées. Cliquez à
+  nouveau sur **Récents** pour le replier ; il reste comme vous l’avez laissé.
 
 ### Le fond et la mise en situation {#presentation}
 
@@ -124,6 +134,12 @@ Vous pouvez taper une longueur dans n’importe quel champ, quel que soit l’af
 | `3/4`, `3/4"`, `1 1/2"`, `1-1/2"` | des pouces, écrits comme sur un mètre ruban |
 | `6' 2"` | pieds et pouces |
 | `0,75` | la virgule décimale marche aussi |
+| `3/4+1/8`, `(3/4)/2`, `12 + 39`, `600 - 2*18` | le calcul fait : 7/8", 3/8", 51 mm, 564 mm |
+
+Un calcul est gardé comme la longueur qu’il donne, et le champ l’affiche à côté du
+texte, `= 7/8"`. Ses nombres sans unité se lisent comme `18` seul, dans les unités de la
+pièce. `1-1/2"` seul reste un pouce et demi, pas une soustraction. Pour qu’un champ suive
+un paramètre, tapez son nom : voir [Paramètres](parameters.md).
 
 Les pouces s’affichent en fractions — au 1/64" à l’écran, au 1/32" sur la fiche de
 débit — et une longueur qui ne tombe pas sur une fraction le dit : `scant 23/32"` est un
@@ -180,13 +196,20 @@ par cette version, s’ouvre quand même : ce qui ne peut pas être construit e
 Pendant que vous travaillez, woodCAM met de côté une copie de toute pièce ou de tout
 assemblage non enregistré, à l’intervalle choisi dans les Préférences. Après une séance
 normale, il ne reste rien. Si woodCAM a été fermé par un plantage, un arrêt forcé ou une
-coupure de courant, le démarrage suivant demande, pour chaque document gardé :
+coupure de courant, le démarrage suivant demande, pour chaque document gardé, en disant
+quand sa copie a été faite — *faite il y a 3 minutes* — pour que vous sachiez combien de
+travail elle contient :
 
-- **Restaurer** ouvre la copie. La barre d’état le dit ; enregistrez-la pour la garder.
+- **Restaurer** ouvre la copie, marquée non enregistrée. Votre fichier n’est pas touché
+  avant que vous enregistriez, et l’enregistrement écrit dans le fichier qu’avait le
+  document.
 - **Abandonner** jette la copie.
 - **Plus tard** la laisse de côté, pour la proposer au démarrage suivant.
 
-Rien n’est jeté sans votre réponse.
+Rien n’est jeté sans votre réponse. Une copie illisible est déplacée dans un dossier
+`corrupt` à côté des autres et nommée dans un message ; les autres s’ouvrent quand même.
+Avec l’intervalle d’une minute, celui par défaut, un plantage coûte au plus une minute
+de travail environ.
 
 ## Pour continuer {#next}
 

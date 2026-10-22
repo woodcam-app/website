@@ -1,6 +1,6 @@
 ---
 title: "Shop output"
-weight: 18
+weight: 24
 group: "Assemblies and the shop"
 group_anchor: "shop"
 group_weight: 3
@@ -57,8 +57,13 @@ the layout can be followed at a panel saw, a track saw or a table saw.
   or your own size) or **Add board**, each with its material, thickness, size, **Count**
   (empty for as many as needed) and **Grain** along the length. When a part's material and
   thickness has no stock, a button offers to add a sheet of it.
-- **Kerf** (3.2 mm to start) is what the blade removes; **Trim** (10 mm) comes off every
-  edge of a sheet first, since factory edges are rarely clean.
+- **Kerf** (3.2 mm to start) is what the blade removes. The edge trim comes off every
+  edge of a sheet first, since factory edges are rarely clean: it is the shop's, set once
+  in **File › Preferences › Stock layout** › **Edge trim** (10 mm to start) for the panel
+  and the [quote](costing.md) alike, and the panel says what it is. Set it to 0 when your
+  sheets come with clean edges, and a part the sheet's full width — a 6 × 4 ft top,
+  1828.8 × 1219.2 mm, on a 4 × 8 ft sheet — lays on it and is priced; with any trim it
+  cannot fit.
 - Pieces keep their grain along the stock's grain. A piece that fits nowhere is listed
   under **Not placed**, with why.
 - Banded pieces are laid out at the size to saw, before banding.
@@ -84,6 +89,145 @@ its own size and matched to catalog stock by its material and thickness is marke
 *matched*: check it is the stock you mean. Pieces that fit no stock are listed with why
 and are not counted. The list is also on the last page of the PDF and under the sheets in
 the .svg; **Save buying list (CSV)** writes it for a spreadsheet, sizes in millimetres.
+
+### Offcuts, and marking a job as cut {#offcuts}
+
+A shop keeps the big leftovers of a sheet: a 900 × 400 mm piece of birch ply is a drawer
+bottom tomorrow. woodCAM keeps them as stock too.
+
+Once the job's pieces are cut, **Mark job as cut** (on the Shop tab, or the button at the
+top of the stock layout panel) asks for the job's name — the part's or assembly's to start
+with — and lists what will change before anything does:
+
+- **Taken off the rack**: the sheets and boards the layout uses. A row of the rack that
+  keeps a **Count** loses them; a row with no count stays as many as needed.
+- **Offcuts used**: the offcuts the layout cut pieces from. They leave the stock.
+- **Put back as offcuts**: every rectangle left on a sheet or board that is at least the
+  smallest size kept — 300 × 100 mm to start with, its long side against the 300 — each
+  named with the job and the day. The rest is waste.
+
+**Mark as cut** applies it. A job is marked once: marking the same job again is refused
+and the dialog says when it was marked, since its offcuts put back twice would be stock
+the shop does not have. Cutting the same design again for another customer is another
+job: give it another name. **Undo**, on the line the panel shows after marking, puts it
+all back as long as nothing the job put back has been used since.
+
+Under the layout, **Offcuts in stock** lists them newest first, with their size, wood,
+job and day, the size in the part's or assembly's units — to the sixteenth of an inch in
+an imperial one. **Remove** takes one out of stock when it went into something else or
+into the stove. The layout and the saw sequence draw each leftover that will be put back
+on its sheet, dashed in green and labelled *Offcut — keep* with its size, so it is set
+aside at the saw rather than binned.
+
+The layout uses offcuts first. A piece goes on the smallest offcut of its wood and
+thickness that takes it, before a sheet is started for it or it joins one already
+started; nothing is trimmed off an offcut, whose edges are saw cuts. A part made from a
+2x4 can be ripped from a 2x6 offcut of the same wood. Offcuts are not on the buying list;
+when they take every piece it says *Nothing to buy*. The quote bills an offcut by its
+area at its stock's price per square metre — a 600 × 400 mm scrap is not the price of a
+sheet — or, for lumber, by its share of the board.
+
+The smallest size kept is under File › Preferences › **Offcuts**.
+
+### Rough lumber {#rough-lumber}
+
+A hardwood shop buys rough lumber — 4/4 cherry, sawn about an inch thick, sold by the
+board foot in random widths and lengths — and mills each part out of it. Tick **Rough
+lumber** under the kerf and the stock layout plans that:
+
+- Every solid-wood part whose wood has rough stock in the rack is laid out as its *rough
+  blank*: longer by the **Snipe, each end** (25 mm to start, trimmed off after planing),
+  wider by **Width: joint the edges** (3.2 mm), and on the thinnest rough stock of its wood
+  that still planes to it — rough thickness at least the part's plus **Thickness: joint
+  and plane** (4.8 mm, so 4/4 mills to 13/16 in). A part of a wood with no rough stock
+  (a plywood back) stays on its sheet as before. A part thicker than any rough stock of its
+  wood is said so in the milling list; woodCAM does not resaw or laminate for you.
+- Each rough board first loses its **Board end trim** at both ends (25 mm, for end
+  checks) and its **Board edge trim** on both edges (6 mm, the straight-line rip). The
+  **Rip kerf** and **Crosscut kerf** widen a blank when they are wider than the blade's
+  kerf above.
+- **Rough boards on hand**, under the offcuts, are the boards in your shop: **Add rough
+  board…** asks for the wood, the rough thickness (4/4, 5/4, 8/4 and the sawmills' 27, 34,
+  41, 54 mm are suggested), the narrowest clear width, the length and a note, and its
+  **Defects** — a knot, check, split, wane or other — each where it starts from the
+  board's end and from one edge, and its length and width. The layout uses these boards
+  first, smallest first, and never puts a piece on a defect: the defect is crosscut out
+  across the board, and the strips beside it are ripped free and used. The drawing shows
+  each defect hatched in red.
+- Rough lumber to buy comes from the catalog's **Rough lumber** group: 4/4, 5/4 and 8/4
+  oak, maple, cherry, walnut and poplar planned on a 6 in board in 8, 10 and 12 ft, and
+  27, 34 and 54 mm oak, beech, ash and walnut on a 150 mm board in 2 to 3 m. With Rough
+  lumber on, the panel offers the thinnest that mills each part — "Add 4/4 cherry, rough ×
+  8 ft". Price it per board foot or per m³ in the [catalog](stock.md#catalog).
+
+The **Buying list** then gives each rough line's volume — board feet in inches, m³ in
+millimetres — and a closing line: what the layout uses, and what to buy with **Extra for
+defects** on top (20 % to start, since the boards you have not seen yet have defects you
+cannot mark). Boards on hand are never on it. The CSV carries the rough lines and the
+board feet and m³ to buy.
+
+The **Milling list** comes under it: each part's finished size, its rough thickness and
+blank, and the boards it comes from; then each rough board used, on hand or to buy, with
+its volume and the parts cut from it. It is also printed after the buying list in the
+PDF. **Mark job as cut** takes the boards on hand that the job used out of the stock, and
+puts their leftovers back as offcuts at the rough thickness, so the next rough layout uses
+them; **Undo** puts the boards back.
+
+The allowances are kept with the rack for your next session. The reasons for every
+default are in the design notes of the stock layout.
+
+To choose where each part comes out of a board on hand — its figure, not just its clear
+wood — photograph the board and place the parts on the photo: see [Board photos](board-photos.md).
+
+## Revision changes {#revisions}
+
+Once cutting has started, an edit to the design is no longer free: a shelf made 100 mm
+longer is a new board, a hole moved 32 mm is a board with a hole in the wrong place.
+**Revision changes** (Shop tab) tells the shop, board by board, what an edit costs.
+
+*Release first.* When the job goes to the shop, open **Revision changes**, give the
+release a name — *Rev A*, the job number — and click **Mark released to shop**. The part
+or assembly is saved, and the design as it stands is kept frozen inside its file, with the
+name and the time. An assembly's release keeps every board it places, the parts of its
+sub-assemblies and its part files included, as they are now: a later edit of
+`side.wcam` does not change what was released. Saving again, or saving under another
+name, keeps the release; **Release again** replaces it; **Withdraw release** removes it
+and saves nothing else. The document has to be saved once before it can be released.
+
+*Then compare.* **Compare with release** lists every board that changed since, worst
+first; **Compare with a file…** compares with any other part or assembly file instead —
+an older copy, a colleague's version. Boards are matched by what they are in the
+document, not by name: a renamed shelf is the same shelf. Each board falls in one class:
+
+- **Recut** (red): the released blank cannot become the new board — another material, a
+  different thickness, the grain the other way, or a blank no longer long or wide enough.
+- **Scrap and recut** (purple): the blank is big enough, but the new board needs wood
+  where the released one was already cut away — a hole moved, a groove made shallower, a
+  smaller cut-out. Wood cannot be put back.
+- **Rework** (amber): the released board has all the wood the new one needs, and more —
+  drill the new hole, deepen the groove, trim the end. A band's material or a thread on a
+  hole already drilled is rework too.
+- **No shop impact** (green): a rename, features reordered to the same result.
+
+New boards are cut; removed ones are set aside. Each row says why it is in its class, and
+every change as old → new in the cut sheet's own words — *Hole1: 100 mm from the marked end
+→ 132 mm from the marked end* — so the line it replaces on the released cut sheet is easy
+to find.
+
+The class is read from the wood itself, not from the list of edits: the released board
+and the new one are laid over each other and the wood each has that the other has not is
+measured. A change the cut sheet does not name — an extruded cut — still shows, as
+*Shape changed*.
+
+**Show in 3D** draws the comparison over the model: the wood to take off in red, the wood
+the board would need where it was already cut in blue; in an assembly, each changed board
+outlined in its class's colour and the released boards that changed as a grey ghost where
+they stood. **Change sheet (PDF)** prints the list for the shop, worst first, ending with
+the *recut list*: only the boards to cut again, alike boards counted together.
+**Recut list (CSV)** saves that list alone, ready for the stock layout or a spreadsheet.
+
+The comparison is of the design when you asked. Edit it, and the list says to compare
+again.
 
 ## Drawings {#drawing}
 
@@ -248,3 +392,7 @@ The bookcase from [The cabinet generator](cabinet.md#example), in the assembly w
 - [Edge banding](edge-banding.md): the size to saw a banded panel.
 - [Joinery](joinery.md): the work joints add to each part's output.
 - [The assembly guide](assembly-guide.md): the instructions for the bench.
+- [Glue-ups](glue-up.md): a top glued up from strips, laid out on the stock layout as its
+  strips.
+- [Finishing schedules](finishing.md): the finishes to buy, in the buying list, and the
+  finishing in the cost.

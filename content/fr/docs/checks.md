@@ -1,6 +1,6 @@
 ---
 title: "Contrôles de menuiserie"
-weight: 15
+weight: 16
 group: "Assemblages de pièces et atelier"
 group_anchor: "shop"
 group_weight: 3
@@ -11,7 +11,8 @@ source: "docs/user/fr/checks.md"
 menuisier expérimenté avant le collage, et signale ce que les saisons et les années lui
 feront : un plateau massif collé à contre-fil qui fendra au premier hiver sec, un panneau
 massif sans place pour gonfler dans ses rainures, une tablette qui fléchira sous ses
-livres.
+livres, une porte qui s’ouvre dans le meuble d’angle, une traverse de chaise au tenon trop
+court pour qu’on s’y asseye.
 
 Un contrôle ne fait que signaler. Rien n’est refusé ni modifié, la pièce est toujours
 débitée, dessinée et chiffrée : vous savez peut-être mieux — un plateau qui vit dans une
@@ -178,3 +179,144 @@ qui suffisent :
 
 Quand même un appui au milieu la laisse trop fléchir, l’avertissement le dit :
 raccourcissez encore la portée, ou chargez-la moins.
+
+## Portes et tiroirs {#swing}
+
+Une cuisine peut s’assembler parfaitement fermée et avoir pourtant une porte qui s’ouvre
+dans la poignée du tiroir d’angle, ou un tiroir qui ne peut pas sortir devant la porte du
+four. Contrôles ouvre chaque porte et tire chaque tiroir, un à la fois, tout le reste
+fermé — comme vous le feriez — et signale tout ce qu’il traverse en nommant les deux
+pièces : *Door 1 (return base 3) heurte Door 1 (blind corner) quand la porte s’ouvre à
+110°.* Cliquez sur l’avertissement pour voir où elles se rencontrent.
+
+- *Une porte* s’ouvre autant que ses charnières : 110° pour la charnière invisible
+  courante, le plus petit angle de ses charnières s’ils diffèrent. Elle tourne autour de
+  son coin avant du côté des charnières, et reste donc ouverte devant le côté de son
+  propre meuble, comme une porte en applique sur charnière invisible. Au-delà de 90°,
+  elle revient vers le mur ou le meuble voisin de son chant de charnière : dans un angle,
+  c’est ce qu’elle heurte.
+- *Un tiroir* sort de toute la longueur de ses coulisses : 450 mm pour une coulisse de
+  450 mm.
+- Ce qui bouge avec lui est tout ce qui y est tenu : le caisson d’un tiroir et sa façade,
+  les montants, traverses et panneau d’une porte à cadre, une poignée que vous avez
+  dessinée et contrainte dessus.
+
+Ce qu’il heurte est tout ce qui reste en place dans l’assemblage : un autre meuble, une
+fileuse, un plan de travail, un mur dessiné comme une pièce, une porte ou un tiroir
+fermé, et leurs poignées. Un seul avertissement par chose heurtée — un meuble une fois,
+par la pièce où la porte entre le plus, et non une fois pour son dessus, son fond et
+chaque tablette.
+
+## Poignées {#handles}
+
+Les poignées sont ce qui heurte en premier, et on les dessine rarement : Contrôles en
+prévoit donc une sur chaque porte et chaque tiroir, saillante de 35 mm, la saillie d’une
+poignée barre courante. Sur une porte, on la suppose entre 25 et 65 mm du chant opposé
+aux charnières, sur toute sa hauteur, là où se pose une poignée ; sur un tiroir, sur
+200 mm au milieu de sa façade. L’avertissement dit quand c’est la poignée qui heurte, ou
+qui est heurtée.
+
+Changez la saillie sous **Fichier › Préférences…**, dans la section **Portes et
+tiroirs**, avec **Saillie des poignées (mm)** : plus pour une longue poignée, moins pour
+un bouton, 0 pour ne pas compter les poignées. Une poignée dessinée comme une pièce est
+contrôlée comme la pièce qu’elle est.
+
+## Que faire quand une porte ou un tiroir heurte {#swing-fixes}
+
+- Ferrez la porte de l’autre côté, pour qu’elle s’ouvre à l’opposé de ce qu’elle heurte.
+- Ajoutez une fileuse entre les deux : dans un angle, au moins la saillie de la poignée
+  et un peu plus de chaque côté.
+- Montez une charnière qui s’ouvre moins : une 95°, ou un limiteur d’ouverture sur la
+  110°.
+- Pour un tiroir : déplacez ce qui est devant, ou montez une coulisse plus courte.
+- Quand une poignée heurte : une poignée moins saillante, ou un bouton placé plus loin du
+  bord.
+
+## Solidité des assemblages {#joint-strength}
+
+On pousse une chaise vers l’arrière par son assise des milliers de fois ; on pousse une
+table sur le sol en s’appuyant dessus. Ce qui cède d’abord, c’est un assemblage entre une
+traverse et un pied, tordu dans son propre plan jusqu’à ce que la colle lâche. Contrôles
+calcule ce que chacun de ces assemblages doit reprendre et ce que tient un assemblage de
+cette taille et de ce bois, et signale celui qui n’y suffit pas : *L’assemblage à tenon et
+mortaise entre Left side rail et Left rear leg doit reprendre 130 N·m — 3 × les 43 N·m de
+la chaise poussée vers l’arrière par son assise — et en tient environ 102 N·m : une marge
+de 0,78.*
+
+La marge est ce que tient l’assemblage divisé par ce qu’il doit reprendre, et en dessous
+de 1 il y a avertissement. C’est une marge sur des moyennes publiées, non une promesse :
+les vrais assemblages sortent un tiers plus faibles ou plus forts que la moyenne, et c’est
+à cela que sert le [coefficient de sécurité](#safety-factor). Un assemblage qui ne
+reprendrait même pas sa charge une seule fois, sans coefficient, est marqué grave.
+
+Ce que tient un assemblage vient d’essais publiés sur les assemblages de meubles, mis à
+l’échelle de la résistance de son bois dans le fil :
+
+- *Un tenon et mortaise*, collé et sollicité dans le plan de sa largeur (Kasal, Eckelman
+  et d’autres, 2015) : sa longueur compte le plus, puis sa largeur, puis l’épaulement
+  laissé à côté. Compté avec une colle vinylique.
+- *Des tourillons* : la résistance à l’arrachement de chacun, d’après son diamètre et sa
+  profondeur, le plus faible de ses deux trous (Eckelman, 1969). La traverse pivote sur
+  son chant, si bien que des tourillons écartés sur sa hauteur tiennent plus que des
+  tourillons rapprochés.
+- *Le tenon d’une tablette* : sa section, cisaillée en travers.
+
+| Bois | Résistance au cisaillement dans le fil |
+| --- | --- |
+| Érable | 16,1 MPa |
+| Hêtre | 13,9 MPa |
+| Frêne | 13,2 MPa |
+| Chêne | 12,3 MPa |
+| Merisier | 11,7 MPa |
+| Noyer | 9,4 MPa |
+| Peuplier | 8,2 MPa |
+| Pin | 6,2 MPa |
+
+Ces valeurs sont celles du Wood Handbook pour du bois sans défaut à 12 % d’humidité.
+
+Certains assemblages ne sont pas contrôlés, faute d’une valeur publiée qui leur
+convienne : les vis de poche, les lamelles, les Dominos, les queues d’aronde, les
+assemblages à entailles multiples et les ferrures du commerce ; tout assemblage dans du
+contreplaqué, du MDF, de l’aggloméré ou un autre panneau ; un tenon posé à plat ; et une
+tablette sur tourillons.
+
+## Les charges {#joint-loads}
+
+Contrôles reconnaît un bâti sur pieds : trois pièces ou plus posées sur le sol, chacune au
+moins trois fois plus haute que large.
+
+- *Une chaise* — des pieds à moins de 700 mm les uns des autres, une assise entre 350
+  et 550 mm du sol — est poussée par son assise, d’avant en arrière et de côté, avec
+  1334 N : le niveau d’usage léger (domestique) des essais de chaises de l’American
+  Library Association (Eckelman, 1999).
+- *Tout autre bâti sur pieds*, une table ou un banc, est poussé de côté par le haut avec
+  400 N : la charge horizontale de la norme européenne des tables EN 15372 à son niveau
+  le plus léger.
+- Les pieds se partagent la poussée, et chacun fait tourner sa part autour de chaque
+  assemblage au-dessus de lui : plus un assemblage est haut, plus il reprend. Un
+  assemblage au-dessus de la poussée, dans le dossier d’une chaise, n’en reprend rien.
+- *Une tablette* tenue par des tenons et mortaises porte sa [charge](#shelf-load) et son
+  propre poids, la moitié à chaque bout.
+
+Un meuble en panneaux n’est pas poussé : c’est son fond et ses panneaux qui le gardent
+d’équerre, non la flexion de ses assemblages.
+
+## Le coefficient de sécurité {#safety-factor}
+
+Les forces ci-dessus sont ce qu’un meuble doit supporter à l’essai. Contrôles en prend
+le tiers comme charge d’usage, et demande à chaque assemblage de reprendre 3 fois cette
+charge — la force d’essai elle-même. Changez le coefficient sous **Fichier ›
+Préférences…**, dans la section **Solidité des assemblages**, avec **Coefficient de
+sécurité**, de 1 à 10 : un coefficient plus fort demande plus à chaque assemblage, et à 1
+un assemblage n’a à reprendre que la charge d’usage.
+
+## Que faire d’un assemblage trop faible {#joint-fixes}
+
+- Allongez le tenon : c’est sa longueur qui compte le plus.
+- Élargissez-le, ou prenez une traverse plus haute, pour laisser un épaulement plus large.
+- Prenez un bois plus résistant : chêne, frêne, hêtre ou érable plutôt que pin ou
+  peuplier.
+- Prenez des tourillons plus gros ou plus profonds, plus écartés sur la hauteur de la
+  traverse, ou passez à un tenon et mortaise.
+- Ajoutez une entretoise basse entre les pieds : elle soulage beaucoup les assemblages
+  des traverses.

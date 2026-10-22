@@ -1,6 +1,6 @@
 ---
 title: "The drilling guide"
-weight: 20
+weight: 26
 group: "Assemblies and the shop"
 group_anchor: "shop"
 group_weight: 3
@@ -35,8 +35,8 @@ only ever increases, through holes last. Inside a step the holes are numbered in
 zigzag from the marked corner, row by row, so the drill moves to its neighbour each time.
 
 A round extruded cut — one whole circle cut into the face — is drilled with the holes, as
-the hole it is: with a brad point under 15 mm, a Forstner bit up to 50 mm, and a **hole
-saw** when it goes through and is wider than that. It joins the holes of the same bit,
+the hole it is: with a brad point under 15 mm, a Forstner bit up to 50 mm, and a hole
+saw when it goes through and is wider than that. It joins the holes of the same bit,
 size and depth in one step. A blind circle wider than 50 mm has no bit that leaves its flat
 floor, so it stays a router step (see [below](#tap-cut)). The cut sheet lists these
 circles with the holes, and the tool list names their drill.
@@ -77,12 +77,31 @@ oddly shaped to drill come after the face's holes, each
 named by what it is and grouped by width and depth, with the router bit the library
 chose. Each cut is placed by its near corner or its centre from ▲.
 
+Edge profiles — a roundover, cove, ogee, bead, chamfer or thumbnail — come last, once
+every face is drilled and cut, listed under the steps as the router table is set up: the
+bit, how many edges and how far in all, in how many passes, how the board lies (the
+profiled face down on the table with the bearing on the edge, or on its edge when the
+profile is turned over) and the library's bit, or that the library has none.
+
 ## Ticking steps off {#ticks}
 
 Tick a step once it is done, in the list or under its drawing, or press `Space`. The ticks
 are kept for this part's file on this computer, by the step's setup rather than its
 number: adding a hole on another face inserts a step, and your ticks stay where they were.
 The guide opens on the first step not ticked.
+
+## Changing the order {#order}
+
+The planned order suits most boards, not every shop. Drag a step up or down the list, or
+press `Alt+↑` / `Alt+↓` to move the step showing. In an assembly a step stays on its board;
+drag a board by its heading, or press `Alt+Shift+↑` / `Alt+Shift+↓`, to drill it at another
+time. The order is saved with the part or the assembly, goes on the undo history, and the
+PDF follows it. How to turn the board is said again wherever the order changes face.
+
+Any order is allowed, but a step that cannot be worked where it is put is marked ⚠ and
+says why: a counterbore, countersink or tap before its holes are drilled, or a hole drilled
+after a larger bit has already bored the same spot. A hole added later takes the place the
+planner gives it. **Planned order**, under the list, puts everything back.
 
 ## An assembly {#assembly}
 

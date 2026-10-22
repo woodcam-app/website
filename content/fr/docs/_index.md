@@ -28,13 +28,15 @@ qu’il est dans la liste de débit, sur les plans et jusqu’à la machine.
   vraie taille, et le catalogue de débits.
 - [Fichiers d’autres logiciels de CAO](import.md) : pièces et assemblages STEP ouverts,
   percés et enregistrés en fichiers woodCAM, fichiers SolidWorks amenés en STEP, et une
-  pièce exportée en STEP ou en STL.
+  pièce exportée en STEP, en STL ou en 3MF.
 - [Paramètres et expressions](parameters.md) : des dimensions qui suivent une valeur
   nommée.
 - [Configurations](configurations.md) : une pièce ou un assemblage en plusieurs tailles, depuis une table.
+- [Scripts](scripting.md) : une pièce ou l’assemblage d’un générateur construit par un
+  court programme, exécuté en une étape d’annulation.
 - [Placage de chant](edge-banding.md) : les chants plaqués et la cote de débit.
 - [Assemblages](joinery.md) : tourillons, tenon et mortaise, vis en poche, lamelles,
-  Dominos, queues d’aronde, et quincaillerie de caisson.
+  Dominos, queues d’aronde, queues droites, et quincaillerie de caisson.
 - [Gabarits](templates.md) : un gabarit de défonçage ou de perçage fait d’une esquisse,
   pour une bague de copiage ou une fraise à roulement, et imprimé en vraie grandeur.
 
@@ -45,11 +47,23 @@ qu’il est dans la liste de débit, sur les plans et jusqu’à la machine.
 - [Contrôles de menuiserie](checks.md) : le bois massif collé ou vissé à contre-fil, un
   panneau à court de place dans ses rainures, ou une tablette qui fléchira sous sa charge,
   signalés avant le collage.
+- [Essai de charge](load-test.md) : des poids en kg ou en lb posés sur des faces, et où
+  l’ouvrage fléchit, ce que porte chaque appui et où il casserait.
 - [Les sous-ensembles](sub-assemblies.md) : un tiroir de son propre fichier placé tout
   entier dans une commode, déplacé et contraint d’un bloc, et fabriqué deux fois dans les
   documents d’atelier.
 - [Le générateur de caissons](cabinet.md) : tout un caisson d’après ses dimensions, avec
   une bibliothèque menée de bout en bout.
+- [Le générateur de tables](table.md) : un plateau sur quatre pieds et une ceinture d’après
+  ses dimensions, des pieds carrés, fuselés ou tournés, et des taquets qui laissent
+  travailler le plateau.
+- [La cuisine](kitchen.md) : meubles bas et hauts le long d’un mur d’après un seul
+  formulaire, fileurs, socle et plan de travail, et un angle en L avec un meuble d’angle.
+- [Le générateur de lits](bed.md) : un lit autour d’un matelas européen ou américain,
+  des longerons sur ferrures ou boulons de lit, des lattes ou un plateau, et une tête de lit.
+- [Le générateur de chaises](chair.md) : une chaise à assise en trapèze, ses traverses de
+  côté tenonnées à leur angle, des pieds arrière cintrés, une assise massive ou amovible, un
+  dossier à traverses ou à barreaux.
 - [Documents d’atelier](shop.md) : fiches de débit, plan de débit, plans, DXF et
   nomenclature.
 - [CNC : outils et G-code](cnc.md) : la bibliothèque d’outils, les étapes, les trois
@@ -71,6 +85,20 @@ qu’il est dans la liste de débit, sur les plans et jusqu’à la machine.
 - [Raccorder le fil](grain-matching.md) : une rangée de tiroirs ou une paire de portes
   débitée côte à côte dans un même panneau ou une même planche, dans l’ordre, encadrée et
   numérotée 1/n sur le plan et les étiquettes.
+- [Photos de planches](board-photos.md) : une vraie planche photographiée et étalonnée
+  par ses coins, ses défauts marqués sur l’image, et des pièces placées sur son veinage
+  pour que le plan de débit les y débite et que la vue 3D les montre.
+- [L’atelier sur téléphone](shop-floor.md) : le travail partagé avec les téléphones de
+  l’atelier — le code QR de chaque étiquette ouvre la page de sa pièce — et chaque
+  exemplaire coché étape par étape.
+- [Présentation client](client-share.md) : une page web hors ligne à envoyer au client —
+  le projet en 3D, le devis, vos conditions — et son accord relu et gardé.
+- [Collages](glue-up.md) : un plateau collé en lattes — combien, leur ordre et leurs
+  cernes, les serre-joints et les cales — et les collages d’un assemblage découpés selon le
+  temps ouvert de la colle.
+- [Plannings de finition](finishing.md) : ce qui va sur chaque pièce, dehors et dedans,
+  d’après ses faces mesurées ; litres à acheter, temps à l’établi et de séchage, avant ou
+  après le montage.
 - [Usiner les deux faces](two-sided.md) : une planche ou un panneau retourné bout pour bout
   sur deux goupilles entre ses étapes.
 - [La notice de montage](assembly-guide.md) : les étapes illustrées pour l’établi, et le

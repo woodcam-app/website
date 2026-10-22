@@ -58,6 +58,10 @@ The catalog ships with two regions, always both available:
 - Metric: planed tasseaux, chevrons, bastaings and madriers in their stocked lengths;
   plywood, birch plywood, MDF, particleboard, melamine board and OSB in their common
   thicknesses on 2440 × 1220, 2500 × 1220, 2500 × 1250, 2800 × 2070 and 3050 × 1525 sheets.
+- Rough lumber, in its own group: 4/4, 5/4 and 8/4 hardwoods and the sawmills' 27, 34
+  and 54 mm. It is milled into parts by the stock layout's
+  [Rough lumber](shop.md#rough-lumber) mode, never modelled: **Create** refuses it, and
+  its thicknesses are not offered as a part's.
 
 It is yours to keep. In the picker, with an entry picked:
 

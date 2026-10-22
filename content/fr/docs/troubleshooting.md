@@ -1,6 +1,6 @@
 ---
 title: "Dépannage"
-weight: 31
+weight: 42
 group: "Référence"
 group_anchor: "reference"
 group_weight: 4
@@ -52,4 +52,5 @@ Où chaque sorte de raison est expliquée :
 Un message qui dit que woodCAM a rencontré une erreur interne signale une faute de woodCAM,
 pas de votre pièce. Le document reste ouvert et votre dernière modification n’est pas
 appliquée. Enregistrez votre travail sous un nouveau nom, puis signalez ce que vous veniez
-de faire, avec le fichier si vous pouvez le partager.
+de faire, avec le fichier si vous pouvez le partager. Indiquez votre version :
+**Aide › À propos de woodCAM** l’affiche.

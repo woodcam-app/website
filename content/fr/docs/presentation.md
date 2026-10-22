@@ -1,6 +1,6 @@
 ---
 title: "Présenter son travail"
-weight: 29
+weight: 40
 group: "Assemblages de pièces et atelier"
 group_anchor: "shop"
 group_weight: 3

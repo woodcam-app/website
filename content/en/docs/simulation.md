@@ -1,6 +1,6 @@
 ---
 title: "Simulating a program"
-weight: 21
+weight: 27
 group: "Assemblies and the shop"
 group_anchor: "shop"
 group_weight: 3

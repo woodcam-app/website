@@ -1,6 +1,6 @@
 ---
 title: "Usiner les deux faces"
-weight: 27
+weight: 38
 group: "Assemblages de pièces et atelier"
 group_anchor: "shop"
 group_weight: 3

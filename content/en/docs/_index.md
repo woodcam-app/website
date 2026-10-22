@@ -26,12 +26,14 @@ drawings and the machine as the operation it is.
   the stock catalog.
 - [Files from other CAD programs](import.md): STEP parts and assemblies opened, drilled
   and saved as woodCAM files, SolidWorks files brought in as STEP, and a part exported as
-  STEP or STL.
+  STEP, STL or 3MF.
 - [Parameters and expressions](parameters.md): sizes that follow a named value.
 - [Configurations](configurations.md): one part or assembly in several sizes, from a table.
+- [Scripts](scripting.md): a part or a generator's assembly built by a short program, run
+  as one step to undo.
 - [Edge banding](edge-banding.md): banded edges and the size to saw.
 - [Joinery](joinery.md): dowels, mortise and tenon, pocket screws, biscuits, Dominos,
-  dovetails, and carcass hardware.
+  dovetails, box joints, and carcass hardware.
 - [Templates](templates.md): a routing or drilling template made from a sketch, for a
   copy ring or a bearing bit, and printed full size.
 
@@ -42,10 +44,20 @@ drawings and the machine as the operation it is.
 - [Woodworking checks](checks.md): solid wood glued or screwed across its grain, a panel
   short of room in its grooves, or a shelf that will sag under its load, warned of before
   the glue goes on.
+- [Load test](load-test.md): weights in kg or lb put on faces, and where the piece bends,
+  what each support carries and where it would break.
 - [Sub-assemblies](sub-assemblies.md): a drawer of its own file placed whole in a chest,
   moved and mated as one, and built twice in the shop output.
 - [The cabinet generator](cabinet.md): a whole carcass from its sizes, with a bookcase
   worked end to end.
+- [The table generator](table.md): a top on four legs and aprons from its sizes, square,
+  tapered or turned legs, and buttons that let the top move.
+- [The kitchen run](kitchen.md): base and wall cabinets along a wall from one form,
+  fillers, toe kick and countertop, and an L corner with a blind-corner cabinet.
+- [The bed generator](bed.md): a bed around an EU or US mattress, side rails on brackets
+  or bed bolts, slats or a platform, and a headboard.
+- [The chair generator](chair.md): a side chair with a trapezoid seat, its side rails
+  tenoned at their angle, rear legs bent back, a solid or slip seat, a back of rails or slats.
 - [Shop output](shop.md): cut sheets, stock layout, drawings, DXF and the bill of
   materials.
 - [CNC: tools and G-code](cnc.md): the tool library, setups, the three posts, the
@@ -64,6 +76,17 @@ drawings and the machine as the operation it is.
   QR code, on a thermal roll or Avery sheets.
 - [Matching grain](grain-matching.md): a drawer bank or a door pair cut side by side from
   one sheet or board, in order, bracketed and numbered 1/n on the layout and the labels.
+- [Board photos](board-photos.md): a real board photographed and calibrated by its
+  corners, its defects marked on the picture, and parts placed on its figure for the
+  layout to cut there and the 3D view to show.
+- [Shop floor on a phone](shop-floor.md): the job shared with the shop's phones — each
+  label's QR code opens its part's page — and every piece ticked off stage by stage.
+- [Client presentation](client-share.md): one offline web page to e-mail to the client —
+  the design in 3D, the quote, your terms — and their approval read back and kept.
+- [Glue-ups](glue-up.md): a top glued up from strips — how many, their order and rings,
+  the clamps and cauls — and an assembly's glue-ups split by the glue's open time.
+- [Finishing schedules](finishing.md): what goes on each part, outside and inside, from
+  its measured faces; litres to buy, bench and drying time, before or after assembly.
 - [Machining both faces](two-sided.md): a board or a sheet turned over end for end onto
   two dowel pins between its setups.
 - [The assembly guide](assembly-guide.md): the illustrated steps for the bench, and the

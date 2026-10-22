@@ -1,6 +1,6 @@
 ---
 title: "Le guide de perçage"
-weight: 20
+weight: 26
 group: "Assemblages de pièces et atelier"
 group_anchor: "shop"
 group_weight: 3
@@ -38,7 +38,7 @@ pour que la perceuse aille chaque fois au trou voisin.
 
 Un enlèvement rond — un cercle entier creusé dans la face — se perce avec les trous, comme
 le trou qu’il est : au foret à bois sous 15 mm, à la mèche Forstner jusqu’à 50 mm, et à la
-**scie cloche** quand il traverse et dépasse cette taille. Il rejoint les trous du même
+scie cloche quand il traverse et dépasse cette taille. Il rejoint les trous du même
 foret, du même diamètre et de la même profondeur dans une seule étape. Un cercle borgne de
 plus de 50 mm n’a pas de foret qui laisse son fond plat : il reste une étape de défonceuse
 (voir [plus bas](#tap-cut)). La fiche de débit range ces cercles avec les trous, et la
@@ -82,6 +82,13 @@ trop larges ou de forme trop libre pour être percés viennent après les trous 
 profondeur, avec la fraise choisie dans la bibliothèque. Chaque usinage est situé par son
 coin le plus proche ou son centre depuis ▲.
 
+Les profils d’arête — arrondi, gorge, doucine, baguette, chanfrein ou bec-de-corbin —
+viennent en dernier, une fois chaque face percée et usinée, listés sous les étapes comme
+la table de défonceuse est réglée : la fraise, le nombre d’arêtes et leur longueur en
+tout, en combien de passes, comment la planche est posée (la face profilée à plat sur la
+table et le roulement contre le chant, ou sur chant quand le profil est retourné) et la
+fraise de la bibliothèque, ou qu’elle n’y est pas.
+
 ## Cocher les étapes {#ticks}
 
 Cochez une étape une fois faite, dans la liste ou sous son dessin, ou appuyez sur
@@ -89,6 +96,21 @@ Cochez une étape une fois faite, dans la liste ou sous son dessin, ou appuyez s
 réglage de l’étape et non par son numéro : un trou ajouté sur une autre face insère une
 étape, et vos coches restent où elles étaient. Le guide s’ouvre sur la première étape non
 cochée.
+
+## Changer l’ordre {#order}
+
+L’ordre prévu convient à la plupart des panneaux, pas à tous les ateliers. Glissez une
+étape vers le haut ou le bas de la liste, ou appuyez sur `Alt+↑` / `Alt+↓` pour déplacer
+l’étape affichée. Dans un assemblage, une étape reste sur son panneau ; glissez un panneau
+par son titre, ou appuyez sur `Alt+Maj+↑` / `Alt+Maj+↓`, pour le percer à un autre moment.
+L’ordre est enregistré avec la pièce ou l’assemblage, s’annule comme toute modification, et
+le PDF le suit. La façon de retourner la planche est redite partout où l’ordre change de face.
+
+Tout ordre est permis, mais une étape impossible à faire là où elle est mise est marquée ⚠
+et dit pourquoi : un lamage, un fraisage ou un taraudage avant le perçage de ses trous, ou
+un trou percé après qu’un foret plus gros a déjà creusé le même endroit. Un trou ajouté
+ensuite prend la place que lui donne le planificateur. **Ordre prévu**, sous la liste,
+remet tout en place.
 
 ## Un assemblage {#assembly}
 

@@ -4,7 +4,7 @@ weight: 8
 group: "Modéliser"
 group_anchor: "modelling"
 group_weight: 2
-description: "Pièces et assemblages STEP ouverts, percés et enregistrés en fichiers woodCAM, fichiers SolidWorks amenés en STEP, et une pièce exportée en STEP ou en STL."
+description: "Pièces et assemblages STEP ouverts, percés et enregistrés en fichiers woodCAM, fichiers SolidWorks amenés en STEP, et une pièce exportée en STEP, en STL ou en 3MF."
 source: "docs/user/fr/import.md"
 ---
 Une charnière du catalogue d’un fabricant, un meuble dessiné dans un autre logiciel, une
@@ -16,7 +16,9 @@ dessus et le contraindre comme une pièce dessinée soi-même.
 Un dessin à plat — un profil de fournisseur, un gabarit relevé dans un autre logiciel, le
 contour d’une pièce tiré du fichier d’une découpe laser — arrive en fichier DXF, dans une
 esquisse, où on l’extrude, le découpe ou l’évide comme ce qu’on y dessine
-([Importer un dessin DXF](#dxf)).
+([Importer un dessin DXF](#dxf)) Un
+fichier SVG — d’Inkscape, d’Illustrator ou du logiciel d’une découpe laser — arrive de la
+même façon ([Importer un dessin SVG](#svg)).
 
 ## Ouvrir un fichier STEP {#open}
 
@@ -194,15 +196,75 @@ du dessin arrive. Une spline donnée seulement par ses pôles est refaite par de
 pris dessus, et la barre d’état dit à quel point elle suit l’originale. Un DXF binaire ne
 peut pas être lu : enregistrez-le en DXF ASCII depuis le logiciel qui l’a fait.
 
-## Exporter une pièce en STEP ou en STL {#export}
+## Importer un dessin SVG dans une esquisse {#svg}
+
+**Fichier › Importer un fichier SVG…**, ou **Importer un SVG** dans l’onglet
+**Esquisse**, amène un dessin vectoriel dans une esquisse comme [Importer un DXF](#dxf) le
+fait — le même formulaire, la même réparation — : un logo, un gabarit dessiné dans
+Inkscape ou le fichier laser d’un client devient des droites, des arcs, des cercles, des
+ellipses et des splines sur lesquels travaillent les outils d’esquisse.
+
+Ce qui arrive : les tracés, avec leurs droites, leurs arcs et leurs courbes ; les lignes,
+les rectangles (leurs coins arrondis en arcs), les cercles, les ellipses, les polylignes
+et les polygones ; et les clones, dessinés là où ils sont placés. Chaque déplacement,
+rotation, mise à l’échelle et inclinaison en chemin est appliqué, si bien que le dessin
+arrive tel qu’il se voit — un cercle écrasé dans un groupe arrive en l’ellipse qu’il est
+devenu. Un arc reste un arc et un cercle un cercle. Une courbe de Bézier devient une spline
+passant par des points de la courbe, les courbes qui se suivent sans angle réunies en une
+seule, et la barre d’état dit à combien près la spline suit la courbe, quelques millièmes
+de millimètre ; une courbe dont les poignées sont sur sa droite est la droite qu’elle
+trace. Le dessin est remis à l’endroit : un SVG compte vers le bas de la page et une
+esquisse vers le haut, si bien que le haut de la page est le haut de l’esquisse.
+
+Le formulaire demande ce que demande l’import DXF, à deux différences près :
+
+- *L’unité.* Un dessin dont la page est donnée en millimètres, centimètres, pouces, points
+  ou picas dit son unité et arrive à sa taille — tout document Inkscape le fait. Un dessin
+  donné en pixels, ou sans taille, ne dit pas ce qu’est un pixel : **Dessiné en** propose
+  d’abord les pixels à 96 au pouce, comme les comptent Inkscape et les navigateurs, puis
+  les points à 72 au pouce, comme Illustrator écrit ses fichiers, puis les millimètres et
+  les pouces. Vérifiez la taille que donne le formulaire avant d’importer.
+- *Ses calques.* Chaque groupe de premier niveau est un calque : un calque Inkscape par son
+  nom, un autre groupe par son libellé ou son identifiant. Un calque masqué dans Inkscape
+  est listé avec *(hidden)* après son nom, pour que vous puissiez choisir **Ignorer** ; les
+  formes dessinées hors de tout groupe sont listées ensemble, hors calque. Chacun peut être
+  importé, gardé **En construction** ou ignoré.
+
+Les textes et les images ne sont pas dessinés, et le formulaire les compte : convertissez
+le texte en chemins dans votre logiciel de dessin (*Chemin › Objet en chemin* dans
+Inkscape, *Vectoriser le texte* dans Illustrator) pour en amener les lettres, ou posez-le
+avec l’outil Texte de l’esquisse. Les formes masquées dans un calque visible sont comptées
+aussi, pas amenées. Les extrémités à moins de 0,01 mm sont jointes, ce qui est dessiné
+deux fois ou n’a pas de longueur est laissé de côté, et les jours plus larges sont signalés
+et entourés de rouge, exactement comme pour un DXF
+([Les extrémités qui ne se rejoignent pas tout à fait](#dxf-gaps)). Un SVG compressé
+(`.svgz`) n’est pas lu : enregistrez-le en SVG simple.
+
+## Exporter une pièce en STEP, en STL ou en 3MF {#export}
 
 Dans la fenêtre de pièce, **Fichier › Exporter en STEP…** écrit la pièce dans un fichier
 STEP (AP214, en millimètres) pour un autre logiciel de CAO, sous le nom de la pièce.
 **Fichier › Exporter en STL…** l’écrit en maillage fin pour le trancheur d’une imprimante
-3D ; la barre d’état dit combien de triangles il contient. Les deux demandent où
+3D ; la barre d’état dit combien de triangles il contient. Chacun demande où
 enregistrer, et un export qui échoue laisse intact un fichier précédent du même nom.
 
-Les deux écrivent le solide tel que la vue le montre : un filetage réglé sur
+**Fichier › Exporter en 3MF…** écrit le même maillage fin dans un fichier 3MF, que
+PrusaSlicer, Cura, Bambu Studio et OrcaSlicer ouvrent directement. Là où un STL n’est que
+des triangles, un 3MF dit son unité — le millimètre, si bien que la pièce n’arrive jamais
+25,4 fois trop petite ou trop grande —, nomme l’objet d’après la pièce et le colore comme
+la vue le dessine : la couleur de son matériau, ou sa peinture. Chaque sommet n’est écrit
+qu’une fois et partagé par les triangles qui l’entourent : le trancheur trouve la surface
+déjà fermée, et le fichier est plus léger que le STL.
+
+Dans la fenêtre d’assemblage, **Fichier › Exporter en 3MF…** écrit tout l’assemblage de
+la même façon : chaque pièce une fois, en un objet qui porte son nom et sa couleur, et
+chacun de ses exemplaires placé où l’assemblage le met — une maquette du caisson, ou un
+gabarit imprimé à sa place sur le caisson, se pose sur le plateau tel qu’assemblé. Ses
+maillages sont ceux que la vue dessine, assemblages taillés, au dixième de millimètre.
+Une pièce sans solide — un fichier manquant, une pièce dont la première fonction a
+échoué — est laissée de côté, et la barre d’état dit combien l’ont été.
+
+Les trois écrivent le solide tel que la vue le montre : un filetage réglé sur
 [Modéliser le filetage](operations.md#thread) y est taillé, les autres restent leur
 alésage ou leur tourillon lisse. Une pièce sans solide — vide, ou dont la première
 fonction a échoué — n’a rien à exporter, et la barre d’état le dit.

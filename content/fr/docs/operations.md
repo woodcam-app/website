@@ -67,6 +67,72 @@ La fiche de débit place une poche rectangulaire ou ronde depuis les repères et
 fraise : celle dont le rayon a été donné aux coins, ou une fraise droite et un ciseau pour
 des coins d’équerre.
 
+## Sculpture en V : des lettres taillées franc {#v-carve}
+
+Pour une enseigne, un nom sur un coffre, une marque d’atelier : des lettres taillées à la
+fraise en V, aussi profondes qu’elles sont larges, leurs flancs en pente et leurs angles vifs
+comme les laisse le ciseau d’un sculpteur.
+
+1. Écrivez les mots avec l’outil [Texte](sketching.md#text) de l’esquisse sur la face — ou
+   tracez toute forme fermée.
+2. Sélectionnez cette esquisse dans l’arbre, puis **Usinages › Sculpture en V**.
+3. **Angle de la fraise en V (degrés)** : 60° et 90° sont ce qu’on emploie pour les
+   lettres ; votre bibliothèque d’outils doit avoir une fraise en V de cet angle.
+   **Profondeur maximale de la fraise** : les parties plus larges d’une lettre ont un fond
+   plat à cette profondeur. **Fraise de vidage des fonds, jusqu’à** : la plus large fraise
+   droite ou hélicoïdale avec laquelle le programme CN peut vider ces fonds.
+
+Le programme CN fait passer la pointe de la fraise en V au milieu de chaque trait, plus
+profond là où le trait est plus large, jusqu’à la face à chaque angle saillant et en tournant
+dans chaque angle rentrant. Là où une lettre est plus large que le cône de la fraise à sa
+profondeur maximale, la fraise de vidage enlève d’abord le fond plat, puis la fraise en V
+finit ses flancs et les angles que la fraise ronde n’atteint pas. Le G-code passe par les
+mêmes post-processeurs, la liste d’outils nomme les deux fraises, et la
+[Simulation](simulation.md) compare la coupe à la sculpture exacte.
+
+Une sculpture en V laisse le solide du modèle tel quel — les lettres sont tracées sur la
+face — et la fiche de débit l’envoie à la CN. Sans fraise en V de cet angle dans la
+bibliothèque, le programme liste la sculpture comme non usinable plutôt que de la tailler
+avec une autre fraise.
+
+## Relief : une image ou un maillage sculpté {#relief}
+
+Pour un panneau sculpté, une rose sur un couvercle de coffret, un médaillon : une image ou
+un modèle 3D sculpté dans la face comme une surface de hauteurs, ébauché puis fini lisse sur
+la CN.
+
+1. Dans une esquisse sur la face, tracez l’emplacement du relief — un rectangle aux
+   proportions de l’image, ou toute forme fermée pour le cadrer (un ovale, une arche).
+2. Sélectionnez cette esquisse dans l’arbre, puis **Usinages › Relief**, et choisissez la
+   source : une image (PNG, JPEG, toute image que la fenêtre affiche) ou un maillage STL.
+3. **Profondeur** : le plus profond où va le relief. Dans une image, le blanc est à la
+   surface et le noir à cette profondeur, les gris entre les deux ; cochez **Inversé : le
+   sombre est haut** pour l’image d’un sujet sombre sur fond clair. Un maillage est vu de
+   dessus : son point le plus haut à la surface, le plus bas à la profondeur, et le fond à
+   la profondeur partout où le maillage n’est pas.
+4. **Fraise d’ébauche, jusqu’à** : la plus large fraise droite ou hélicoïdale à fond plat
+   avec laquelle le programme peut ébaucher. **Fraise hémisphérique, jusqu’à** : la plus
+   large fraise hémisphérique avec laquelle il peut finir. **Pas latéral** : l’écart entre
+   les passes de la fraise hémisphérique — un dixième de sa largeur laisse des crêtes qui
+   partent en une minute de ponçage. **Angle des passes** : leur direction depuis l’axe X
+   de l’esquisse ; dans le sens du fil, la finition est la plus nette.
+
+Le relief est étiré au cadre qui entoure les formes de l’esquisse et sculpté seulement à
+l’intérieur. Le programme CN l’ébauche d’abord par niveaux de la prise de passe de la fraise
+droite, en laissant la surépaisseur de finition du programme et en entrant en rampe dans
+chaque niveau plutôt qu’en plongée ; puis la fraise hémisphérique passe sur toute la
+surface, en se relevant au-dessus de ce qu’elle n’a pas à couper. Aucune des deux ne
+descend nulle part sous la surface. Le G-code passe par tous les post-processeurs, la liste
+d’outils nomme les deux fraises, et la [Simulation](simulation.md) compare la coupe aux
+hauteurs : les crêtes entre les passes de la fraise hémisphérique, et les creux plus
+étroits qu’elle ne peut atteindre, ne comptent pas comme du bois laissé.
+
+L’image est gardée dans le fichier de la pièce sous forme de hauteurs, la pièce s’ouvre donc
+sans elle ; le solide du modèle reste tel quel et la fiche de débit envoie le relief à la
+CN. La bibliothèque d’outils commence avec une fraise hémisphérique de 3 mm ; sans aucune,
+le programme liste le relief comme non usinable plutôt que de le finir avec une autre
+fraise. Pour sculpter une autre image, ajoutez un autre relief.
+
 ## Rainure circulaire : un anneau au compas {#circular-groove}
 
 Pour un plateau tournant, une incrustation ronde, la piste d’un plateau pivotant.

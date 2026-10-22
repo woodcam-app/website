@@ -46,10 +46,11 @@ features:
     text: >-
       Lines, rectangles, arcs, splines and ellipses snap to points, midpoints and
       guides. Dimensions are typed as numbers, expressions or parameter names, and the
-      solver keeps the sketch to them. A DXF drawing comes in healed: gaps closed, doubles
-      dropped, anything wider flagged in red.
+      solver keeps the sketch to them. Every sketch shows the part’s origin and axes to
+      snap to and dimension from, and a dimension in the way is dragged aside. A DXF
+      drawing comes in healed: gaps closed, doubles dropped, anything wider flagged in red.
     points:
-      - Constraints and driving dimensions
+      - Constraints, driving dimensions, the part’s origin
       - Trim, extend, offset and fillet
       - DXF import with gap healing
     doc: sketching
@@ -64,6 +65,7 @@ features:
     points:
       - Groove, rabbet, dado, pocket, circular groove
       - Drilled holes and 32 mm line boring
+      - V-carving, and a relief carved from a picture or an STL
       - Patterns and mirror
     doc: operations
   - id: assembly
@@ -74,24 +76,29 @@ features:
       Place parts and mate them — coincident, concentric, parallel, distance, weld.
       Add dowels, mortise and tenon, pocket screws, biscuits, Dominos or dovetails, and
       each part is drilled and cut to match. Explode the view, check for interference,
-      nest a drawer from its own file inside a chest.
+      nest a drawer from its own file inside a chest, and record the parts going together
+      as an animation you can export to MP4.
     points:
       - Mates, exploded view, interference check
+      - Assembly animations, exported to MP4
       - Joinery and carcass hardware
       - Sub-assemblies and configurations
     doc: assemblies
   - id: cabinet
     video: cabinet
     kicker: Generators
-    title: A whole cabinet from its sizes
+    title: A whole piece from its sizes
     text: >-
       Give the width, height and depth: woodCAM builds the carcass — base, wall or tall —
       with its back in a groove, shelf-pin rows, drawers on the 32 mm series, slab or
-      frame-and-panel doors with a raised panel, and a face frame if you want one.
+      frame-and-panel doors, and a face frame if you want one. The same goes for a
+      kitchen run along a wall, a bed around its mattress, a chair or a table, each with
+      its joinery cut and its shop documents ready.
     points:
-      - Base, wall and tall carcasses
-      - Drawer banks and doors
-      - Face frames and shelf pins
+      - Cabinets, drawer banks and doors
+      - Kitchen runs, with the L corner opening clear
+      - Beds, chairs and tables
+      - Generators of your own, as scripts
     doc: cabinet
   - id: shop
     video: shop
@@ -113,11 +120,13 @@ features:
     text: >-
       The tool library holds your bits and drills. woodCAM plans the toolpaths, shows
       them over the part, simulates them in the blank with the cycle time, and writes one
-      program per setup for GRBL, LinuxCNC or Mach3 — or nests a whole job on sheets.
+      program per setup for GRBL, Carbide Motion, Onefinity, LinuxCNC or Mach3 — or for a
+      Homag or Biesse panel machine — or nests a whole job on sheets.
     points:
       - Toolpath preview and simulation
       - Sheet nesting, one program per sheet
       - Two-sided machining on dowel pins
+      - Carbide Motion, Onefinity, Homag and Biesse posts
     doc: cnc
   - id: presentation
     video: presentation
@@ -133,14 +142,67 @@ features:
       - Costing and quote PDF
     doc: presentation
 
+new_title: New in woodCAM 1.4
+new_lead: What has come in since the first version on this site — each one has its page in the guide.
+new:
+  - title: Load test
+    text: Put weights on a piece and see where it bends, what each foot carries and where it would break.
+    doc: load-test
+  - title: Kitchens, beds, chairs and tables
+    text: A run of cabinets along a wall, a bed around its mattress, a chair with its angled tenons.
+    doc: kitchen
+  - title: Loft and bend
+    text: A solid run through sections, and a piece bent as a lamination or by kerfing.
+    doc: features
+    anchor: loft
+  - title: Assembly animations
+    text: Record the parts going together, play it back, export it to MP4.
+    doc: assemblies
+    anchor: animation
+  - title: Glue-ups and finishing
+    text: Panels planned strip by strip, glue-up sessions, and a finishing schedule with its areas.
+    doc: glue-up
+  - title: The shop floor on a phone
+    text: Scan a label, see the part, tick the work as it is done.
+    doc: shop-floor
+  - title: Client presentation and reply
+    text: One file the client opens in a browser and answers, read back into the job.
+    doc: client-share
+  - title: Board photos
+    text: Photograph a board, mark its defects and place the parts on its best figure.
+    doc: board-photos
+  - title: Scripts
+    text: Rhai scripts that build a part, macros, and generators of your own.
+    doc: scripting
+  - title: Hardware by part number
+    text: Blum hinges and runners in the catalogue, named on the bill of materials and the quote.
+    doc: joinery
+    anchor: hardware
+  - title: The part’s origin in every sketch
+    text: Snapped to, dimensioned from and aligned with; lines stick to every 15°.
+    doc: sketching
+  - title: Drilling steps in your order
+    text: Drag the drilling guide’s steps into the order you work, and the board turns follow.
+    doc: drilling-guide
+
 more_title: And the details a woodworker checks
 more:
   - title: Wood movement
     text: Warns when solid wood is glued or screwed across its grain.
     doc: checks
+    anchor: wood-movement
   - title: Shelf sag
     text: Computes a shelf’s deflection under its load before you build it.
     doc: checks
+    anchor: shelf-sag
+  - title: Joint strength
+    text: What each rail-to-leg joint of a chair or a table must carry, and whether it will.
+    doc: checks
+    anchor: joint-strength
+  - title: Doors that open clear
+    text: Every door swung and every drawer pulled out, against everything that stands still.
+    doc: checks
+    anchor: swing
   - title: Costing and quotes
     text: Stock, banding, hardware, CNC time and labour, priced and printed.
     doc: costing
@@ -196,12 +258,13 @@ tech:
       label: offline — no account, no cloud
     - value: 2
       label: languages, interface and guide
-    - value: 30+
+    - value: 40+
       label: illustrated guide pages
 
 soon:
   title: Coming soon
   text: >-
-    woodCAM is being readied for release. In the meantime, the complete user guide shows
-    everything it does, step by step.
+    woodCAM is being readied for release. Leave your email to hear when it is out, or
+    read the complete user guide in the meantime: it shows everything woodCAM does, step
+    by step.
   cta: Open the user guide

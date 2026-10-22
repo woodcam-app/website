@@ -1,6 +1,6 @@
 ---
 title: "Chiffrage et devis"
-weight: 23
+weight: 29
 group: "Assemblages de pièces et atelier"
 group_anchor: "shop"
 group_weight: 3
@@ -37,6 +37,9 @@ Les lignes viennent en cinq rubriques, chacune avec son sous-total :
   *3 planches*. Une pièce qu’aucun débit du catalogue ne peut fournir — une pièce dans un
   bois que le catalogue ne vend pas — est non chiffrée ; ajoutez ce débit au
   [catalogue](stock.md#catalog) pour la chiffrer.
+  Le calepinage ôte d’abord de chaque chant le délignage de **Fichier › Préférences › Plan
+  de débit**, 10 mm au départ : une pièce de toute la largeur d’un panneau n’est chiffrée
+  qu’avec un délignage à 0.
 - *Placage de chant* : chaque chant plaqué de chaque exemplaire, par matière et
   épaisseur, plus 10 % pour l’affleurage, à son prix au mètre.
 - *Quincaillerie* : les tourillons, charnières, coulisses, excentriques et vis de la
@@ -72,6 +75,11 @@ tous les travaux suivants.
   nom et la même épaisseur sur un autre travail, c’est le même rouleau.
 - La *quincaillerie* se chiffre **l’unité**, ou **la paire** pour les coulisses, article
   par article : une charnière à 110° et une à 165° sont deux prix.
+  Une [référence catalogue](joinery.md#hardware-catalogue) se chiffre comme référence : sa
+  ligne la nomme — « 4 × charnière invisible 35 mm, 110°, à visser, Blum 71B3550 ; avec
+  Blum 173L6100 … » — et le prix de la charnière générique ne la chiffre pas. Chiffrez la
+  référence avec ce que sa ligne dit acheter avec elle, l’embase ou le dispositif de
+  couplage.
 
 Videz le champ et appuyez sur `Entrée` pour retirer un prix : la ligne redevient *non
 chiffré*. Un prix de 0 est un prix — une chute que vous avez déjà — et reste un prix.

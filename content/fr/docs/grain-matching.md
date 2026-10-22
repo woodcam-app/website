@@ -1,6 +1,6 @@
 ---
 title: "Raccorder le fil"
-weight: 26
+weight: 32
 group: "Assemblages de pièces et atelier"
 group_anchor: "shop"
 group_weight: 3
@@ -81,3 +81,5 @@ n’est pas fait par le plan ; repérez ces feuillets à la main.
 - [Étiquettes de pièces](labels.md) : une étiquette pour chaque pièce à sa sortie de la scie.
 - [Imbrication pour la CN](nesting.md) : les pièces en panneau d’un assemblage imbriquées
   pour la défonceuse.
+- [Photos de planches](board-photos.md) : un groupe posé bout à bout sur la photo d’une
+  vraie planche, là où vous choisissez le veinage qu’il traverse.

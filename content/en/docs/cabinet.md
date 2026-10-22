@@ -1,6 +1,6 @@
 ---
 title: "The cabinet generator"
-weight: 17
+weight: 19
 group: "Assemblies and the shop"
 group_anchor: "shop"
 group_weight: 3
@@ -11,7 +11,8 @@ source: "docs/user/en/cabinet.md"
 top, a back, shelves, the joints between them and the edge banding on the fronts. What it
 makes is an ordinary assembly of ordinary parts — every groove is a **Groove**, every
 shelf-pin row a **Line bore** — so the cut sheets, the drawings and the G-code come out as
-they do for parts you draw yourself.
+they do for parts you draw yourself. **File › New bookcase…** opens the same dialog on a
+bookcase ([Bookcases](#bookcase)).
 
 ## The New cabinet dialog {#dialog}
 
@@ -19,7 +20,7 @@ they do for parts you draw yourself.
 
 | Field | What it sets | To start |
 |---|---|---|
-| **Cabinet** | **Base**, **Wall** or **Tall**: picking one loads its sizes into every field ([Wall and tall cabinets](#kinds)) | Base |
+| **Cabinet** | **Base**, **Wall**, **Tall** or **Bookcase**: picking one loads its sizes into every field ([Wall and tall cabinets](#kinds), [Bookcases](#bookcase)) | Base |
 | **Name** | the assembly's name | Base cabinet |
 | **Width**, **Height**, **Depth** | the outside sizes | 600, 720, 560 mm |
 | **Stock**, **Material** | the sides, bottom, top and shelves | 18 mm birch plywood |
@@ -31,17 +32,22 @@ they do for parts you draw yourself.
 | **Dado depth** | how deep the fixed shelves' dados go (shown when there are any) | 6 mm |
 | **Joinery** | **Dowels**, **Dominos** or **Biscuits** at the four corners | Dowels |
 | **Band fronts** | a 1 mm band on every front edge | ticked |
+| **Toe kick** | the bottom raised off the floor over a kick board set back between the sides (not on a wall cabinet) | not ticked |
+| **Kick height**, **Kick set back** | how high the kick is, 50 to 200 mm, and how far its board stands back from the front edges, 0 (a flush plinth) to 100 mm (shown with a toe kick) | 75 mm, 50 mm |
+| **Wall anchor** | an anti-tip anchor at each end of the top's back edge, to screw to the wall (not on a wall cabinet) | not ticked |
 | **Sheet length** | a tall cabinet's sheets: a one-piece side is at most this less 40 mm of trim | 2440 mm |
 | **Two stacked carcasses** | a tall cabinet built as two carcasses, one on the other | not ticked |
 | **Drawers** | how many drawers fill the cabinet in place of shelves; 0 for none ([Drawers](#drawers)) | 0 |
 | **Doors** | how many doors hang on the face, 0, 1 or 2 ([Doors](#doors)) | 0 |
 | **Door**, **Overlay**, **Hinged on** | how the doors are made, how they sit on the face, and a single door's hinge side (shown when there are doors) | Slab, Full, Left |
 | **Panel** | a frame-and-panel door's panel, flat or raised (shown for a frame-and-panel door) | Flat, 6 mm plywood |
+| **Hinge make** | the hinges' make and series from the [hardware catalogue](joinery.md#hardware-catalogue), each door taking the version for its overlay (shown when there are doors) | Generic |
 | **Fronts**, **Slides**, **Corners** | how the drawers' fronts share the height, what they run on, how their boxes are joined (shown when there are drawers) | Equal, Side-mount, Rabbet |
+| **Slide make** | the slides' make and series from the [hardware catalogue](joinery.md#hardware-catalogue), each box taking the runner of its length; it must be one for the mount chosen (shown when there are drawers) | Generic |
 | **Face frame** | a frame of solid stiles and rails on the front, the doors and drawers sized from its openings ([Face frames](#face-frames)) | not ticked |
 | **Frame joints**, **Frame wood**, **Frame stock** | how the frame's rails are joined, its wood and its thickness (shown with a face frame) | Pocket screws, pine, 19 mm |
-| **Stiles**, **Top rail**, **Bottom rail**, **Rails between drawers**, **Mid stile** | the members' widths (a rail between drawers shown with two drawers or more, the mid stile with a pair of doors) | 38, 38, 32, 38, 50 mm |
-| **Proud of the sides inside**, **Scribe stile** | how far the stiles stand in past the sides' inside faces, and which stile is 12 mm wider to scribe to a wall | 3 mm, None |
+| **Top rail**, **Bottom rail**, **Rails between drawers**, **Mid stile** | the members' widths (a rail between drawers shown with two drawers or more, the mid stile with a pair of doors) | 38, 32, 38, 50 mm |
+| **Proud of the sides inside**, **Scribe stile** | how far the stiles stand in past the sides' inside faces — a stile is as wide as the side and this, flush with the side outside — and which stile is 12 mm wider to scribe to a wall | 3 mm, None |
 
 Lengths are typed in the assembly's units, as any length field takes them: `800`, `800 mm`,
 `31 1/2"`. Each field is
@@ -95,6 +101,45 @@ cabinet is then built as two carcasses, each half the height. The upper one stan
 the lower, and four screws go up through the lower top into the upper bottom, driven from
 inside the lower carcass. The two tops in the middle take the place of the fixed mid
 shelf. Each part is named *(lower)* or *(upper)* on the cut list.
+
+## Bookcases {#bookcase}
+
+**File › New bookcase…**, or **Bookcase** in the **Cabinet** field, starts on a bookcase:
+the same carcass, built and checked the same way, with the choices a bookcase needs.
+
+| | Bookcase |
+|---|---|
+| Width × height × depth | 800 × 1800 × 300 |
+| Back | 6 mm, in a 10 mm rabbet |
+| Shelves | 1 fixed, 4 adjustable on 5 mm pins, 32 mm apart |
+| Toe kick | 75 mm high, set back 50 mm |
+| Wall anchor | ticked |
+
+Every one of these is yours to change; two of them follow the height until you do:
+
+- *A fixed shelf* is put in once the bookcase is taller than 1200 mm, housed in dados
+  halfway up what is left above the kick. It keeps the long sides straight and the case
+  square. Set **Fixed shelves** yourself and the height no longer changes it.
+- *The wall anchor* is ticked once the bookcase is taller than 900 mm. A tall case full
+  of books tips forward when a child climbs it or a drawer below is pulled on; an angle
+  bracket at each end of the top, screwed down into it 10 mm in from its back edge and
+  into the wall, stops that. The bill of materials orders the pair "with wall plugs and
+  screws": choose the plugs for your wall. Untick **Wall anchor** to leave them off.
+
+*The toe kick* raises the bottom off the floor, so the bottom shelf is easier to reach
+and a vacuum gets under the front. The sides still stand on the floor, full height; a
+kick board of the carcass stock, as long as the inside and as tall as the kick, stands
+under the bottom between the sides, set back so your toes go under the bottom shelf, and
+is doweled to each side. Set back 0, it is a flush plinth. With a face frame, the frame
+stands on the kick: its bottom rail covers the raised bottom's front edge. Doors and
+drawer fronts hang above the kick, a full-overlay front covering the raised bottom's
+edge. Base and tall cabinets offer the toe kick and the wall anchor too; a wall cabinet
+hangs on its rail and takes neither.
+
+**Checks**, on the **Assemble** tab, checks every shelf of a bookcase for sag under
+books ([Woodworking checks](checks.md#run)): the fixed shelf, the adjustable ones, and the bottom raised on the
+kick. The preset's 762 mm shelves of 18 mm birch plywood pass; much wider, and those on
+pins are flagged with what would make them pass.
 
 ## Drawers {#drawers}
 
@@ -165,11 +210,13 @@ Tick **Face frame** and the cabinet gets a frame of solid wood on its front, the
 face-frame shop builds it. The frame hides the sheet's edges, stiffens the box, and is
 what the doors and the drawer fronts are sized from.
 
-- *Stiles*, full height, 38 mm wide, 19 mm thick. Each stands 3 mm in past the side's
-  inside face (**Proud of the sides inside**), so a drawer box or a door's edge clears
-  the stile, not the side; the rest of its width overhangs the side's outside, so the
-  frame is wider than the carcass. **Scribe stile** makes the left or the right stile
-  12 mm wider still, the wood you plane to a wall that is not straight.
+- *Stiles*, full height, 19 mm thick, flush with the side's outside. Each stands 3 mm
+  in past the side's inside face (**Proud of the sides inside**), so a drawer box or a
+  door's edge clears the stile, not the side. A stile is therefore as wide as the side is
+  thick and that lip — 21 mm on 18 mm sides — and has no width of its own to type: the
+  frame is exactly as wide as the carcass, so cabinets stand side by side and a finished
+  end shows no step. **Scribe stile** makes the left or the right stile 12 mm wider, past
+  the side, the wood you plane to a wall that is not straight.
 - *A top rail* of 38 mm, its top flush with the carcass's top, and *a bottom rail* of
   32 mm, flush with its foot, both between the stiles.
 - *A rail between each two drawers*, 38 mm, and *a mid stile* of 50 mm between a pair of
@@ -177,8 +224,9 @@ what the doors and the drawer fronts are sized from.
   the rails equally, or graduated.
 - **Frame joints**: each rail end, and each end of the mid stile, is held by two
   **Pocket screws** of 32 mm drilled from the frame's back, where they do not show — or
-  by two **Dowels**, or a **Mortise and tenon** (a 20 mm tenon on the rail's end, so the
-  cut list gives the rail 40 mm longer than it shows). They are real joints: the cut
+  by two **Dowels**, or a **Mortise and tenon** (a tenon on the rail's end, 20 mm or as
+  long as the stile leaves 4 mm of wood behind its mortise — 15 mm in a 21 mm stile — so
+  the cut list gives the rail two tenons longer than it shows). They are real joints: the cut
   sheets mark the pocket holes, the drilling guide and the bill of materials list them,
   and the quote prices the screws.
 - *On the carcass*, the stiles are glued and aligned with #10 biscuits into the sides'
@@ -233,10 +281,10 @@ dialog again.
 
 ## Not generated yet {#not-yet}
 
-The generator makes the carcass, base, wall or tall, with its drawers or doors and its
-face frame. A toe kick is not generated yet: add other fittings
-with **Add hardware** ([Joinery](joinery.md#hardware)).
-A base cabinet on adjustable legs needs no toe kick.
+The generator makes the carcass, base, wall, tall or bookcase, with its drawers or doors,
+its face frame, a toe kick and wall anchors; a whole kitchen of them is
+[the kitchen run](kitchen.md)'s. Add other fittings with **Add hardware**
+([Joinery](joinery.md#hardware)).
 
 ## Related pages {#related}
 

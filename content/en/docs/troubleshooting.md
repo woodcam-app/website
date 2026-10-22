@@ -1,6 +1,6 @@
 ---
 title: "Troubleshooting"
-weight: 31
+weight: 42
 group: "Reference"
 group_anchor: "reference"
 group_weight: 4
@@ -49,3 +49,4 @@ Where each kind of reason is explained:
 A message that says woodCAM hit an internal error means a mistake in woodCAM, not in your
 part. The document stays open and your last change is not applied. Save your work under a
 new name, then report what you did just before, with the file if you can share it.
+Say which version you have: **Help › About woodCAM** shows it.

@@ -1,0 +1,20 @@
+{{/* The "notify me" sign-up form. The site is static, so the address is posted to the
+     mailing-list service set in hugo.toml ([params.notify]); site.js sends it without
+     leaving the page and says so. `id` keeps the field ids apart when a page shows the
+     form twice (the dialog and the Coming soon section). */}}
+{{ $n := site.Params.notify }}
+<form class="notify-form" action="{{ $n.endpoint }}" method="post" data-notify-form
+      data-done="{{ i18n "notify_done" }}" data-error="{{ i18n "notify_error" }}" data-invalid="{{ i18n "notify_invalid" }}">
+  <label class="sr" for="{{ .id }}-email">{{ i18n "notify_label" }}</label>
+  <div class="notify-row">
+    <input id="{{ .id }}-email" type="email" name="{{ $n.field | default "email" }}" required autocomplete="email"
+           inputmode="email" placeholder="{{ i18n "notify_placeholder" }}">
+    <button class="btn" type="submit">{{ i18n "notify_submit" }}</button>
+  </div>
+  {{/* A field no person sees or fills: a form posted with it filled is a bot's. */}}
+  <input class="hp" type="text" name="{{ $n.trap | default "_gotcha" }}" tabindex="-1" autocomplete="off" aria-hidden="true">
+  {{ range $k, $v := $n.extra }}<input type="hidden" name="{{ $k }}" value="{{ $v }}">{{ end }}
+  <input type="hidden" name="{{ $n.lang_field | default "language" }}" value="{{ site.Language.Lang }}">
+  <p class="notify-fine">{{ i18n "notify_privacy" }}</p>
+  <p class="notify-status" role="status" aria-live="polite"></p>
+</form>

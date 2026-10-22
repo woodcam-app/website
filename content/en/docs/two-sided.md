@@ -1,6 +1,6 @@
 ---
 title: "Machining both faces"
-weight: 27
+weight: 38
 group: "Assemblies and the shop"
 group_anchor: "shop"
 group_weight: 3

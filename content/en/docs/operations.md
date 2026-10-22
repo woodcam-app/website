@@ -65,6 +65,63 @@ The cut sheet places a rectangular or round pocket from the marks and names the 
 one whose radius the corners were given, or a straight bit and a chisel for square
 corners.
 
+## V-carve: lettering carved true {#v-carve}
+
+For a sign, a name on a chest, a maker's mark: letters cut with a V-bit, as deep as they are
+wide, their walls sloping and their corners sharp as a carver's chisel leaves them.
+
+1. Set the words with the sketch's [Text](sketching.md#text) tool on the face — or draw any
+   closed shape.
+2. Select that sketch in the tree, then **Joinery › V-carve**.
+3. **V-bit angle (degrees)**: 60° and 90° are what lettering is cut with; your tool library
+   needs a V-bit of that angle. **Deepest the bit goes**: wider parts of a letter get a flat
+   floor at this depth. **Floor-clearing bit, up to**: the widest straight or spiral bit the
+   CNC plan may clear those floors with.
+
+The CNC plan runs the V-bit's point down the middle of each stroke, deeper where the stroke
+is wider, up to the face at every outside corner and swept round every inside one. Where a
+letter is wider than the bit's cone at the deepest, the clearing bit takes out the flat
+floor first and the V-bit finishes its walls and the corners the round bit cannot reach.
+The G-code goes through the same posts, the tool list names both bits, and
+[Simulate](simulation.md) checks the cut against the true carve.
+
+A V-carve leaves the model's solid as it is — the letters are drawn on the face — and the
+cut sheet sends it to the CNC. With no V-bit of the angle in the library the plan lists the
+carve as unmachinable rather than cutting it with another bit.
+
+## Relief: a picture or a mesh carved {#relief}
+
+For a carved panel, a rose on a box lid, a medallion: a picture or a 3D model carved into
+the face as a surface of heights, roughed out and then finished smooth on the CNC.
+
+1. In a sketch on the face, draw where the relief goes — a rectangle in the picture's
+   proportions, or any closed shape to frame it (an oval, an arch).
+2. Select that sketch in the tree, then **Joinery › Relief**, and choose the source: a
+   picture (PNG, JPEG, any picture the window shows) or an STL mesh.
+3. **Depth**: the deepest the relief goes. In a picture, white is at the face and black at
+   this depth, grays between; tick **Inverted: dark is high** for a picture of something
+   dark on a light ground. A mesh is seen from above: its highest point at the face, its
+   lowest at the depth, and the floor at the depth wherever the mesh is not.
+4. **Roughing bit, up to**: the widest flat end mill (straight or spiral) the plan may rough
+   with. **Ball nose, up to**: the widest ball-nose bit it may finish with. **Stepover**:
+   how far apart the ball's passes are — a tenth of its width leaves ridges you sand off in
+   a minute. **Raster angle**: the passes' direction from the sketch's X; along the grain
+   finishes cleanest.
+
+The relief is stretched to the box round the sketch's shapes and carved only inside them.
+The CNC plan roughs it first in levels of the end mill's step-down, leaving the plan's
+finishing allowance, ramping into each level rather than plunging; then the ball nose runs
+its passes over the whole surface, lifting over what it need not cut. Neither bit goes
+below the surface anywhere. The G-code goes through every post, the tool list names both
+bits, and [Simulate](simulation.md) checks the cut against the heights: the ridges between
+the ball's passes, and hollows narrower than the ball can reach into, are not counted as
+wood left.
+
+The picture is kept in the part file as its heights, so the part opens without it; the
+model's solid is left as it is and the cut sheet sends the relief to the CNC. The tool
+library starts with a 3 mm ball nose; with none, the plan lists the relief as unmachinable
+rather than finishing it with another bit. To carve another picture, add another relief.
+
 ## Circular groove: a ring on a trammel {#circular-groove}
 
 For a turntable, a round inlay, a lazy Susan's track.

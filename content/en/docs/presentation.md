@@ -1,6 +1,6 @@
 ---
 title: "Showing your work"
-weight: 29
+weight: 40
 group: "Assemblies and the shop"
 group_anchor: "shop"
 group_weight: 3

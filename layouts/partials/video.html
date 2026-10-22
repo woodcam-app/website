@@ -1,10 +1,7 @@
-{{/* A feature clip in a window frame. The clip is recorded per language
-     (static/video/<lang>/<name>.mp4, tools/record-videos.mjs); a language without its own
-     takes the English one. It plays only while on screen (site.js). */}}
-{{ $name := .name }}
-{{ $lang := site.Language.Lang }}
-{{ $dir := cond (fileExists (printf "static/video/%s/%s.mp4" $lang $name)) $lang "en" }}
-{{ $src := printf "video/%s/%s" $dir $name }}
+{{/* A feature clip in a window frame. Every page, whatever its language, plays the clip
+     filmed with the interface in English (static/video/en/<name>.mp4,
+     tools/record-videos.mjs). It plays only while on screen (site.js). */}}
+{{ $src := printf "video/en/%s" .name }}
 <figure class="clip{{ with .class }} {{ . }}{{ end }}">
   <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>woodCAM</span></div>
   {{ if fileExists (printf "static/%s.mp4" $src) }}

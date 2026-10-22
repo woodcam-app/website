@@ -52,6 +52,7 @@ sizes you can cut.
 | **Spline** | | click the points the curve runs through; click the first point again to close it into a smooth loop, or `Enter`/`Esc` to leave it open — see [Ellipses and splines](#curves) |
 | **Polygon** | | click the centre, then a corner; pick the kind from the arrow on the button (triangle to dodecagon) or press `3` to `9` for the number of sides (six to start). It stays regular: drag a corner and it grows and turns, dimension one side and every side follows |
 | **Point** | `P` | click once per point: points mark where holes will be drilled and are never part of the outline |
+| **Text** | | click where the first line's baseline is to stand, and type the words — see [Text](#text) |
 
 A closed outline — a rectangle, a circle, a closed multi-line — is what Extrude and the
 cuts need. Circles inside an outline become holes through the board.
@@ -71,7 +72,7 @@ point to type exactly. A spline started or finished on the end of a line closes 
 outline there like any other corner.
 
 To have the curve leave a straight rail or an arc without a kink, choose the spline and
-the line (or arc) it runs on from with **Select** (`Shift`+click the second), then
+the line (or arc) it runs on from with **Select** (`Ctrl`+click the second), then
 **Tangent** in the **Constrain** group. The spline then always leaves that end along the
 line, wherever you drag either of them.
 
@@ -87,10 +88,31 @@ What the other tools do with curves:
 - Extrude, the cuts and Revolve build the true curve. For the router, the G-code and
   the template outputs follow it with arcs that never stray more than 0.01 mm from it.
 
+## Text {#text}
+
+Words to carve or cut: a name on a box, a sign, a date under a drawer.
+
+1. In a sketch on the face, pick **Text** and click where the line is to stand.
+2. Type the **Text**, pick a **Font** — any TrueType or OpenType font installed on this
+   computer — with **Bold** or **Italic** if you want them, and the **Height of a capital**:
+   25 mm letters are capitals 25 mm tall.
+3. **Stands** says which point of the line is on the click: its left end, its middle or its
+   right end. **Angle (degrees)** turns it about that point.
+
+Each letter is a closed shape of the sketch, its holes included — an O is an outline and a
+hole, a B an outline and two — so **V-carve** cuts them, and a pocket or an extrude takes
+them like any other shape.
+
+Click on letters with **Text** still picked to change them; **Delete this text** takes them
+out. The file keeps the letters' shapes, not only the font's name, so the part opens and
+cuts the same on a computer without the font. There you can still move, turn, resize and
+re-align the text; new words or another font need a font installed.
+
 ## Snapping and guides {#snap}
 
 As you move, the cursor sticks to what is already there, and the status bar names it:
 
+- **Origin**: the part's origin, in every sketch. See [The origin](#origin).
 - **Corner**, **Midpoint** and **Centre** of what the sketch holds and of the face it is
   drawn on, shown by a ring.
 - **On line**, **On circle**, **On edge**: a point of a sketch line or circle, or of an
@@ -98,6 +120,12 @@ As you move, the cursor sticks to what is already there, and the status bar name
 - *Guides*: touch a corner or a centre, then move away square to the sketch's axes. A
   dashed line shows you are "in line with" it, so a hole lines up with a corner without a
   number typed. Two guides cross where you want the point.
+- *Angles*: drawing a **Line** or the next segment of a **Multi-line**, the line sticks to
+  every 15° — 0°, 15°, 30°, 45°, 60°, 75°, 90° and on round — and the angle is written
+  beside the cursor. On a multi-line it also sticks to every 15° turn off the segment
+  before, written as the angle the two make at the corner: *90° to last* for a square
+  corner. The length along it still lands on whole millimetres. Move off the line, or
+  hold `Alt`, for any other angle; a corner or centre near the cursor wins over an angle.
 
 Hold `Alt` to draw freely for that move. How close the cursor must come is **Snap radius**
 in **File › Preferences…**, where snapping can also be turned off.
@@ -133,6 +161,9 @@ between them.
   two it is the horizontal distance, beside them the vertical one, anywhere else the
   straight one. Click to place it and type its value — the way a hole is set 37 mm in
   from an edge. Hold `H` or `V` to keep it horizontal or vertical wherever the pointer is.
+- A circle is measured from its centre. Hold `Ctrl` at the second click to measure from
+  its edge instead. Two circles go the other way: edge to edge, the gap between them,
+  unless `Ctrl` is held for centre to centre.
 - `Shift`+click picks an element without opening its own size field first. A point has no
   size, so a click on a point always just picks it.
 
@@ -156,6 +187,31 @@ on this plane. A circle can only be referenced from a parallel plane. If the ref
 entity is deleted, or its sketch is moved below this one, this sketch fails and says why.
 Delete the reference to mend it.
 
+### The origin {#origin}
+
+Every sketch shows the part's origin while it is open: a small marker where the sketch's
+0, 0 is, with the part's two axes that lie in it, in their usual colours: X red, Y green, Z
+blue. It is the same point in every sketch of the part, on a base plane or on a face, so
+it is the reference two sketches can share without either naming the other: set the
+holes of one sketch and the outline of another from the origin, and they line up.
+
+- Drawing, the cursor snaps to it as **Origin**.
+- With **Dimension**, the origin and each axis can be either element of a dimension
+  between two: click the origin, then your point, and type the distance; or click the
+  Y axis and a line to set how far the line stands from it.
+- With **Select**, the origin can be the first or second point of an
+  [Align](#align): a hole centre level with the origin, say.
+
+The first time a dimension or an alignment uses it, woodCAM adds it to the sketch as a
+reference, as for an edge of a sketch above: it never moves, cannot be sized or dragged,
+and a dimension that would need it elsewhere is refused. Undo takes it back out with the
+dimension.
+
+What you draw on the origin stays there: a point, a line's end, a circle's centre or a
+rectangle's corner put on it cannot be dragged off it, nor can a whole line with an end
+on it, and a drag elsewhere that would pull it away stops instead. Hovering it says
+*Fixed on the origin*. To move it after all, type its coordinates in the panel.
+
 ## What holds a sketch together {#constraints}
 
 A sketch keeps the shape you drew. When you add a dimension, ends that meet are held
@@ -166,19 +222,45 @@ given a spacing stay parallel.
 If a later change makes the dimensions disagree, the sketch keeps its last good shape and
 says which dimensions conflict. Change or delete one of them to settle it.
 
+### Align two points {#align}
+
+Two points can be held level, or one above the other, without a dimension between them:
+two hole centres on one line, a shelf pin level with a rail's end.
+
+1. With **Select**, click the first point: a line's end (where two lines connect), a
+   circle's centre, a sketch point or the [origin](#origin). Close to it, the point is chosen rather than the
+   line or circle.
+2. `Ctrl`+click the second.
+3. A small bar appears beside it: **Align horizontally** puts the two at the same height,
+   **Align vertically** one above the other. The same commands are on the **Constrain**
+   group and in `Ctrl K`.
+
+The second point moves to the first, with whatever it is joined to, and they stay aligned
+through later edits. Where two lines only cross, away from their ends, there is no point
+to choose: add a point there, or end the lines there.
+
 ## Select, move and delete {#select}
 
 With no tool picked, the pointer selects (**Select**, on the **Modify** group):
 
-- Click a line, circle, point or dimension to choose it; `Shift`+click adds or takes back.
+- Click a line, circle, point or dimension to choose it; `Ctrl`+click (or `Shift`+click)
+  adds or takes back, a plain click starts the choice again.
+  Close to a line's end or a circle's centre, the click chooses that point instead, for
+  [Align](#align).
   Drag a box to choose everything wholly inside it.
 - Double-click a dimension to change its value: the field opens on it, as with the
   **Dimension** tool. `Enter` sets it, `Esc` leaves it as it was.
+- Drag a dimension's value to move it off what it hides: a distance slides out square to
+  what it measures, with extension lines back to it, an angle's arc grows or shrinks, and
+  a line's length, once moved off the line, is drawn out as a dimension beside it. It
+  stays where you put it as the sketch changes, and is saved with the part. Drop it back
+  on its first place to put it back; `Esc` leaves it where it was.
 - `Delete` (or **Delete** on the ribbon) removes what is chosen, with the dimensions and
   relations on it.
 - Drag what is drawn to move it: a corner, a line end or a centre follows the cursor, a
   line held away from its ends moves whole, a circle's rim sets its radius. Dimensions
   hold while you drag, and the drag stops where one would break. `Esc` puts it back.
+  What is on the [origin](#origin) stays there.
 - With one line, point or circle chosen, the panel on the right shows where it is — a
   line's ends, a point's `x` and `y`, a circle's centre and diameter. Type exact values
   (or expressions) and apply: the rest follows.

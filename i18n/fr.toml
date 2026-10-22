@@ -26,3 +26,27 @@ other = "Cette page n’existe pas."
 other = "Retour à l’accueil"
 [edit_note]
 other = "Ce guide est celui que woodCAM ouvre avec F1, et il fonctionne hors ligne dans l’application."
+[notify_button]
+other = "Me prévenir"
+[notify_title]
+other = "Être prévenu de la sortie de woodCAM"
+[notify_text]
+other = "Laissez votre adresse : nous vous écrirons à la sortie de woodCAM, et quand une nouvelle version apporte quelque chose qui compte. Rien d’autre."
+[notify_label]
+other = "Adresse e-mail"
+[notify_placeholder]
+other = "vous@atelier.fr"
+[notify_submit]
+other = "Me prévenir"
+[notify_privacy]
+other = "Uniquement des nouvelles de woodCAM, quelques e-mails par an. Désabonnement en un clic depuis chacun d’eux."
+[notify_done]
+other = "Merci, c’est noté. Nous vous écrirons dès qu’il y aura du nouveau."
+[notify_error]
+other = "L’envoi n’a pas abouti. Réessayez dans un instant."
+[notify_invalid]
+other = "Saisissez une adresse e-mail complète."
+[notify_footer]
+other = "Être prévenu des nouveautés"
+[close]
+other = "Fermer"

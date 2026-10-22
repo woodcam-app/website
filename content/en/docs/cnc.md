@@ -1,6 +1,6 @@
 ---
 title: "CNC: tools and G-code"
-weight: 19
+weight: 25
 group: "Assemblies and the shop"
 group_anchor: "shop"
 group_weight: 3
@@ -9,7 +9,8 @@ source: "docs/user/en/cnc.md"
 ---
 For a CNC router, the **Shop** tab keeps your tool library, lists the tools a part needs,
 plans its toolpaths, shows them over the part and writes the G-code, one program per
-setup, for GRBL, LinuxCNC or Mach3.
+setup, for GRBL, Carbide Motion, Onefinity, LinuxCNC or Mach3 — or the program a Homag
+or Biesse panel router's own software opens.
 
 ## Before you cut {#safety}
 
@@ -113,19 +114,57 @@ The settings describe your machine, so they are kept in the window, not in the p
 
 Untick **Leave tabs** for a part screwed or vacuumed down.
 
-## GRBL, LinuxCNC and Mach3 {#posts}
+## The posts {#posts}
 
 | Post | Saves | Tool change |
 |---|---|---|
 | GRBL | `.nc` | no tool changer: the spindle stops at `M0` and a comment names the tool to fit; press cycle start |
+| Carbide Motion | `.nc` | `M6 T..`: Carbide Motion asks for the tool and, with a BitSetter, measures it; without one, zero Z on the new tool. No `G43`, which it ignores |
+| Onefinity / Buildbotics | `.nc` | `T.. M6` runs the controller's tool-change setting (as shipped, a pause asking for the tool): set Z again on the new tool. No `G43`, no `G40` or `G94`, which its firmware leaves out |
 | LinuxCNC | `.ngc` | `T.. M6`, with the tool table's length offset (`G43 H..`) |
-| Mach3 | `.tap` | `T.. M6` and `G43 H..`; tools 1 to 254; leave "G04 Dwell param in Milliseconds" unticked |
+| Mach3 | `.tap` | `T.. M6` and `G43 H..`; tools 1 to 254; leave "G04 Dwell param in Milliseconds" unticked. Mach4 with its Mach3-compatible settings takes the same program |
+| Homag woodWOP (MPR) | `.mpr` | not G-code: see [Panel machines](#panel-machines) |
+| Biesse bSolid (CIX) | `.cix` | not G-code: see [Panel machines](#panel-machines) |
+
+The Onefinity post is for the controller Onefinity built on Buildbotics (Woodworker,
+Machinist, Journeyman). The Elite series runs a Masso controller: try the GRBL or Mach3
+post there, and check the program in the air first.
 
 Every program is in millimetres, absolute, with arcs as `G2`/`G3`. Comments are in the
 interface's language, without accents, so no controller is sent a byte it cannot read.
 
 **Save G-code…** asks for one file name. A part with one setup is saved under it; with
 two, as `name_setup1.nc` and `name_setup2.nc`, which sort in the order they are run.
+
+## Panel machines: Homag and Biesse {#panel-machines}
+
+> *Not verified on a machine.* Nobody has yet run these two formats on a Homag or a
+> Biesse. They are written from what is published about the formats, and the picker, the
+> panel and the first comment of every file say so. Open each program in woodWOP or
+> bSolid and check every operation before you cut; if it runs, tell us, and the warning
+> goes.
+
+A panel router is not sent G-code. Its office software takes the *work* — a bore of this
+diameter and depth here, this path routed with that tool — and writes the machine's code
+itself, picking the drill from the boring head and the speeds from its tool data. So these
+posts write the work:
+
+| Post | Each bore | Each routed path |
+|---|---|---|
+| Homag woodWOP (MPR) | a vertical bore (`BohrVert`) with its diameter and depth, drilled right through when it reaches the underside | a contour of lines and arcs and a contour milling (`Konturfraesen`) along it, with the tool's number and feed |
+| Biesse bSolid (CIX) | a vertical bore (`BV`) with its diameter and depth | a routing (`ROUT`) with the tool's diameter, and its path of lines and arcs |
+
+- A path is the tool centre's, with no compensation for the machine to add: woodCAM has
+  already offset it. Ramps, helical holes and passes stay as planned; the plunge at the
+  start and the rise at the end are left to the machine.
+- The tools are yours to match. A woodWOP contour names woodCAM's tool number, a bSolid
+  path only its diameter: give each the machine's own tool before running. The header
+  lists every tool with its diameter and speed.
+- The frame is the machine's. Both start from the stock's front-left corner. woodWOP
+  measures Z up from the board's underside; bSolid measures depths down from the top, from
+  reference corner 1 — check it is the front-left one on your machine. `Z0` and
+  **Spindle dwell (s)** do not apply.
+- Each setup is its own file, as for a router: the board is turned over between them.
 
 ## See the toolpaths {#preview}
 

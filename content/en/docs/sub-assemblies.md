@@ -1,6 +1,6 @@
 ---
 title: "Sub-assemblies"
-weight: 16
+weight: 18
 group: "Assemblies and the shop"
 group_anchor: "shop"
 group_weight: 3
@@ -26,8 +26,9 @@ drawer's file, as it does to a part's `.wcam` file: it does not hold a copy.
 ## Place an assembly {#add}
 
 In the assembly window, **Assemble › Add assembly…**, beside **Add part…**, places a whole
-assembly from a `.wcasm` file. It is set down beside what is already placed, ready to
-move or mate. Place it again for a second drawer: both follow the one file.
+assembly from a `.wcasm` file. Like a part, it then follows the pointer, all its parts as one,
+resting on the face under it; `R` turns it, a click sets it down, `Esc` leaves it beside
+what is already placed. Then move or mate it. Place it again for a second drawer: both follow the one file.
 
 Save the drawer file before you place it. The chest reads the file as it is on disk, not as
 another window holds it.

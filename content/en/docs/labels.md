@@ -1,6 +1,6 @@
 ---
 title: "Part labels"
-weight: 25
+weight: 31
 group: "Assemblies and the shop"
 group_anchor: "shop"
 group_weight: 3
@@ -73,6 +73,9 @@ The code reads as a link, `woodcam://` then the file's name and the part:
 `woodcam://Bookcase.wcasm#3`. A phone shows which job and which part a piece is; the
 number after `#` is the part's own, the same whatever the assembly calls it. A part
 printed from its own window links to its file alone.
+
+Printed while the job is [shared on the shop network](shop-floor.md#labels), the code is
+instead the link to the piece's own page, which any phone on the shop's network opens.
 
 ## Related pages {#related}
 

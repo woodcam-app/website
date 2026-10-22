@@ -69,7 +69,17 @@ That is woodCAM telling you what the command needs, not that it is broken.
   `1` top, `2` bottom, `3` front, `4` back, `5` left, `6` right, and `Z` frames the whole
   part.
 - **Tape** (`M`), pinned at the right of the tabs, measures an area, a length, a diameter,
-  or the distance between two picks.
+  or the distance between two picks. Two picks also read ΔX, ΔY and ΔZ, drawn as red,
+  green and blue legs beside the line, each with its length written on it, and, for two parallel flat faces, the
+  **Perpendicular** gap square to them. Two holes or dowels, picked by their bores or
+  their rims, are measured centre to centre: the line runs axis to axis and the tag
+  reads their spacing. Hold `Ctrl` to read rim to rim instead, the "Gap" of wood left
+  between them. Its **mm** / **in** buttons read it in either unit
+  without changing the document's.
+- **Recent**, at the top left of the view, opens the files worked on last, Parts and
+  Assemblies apart, newest first, the one on screen marked. A click opens one, asking
+  first if there are unsaved changes. Click **Recent** again to fold it away; it stays
+  as you left it.
 
 ### The backdrop and the room {#presentation}
 
@@ -115,6 +125,12 @@ You can type a length either way in any field, whatever the switch shows:
 | `3/4`, `3/4"`, `1 1/2"`, `1-1/2"` | inches, written as on a tape |
 | `6' 2"` | feet and inches |
 | `0,75` | a decimal comma works too |
+| `3/4+1/8`, `(3/4)/2`, `12 + 39`, `600 - 2*18` | the sum worked out: 7/8", 3/8", 51 mm, 564 mm |
+
+A sum is kept as the length it comes to, and the field shows it beside the text,
+`= 7/8"`. Its bare numbers read as `18` alone does, in the part's units. `1-1/2"` alone
+is still an inch and a half, not a subtraction. To make a field follow a parameter,
+type its name: see [Parameters](parameters.md).
 
 Inches are shown as fractions — to 1/64" on screen, to 1/32" on the cut sheet — and a
 length that does not fall on a fraction says so: `scant 23/32"` is a little under,
@@ -164,13 +180,17 @@ opens: what cannot be built is marked failed, and the rest is there to fix.
 While you work, woodCAM copies any part or assembly with unsaved changes aside, at the
 interval set in the Preferences. After a normal session nothing is left over. If woodCAM
 was closed by a crash, a kill or a power cut, the next start asks, for each document it
-kept:
+kept, and says how long ago its copy was taken — *taken 3 minutes ago* — so you know how
+much work it holds:
 
-- **Restore** opens the copy. The status bar says so; save it to keep it.
+- **Restore** opens the copy, marked unsaved. Your file on disk is not touched until you
+  save, and saving writes to the file the document had.
 - **Discard** throws the copy away.
 - **Later** leaves it where it is, to be offered again at the next start.
 
-Nothing is thrown away without your answer.
+Nothing is thrown away without your answer. A copy that cannot be read is moved into a
+`corrupt` folder beside the others and named in a message; the rest still open. With the
+interval at a minute, the default, a crash costs at most about a minute of work.
 
 ## Where to go next {#next}
 

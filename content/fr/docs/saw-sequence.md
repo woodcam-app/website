@@ -1,6 +1,6 @@
 ---
 title: "Ordre de coupe"
-weight: 24
+weight: 30
 group: "Assemblages de pièces et atelier"
 group_anchor: "shop"
 group_weight: 3
@@ -18,7 +18,8 @@ Cliquez sur **Ordre de coupe** dans l’onglet **Atelier**, à côté de **Plan 
 trouvez-le avec `Ctrl K`. Il ouvre le panneau du plan de débit sur la vue de la scie ; le
 bouton **Ordre de coupe** dans l’en-tête du panneau passe de l’une à l’autre, et s’appelle
 **Plan de débit** tant que la vue de la scie est affichée. Tout ce que vous réglez dans le
-panneau — le brut, le **Trait de scie**, le **Délignage** — vaut pour les deux.
+panneau — le brut, le **Trait de scie** — vaut pour les deux, comme le délignage des
+Préférences.
 
 À côté du trait de scie, **Lame** liste les lames de scie de votre
 [bibliothèque d’outils](cnc.md#tool-library) : choisissez la lame qui fait les coupes et

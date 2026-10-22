@@ -1,6 +1,6 @@
 ---
 title: "Costing and quotes"
-weight: 23
+weight: 29
 group: "Assemblies and the shop"
 group_anchor: "shop"
 group_weight: 3
@@ -34,6 +34,8 @@ The lines come in five sections, each with its subtotal:
   Each sheet or board the layout starts is bought: *1 sheet*, *3 boards*. A piece no
   catalog entry can be cut from — a part in a wood the catalog does not sell — is listed
   as not priced; add that stock to the [stock catalog](stock.md#catalog) to price it.
+  The layout takes the edge trim of **File › Preferences › Stock layout** off every edge
+  first, 10 mm to start: a part a whole sheet wide is priced only with the trim at 0.
 - *Edge banding*: every banded edge of every copy, per material and thickness, plus 10 %
   for trimming, at its price per metre.
 - *Hardware*: the bill of materials' dowels, hinges, slides, cam locks and screws, at
@@ -66,7 +68,11 @@ job.
 - *Banding* is priced **per metre**, by its material name and thickness: the same name
   and thickness on another job is the same roll.
 - *Hardware* is priced **each**, or **per pair** for slides, by the very item: a 110°
-  hinge and a 165° one are two prices.
+  hinge and a 165° one are two prices. A [catalogue part](joinery.md#hardware-catalogue)
+  is priced as the part: its line names it — "4 × 35 mm cup hinge, 110°, screw-on, Blum
+  71B3550; with Blum 173L6100 …" — and a price for the generic hinge does not price it.
+  Price the part with what its line says is bought with it, the plate or the locking
+  device.
 
 Empty the field and press `Enter` to take a price away: the line is *not priced* again.
 A price of 0 is a price — an offcut you already own — and is kept as one.
