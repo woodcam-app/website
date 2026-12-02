@@ -61,10 +61,13 @@ features:
     text: >-
       Pick a face and an edge, give the width and the depth: the groove is previewed
       before it is cut, and stays a groove all the way to the machine. A fillet that
-      OpenCascade cannot make fails on its own and leaves the rest of the part intact.
+      OpenCascade cannot make fails on its own and leaves the rest of the part intact. A
+      router bit can run along any line of a sketch, and a pocket hole is drilled at the
+      angle a screw needs.
     points:
       - Groove, rabbet, dado, pocket, circular groove
-      - Drilled holes and 32 mm line boring
+      - Drilled holes, angled pocket holes and 32 mm line boring
+      - Routes along a line, with the bits of your tool library
       - V-carving, and a relief carved from a picture or an STL
       - Patterns and mirror
     doc: operations
@@ -77,12 +80,13 @@ features:
       Add dowels, mortise and tenon, pocket screws, biscuits, Dominos or dovetails, and
       each part is drilled and cut to match. Explode the view, check for interference,
       nest a drawer from its own file inside a chest, and record the parts going together
-      as an animation you can export to MP4.
+      as an animation you can export to MP4. When a set of mates cannot hold, woodCAM names
+      the mate that clashes, in a fraction of a second.
     points:
       - Mates, exploded view, interference check
       - Assembly animations, exported to MP4
       - Joinery and carcass hardware
-      - Sub-assemblies and configurations
+      - Sub-assemblies listing their own mates, and configurations
     doc: assemblies
   - id: cabinet
     video: cabinet
@@ -107,10 +111,13 @@ features:
     text: >-
       Every part gets a cut sheet that names the tool and the fence setting for each
       operation, and a dimensioned drawing. Sheets and boards are laid out on real stock,
-      cut in a saw sequence with the fence list, and labelled piece by piece.
+      cut in a saw sequence with the fence list, and labelled piece by piece. Offcuts and
+      rough boards already on hand are used first, and the layout reads in millimetres or
+      inches, whatever the design’s units.
     points:
       - Cut sheets and drawings, DXF and PDF
-      - Stock layout, saw sequence, grain matching
+      - Stock layout with offcuts and rough lumber
+      - Cut from: choose the offcut or board each part comes from
       - Labels and the illustrated assembly guide
     doc: shop
   - id: cnc
@@ -142,48 +149,31 @@ features:
       - Costing and quote PDF
     doc: presentation
 
-new_title: New in woodCAM 1.4
-new_lead: What has come in since the first version on this site — each one has its page in the guide.
+new_title: New since woodCAM 1.4
+new_lead: What has come in since 1.4 — each one has its page in the guide.
 new:
-  - title: Load test
-    text: Put weights on a piece and see where it bends, what each foot carries and where it would break.
-    doc: load-test
-  - title: Kitchens, beds, chairs and tables
-    text: A run of cabinets along a wall, a bed around its mattress, a chair with its angled tenons.
-    doc: kitchen
-  - title: Loft and bend
-    text: A solid run through sections, and a piece bent as a lamination or by kerfing.
-    doc: features
-    anchor: loft
-  - title: Assembly animations
-    text: Record the parts going together, play it back, export it to MP4.
+  - title: Pocket holes
+    text: Angled 3/8-inch screw pockets, with a stop of 1/2, 3/4 or 1 1/2 inch, leaning toward the edge the screws leave by.
+    doc: operations
+    anchor: pocket-hole
+  - title: Routes along a line
+    text: A router bit run along a sketch’s lines, a T-slot cutter in the library, and each route a step of the drilling guide.
+    doc: operations
+    anchor: route-along-a-line
+  - title: Offcuts and rough boards first
+    text: The layout uses the offcuts and rough boards on hand, and Cut from picks the one each part comes from.
+    doc: shop
+    anchor: offcuts
+  - title: Millimetres or inches, per window
+    text: The stock picker, the stock layout and its saved sheets switch between mm and inches.
+    doc: stock
+  - title: Mates that name the clash
+    text: A set of mates that cannot hold names the mate at fault, and a sub-assembly lists the mates of its parts.
     doc: assemblies
-    anchor: animation
-  - title: Glue-ups and finishing
-    text: Panels planned strip by strip, glue-up sessions, and a finishing schedule with its areas.
-    doc: glue-up
-  - title: The shop floor on a phone
-    text: Scan a label, see the part, tick the work as it is done.
-    doc: shop-floor
-  - title: Client presentation and reply
-    text: One file the client opens in a browser and answers, read back into the job.
-    doc: client-share
-  - title: Board photos
-    text: Photograph a board, mark its defects and place the parts on its best figure.
-    doc: board-photos
-  - title: Scripts
-    text: Rhai scripts that build a part, macros, and generators of your own.
-    doc: scripting
-  - title: Hardware by part number
-    text: Blum hinges and runners in the catalogue, named on the bill of materials and the quote.
-    doc: joinery
-    anchor: hardware
-  - title: The part’s origin in every sketch
-    text: Snapped to, dimensioned from and aligned with; lines stick to every 15°.
-    doc: sketching
-  - title: Drilling steps in your order
-    text: Drag the drilling guide’s steps into the order you work, and the board turns follow.
-    doc: drilling-guide
+    anchor: mate-failed
+  - title: Faster on big assemblies
+    text: Section views cap only the parts they cross, and picking, orbiting and copying with mates answer much sooner.
+    doc: assemblies
 
 more_title: And the details a woodworker checks
 more:
