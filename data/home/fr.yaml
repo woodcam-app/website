@@ -1,17 +1,17 @@
 hero:
-  eyebrow: CAO/FAO pour le meuble en bois
-  title: Concevez comme l’atelier fabrique.
+  eyebrow: Logiciel de CAO/FAO spécialisé en menuiserie/ébénisterie (supporte aussi l’impression 3D)
+  title: Concevez comme vous allez fabriquer.
   lead: >-
-    woodCAM modélise le meuble avec les usinages que fait vraiment un menuisier —
-    rainures, feuillures, rainures transversales, tourillons, perçages — et en tire les
-    fiches de débit, les plans, les étapes de montage et les programmes CNC à emporter à
-    l’établi.
+    woodCAM vous permet de concevoir vos projets de menuiserie et d’ébénisterie avec les
+    usinages que vous utilisez à l’atelier — rainures, feuillures, rainures transversales,
+    tourillons, perçages — puis de générer plans, guides de coupe, de perçage et de
+    montage, ainsi que des programmes CNC.
   primary: Le voir à l’œuvre
   secondary: Lire le guide
   meta: Linux et Windows · Hors ligne · Millimètres ou pouces · Français et anglais
 
 pillars:
-  - title: Des usinages nommés, pas des enlèvements anonymes
+  - title: Des opérations d’atelier, pas de jargon CAO
     text: >-
       Une rainure est une Rainure. Parce que le modèle sait ce qu’est chaque coupe, la
       fiche de débit peut dire « défonceuse, guide à 12 mm » plutôt
@@ -20,7 +20,7 @@ pillars:
     text: >-
       Esquisse, extrusion, enlèvement, perçage. Changez une cote, ou un paramètre nommé,
       et tout ce qui suit est reconstruit — d’une planche à une cuisine entière.
-  - title: L’atelier au bout
+  - title: L’atelier comme objectif
     text: >-
       Liste de débit, calepinage, séquence de sciage, plans, guide de perçage,
       étiquettes, G-code, notice de montage et devis — d’un seul modèle.
@@ -37,7 +37,7 @@ flow:
     - name: Fabriquer
       text: Imprimer les documents d’atelier, imbriquer les panneaux, lancer les programmes.
 
-features_title: Ce qu’il fait
+features_title: Ce que woodCAM fait
 features_lead: Chaque séquence ci-dessous est l’interface de woodCAM elle-même, enregistrée sur les pièces d’exemple du guide.
 
 features:
@@ -65,10 +65,12 @@ features:
       Choisissez une face et une arête, donnez la largeur et la profondeur : la rainure
       est prévisualisée avant d’être faite, et reste une rainure jusqu’à la machine. Un
       congé qu’OpenCascade ne sait pas faire échoue seul et laisse le reste de la pièce
-      intact.
+      intact. Une défonceuse peut suivre n’importe quelle ligne d’une esquisse, et un
+      perçage de poche est incliné à l’angle que demande une vis.
     points:
       - Rainure, feuillure, rainure transversale, poche, rainure circulaire
-      - Perçages et lignes de trous au pas de 32 mm
+      - Perçages, perçages de poche inclinés et lignes de trous au pas de 32 mm
+      - Défonçages le long d’une ligne, avec les fraises de votre bibliothèque
       - Sculpture en V, et relief tiré d’une image ou d’un STL
       - Répétitions et symétrie
     doc: operations
@@ -81,12 +83,14 @@ features:
       distance, soudure. Ajoutez tourillons, tenons et mortaises, vis de poche, lamelles,
       Dominos ou queues d’aronde : chaque pièce est percée et usinée en conséquence.
       Éclatez la vue, vérifiez les interférences, placez un tiroir de son propre fichier
-      dans une commode, et enregistrez le montage en animation à exporter en MP4.
+      dans une commode, et enregistrez le montage en animation à exporter en MP4. Quand un
+      jeu de contraintes ne peut pas tenir, woodCAM nomme la contrainte fautive, en une
+      fraction de seconde.
     points:
       - Contraintes, vue éclatée, interférences
       - Animations de montage, exportées en MP4
       - Assemblages et quincaillerie de caisson
-      - Sous-assemblages et configurations
+      - Sous-assemblages qui listent leurs propres contraintes, et configurations
     doc: assemblies
   - id: cabinet
     video: cabinet
@@ -113,10 +117,13 @@ features:
       Chaque pièce a sa fiche de débit, qui nomme l’outil et le réglage du guide pour
       chaque usinage, et son plan coté. Panneaux et planches sont calepinés sur le vrai
       stock, débités dans une séquence de sciage avec la liste des réglages, et étiquetés
-      pièce par pièce.
+      pièce par pièce. Les chutes et les planches brutes déjà en stock sont utilisées en
+      premier, et le calepinage s’affiche en millimètres ou en pouces, quelles que soient
+      les unités du projet.
     points:
       - Fiches de débit et plans, DXF et PDF
-      - Calepinage, séquence de sciage, suite de fil
+      - Calepinage avec chutes et bois brut
+      - Débiter dans : choisir la chute ou la planche dont sort chaque pièce
       - Étiquettes et notice de montage illustrée
     doc: shop
   - id: cnc
@@ -149,48 +156,31 @@ features:
       - Chiffrage et devis PDF
     doc: presentation
 
-new_title: Nouveau dans woodCAM 1.4
-new_lead: Ce qui est arrivé depuis la première version de ce site — chacun a sa page dans le guide.
+new_title: Nouveau depuis woodCAM 1.4
+new_lead: Ce qui est arrivé depuis la 1.4 — chacun a sa page dans le guide.
 new:
-  - title: Essai de charge
-    text: Posez des poids sur un meuble et voyez où il fléchit, ce que porte chaque pied et où il casserait.
-    doc: load-test
-  - title: Cuisines, lits, chaises et tables
-    text: Une rangée de caissons le long d’un mur, un lit autour de son matelas, une chaise et ses tenons en biais.
-    doc: kitchen
-  - title: Lissage et cintrage
-    text: Un volume passé par des sections, et une pièce cintrée en lamellé-collé ou par traits de scie.
-    doc: features
-    anchor: loft
-  - title: Animations de montage
-    text: Enregistrez le montage des pièces, rejouez-le, exportez-le en MP4.
+  - title: Perçages de poche
+    text: Poches de vis de 3/8 de pouce inclinées, avec un arrêt de 1/2, 3/4 ou 1 1/2 pouce, penchées vers le bord par lequel sortent les vis.
+    doc: operations
+    anchor: pocket-hole
+  - title: Défonçages le long d’une ligne
+    text: Une défonceuse qui suit les lignes d’une esquisse, une fraise en T dans la bibliothèque, et chaque passe une étape du guide de perçage.
+    doc: operations
+    anchor: route-along-a-line
+  - title: Chutes et planches brutes d’abord
+    text: Le calepinage utilise les chutes et les planches brutes en stock, et Débiter dans choisit celle dont sort chaque pièce.
+    doc: shop
+    anchor: offcuts
+  - title: Millimètres ou pouces, par fenêtre
+    text: Le sélecteur de stock, le calepinage et ses feuilles enregistrées passent du mm aux pouces.
+    doc: stock
+  - title: Des liaisons qui nomment le conflit
+    text: Un jeu de contraintes qui ne peut pas tenir nomme la contrainte fautive, et un sous-assemblage liste les contraintes de ses pièces.
     doc: assemblies
-    anchor: animation
-  - title: Collages et finition
-    text: Panneaux prévus lame par lame, séances de collage, et planning de finition avec ses surfaces.
-    doc: glue-up
-  - title: L’atelier sur téléphone
-    text: Scannez une étiquette, voyez la pièce, cochez le travail au fur et à mesure.
-    doc: shop-floor
-  - title: Présentation client et réponse
-    text: Un fichier que le client ouvre dans son navigateur et auquel il répond, relu dans le chantier.
-    doc: client-share
-  - title: Photos de planches
-    text: Photographiez une planche, marquez ses défauts et placez les pièces sur son plus beau fil.
-    doc: board-photos
-  - title: Scripts
-    text: Des scripts Rhai qui construisent une pièce, des macros, et vos propres générateurs.
-    doc: scripting
-  - title: Quincaillerie par référence
-    text: Charnières et coulisses Blum au catalogue, nommées sur la nomenclature et le devis.
-    doc: joinery
-    anchor: hardware
-  - title: L’origine de la pièce dans chaque esquisse
-    text: Pour s’y accrocher, coter depuis elle et s’y aligner ; les traits s’arrêtent tous les 15°.
-    doc: sketching
-  - title: Le perçage dans votre ordre
-    text: Glissez les étapes du guide de perçage dans l’ordre où vous travaillez, les retournements suivent.
-    doc: drilling-guide
+    anchor: mate-failed
+  - title: Plus rapide sur les gros assemblages
+    text: Les vues en coupe ne couvrent que les pièces qu’elles traversent, et le choix, l’orbite et la copie avec contraintes répondent bien plus vite.
+    doc: assemblies
 
 more_title: Et les détails qu’un menuisier vérifie
 more:
